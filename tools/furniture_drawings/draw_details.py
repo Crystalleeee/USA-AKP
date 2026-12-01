@@ -7,19 +7,21 @@ MAT = {
     'PT-01': 'APP. PAINT FIN. (지정색)', 'PT-02': 'APP. PAINT FIN. (블랙)', 'GL-01': 'TEMPERED GLASS 8T',
     'AC-01': 'CLEAR ACRYLIC 10T', 'ST-01': 'STEEL, POWDER COATING (지정색)', 'NT-01': 'SAFETY NET (지정색)',
     'CU-01': 'CUSHION 50T + LEATHERETTE', 'SS-01': 'STAINLESS FAUCET / FITTING',
+    'ST-02': 'LIGHT BOX : THK.1.6MM STL PLATE (마그네틱 부착)',
 }
 
 DEFS = '''<defs>
 <pattern id="hc" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="0.8" cy="0.8" r="0.22" fill="#777"/><circle cx="2.4" cy="2.4" r="0.22" fill="#777"/></pattern>
 <pattern id="hg" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#8fb4c0" stroke-width="0.15"/></pattern>
 <pattern id="hn" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L3,0 M0,0 L0,3" stroke="#888" stroke-width="0.12"/></pattern>
+<pattern id="hs" width="1.4" height="1.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.4" stroke="#333" stroke-width="0.12"/></pattern>
 <pattern id="hm" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.4" cy="1.9" r="0.2" fill="#aaa"/><circle cx="4.9" cy="5.1" r="0.18" fill="#bbb"/></pattern>
 </defs>'''
 
 STY = {'o': (0.3, '#000', 'none', None), 'i': (0.15, '#222', 'none', None), 'h': (0.13, '#444', 'none', '1 0.6'),
        'g': (0.15, '#24606f', 'url(#hg)', None), 'c': (0.25, '#000', 'url(#hc)', None), 'n': (0.15, '#333', 'url(#hn)', None),
        'm': (0.25, '#000', 'url(#hm)', None), 'f': (0.15, '#333', '#e9e9e9', None), 'k': (0.15, '#000', '#333', None),
-       'w': (0.25, '#000', '#fff', None)}
+       'w': (0.25, '#000', '#fff', None), 's': (0.22, '#000', 'url(#hs)', None)}
 
 class V:
     def __init__(self, ox, oy, s, up):
@@ -45,6 +47,10 @@ def render(prims, v):
             _, u, w, r, kd = p
             sw, c, fill, da = STY[kd]
             o.append(circle(v.x(u), v.y(w), r * v.k, sw, c, fill))
+        elif t == 'P':
+            _, pts, kd = p
+            sw, c, fill, da = STY[kd]
+            o.append(path('M' + ' L'.join(f'{v.x(a):.2f},{v.y(b):.2f}' for a, b in pts) + ' Z', sw, c, fill, da))
         elif t == 'T':
             _, u, w, s = p
             o.append(text(v.x(u), v.y(w), s, 1.6, 'middle', fill='#333'))
@@ -313,12 +319,63 @@ def kiosk55(W, D, H):
                                        [(60, 300, 'PT-01')]),
                                       ('REAR VIEW', R_, [('H', 0, W, 'b', 0), ('V', 300, 1300, 'r', 0)], [])])
 
+def sketch_table(L, D=800, H=700, cab=250):
+    """별내 스케치북-01(라이트박스 양면 테이블) + 끝단 스케치북-02(6칸 종이보관함 800×250×600)."""
+    lb0, lb1 = D / 2 - 80, D / 2 + 80          # 라이트박스 160
+    edge, top_c, th = 350, 400, 30              # 경사 상판: 바깥 350 → 중앙 400
+    T = [('R', 0, 0, L, D, 'o'), ('R', 0, 0, cab, D, 'f'), ('T', cab / 2, D / 2, '종이보관함'),
+         ('R', cab + 50, lb0, L - 50, lb1, 'f'), ('T', (cab + L) / 2, D / 2 + 25, 'LIGHT BOX (CRAYON BOX 매입)'),
+         ('R', L - 50, 0, L, D, 'i'), ('L', cab, 0, cab, D, 'i')]
+    F = [('R', 0, 0, cab, 600, 'o'), ('R', L - 50, 0, L, H, 'o'), ('R', cab, edge, L - 50, edge + 50, 'o'),
+         ('R', cab + 50, edge + 50, L - 50, H - 50, 'i'), ('R', cab + 30, H - 50, L - 30, H, 'o'),
+         ('L', cab, 0, L - 50, edge, 'h'), ('L', cab, edge, L - 50, 0, 'h'), ('T', (cab + L) / 2, H - 160, 'LIGHT BOX')]
+    S = [('R', 0, 0, D, 600, 'o'), ('R', 0, 0, D, 120, 'f')]
+    for r in range(3):
+        y0 = 120 + r * 160
+        S += [('R', 50, y0, 50 + 330, y0 + 120, 'i'), ('R', 420, y0, 750, y0 + 120, 'i')]
+    S += [('R', lb0, 600, lb1, H - 50, 'o'), ('R', lb0 - 20, H - 50, lb1 + 20, H, 'o'), ('T', D / 2, 60, '6칸 종이보관함')]
+    X = [('P', [(0, edge), (lb0, top_c), (lb0, top_c - th), (0, edge - th)], 's'),
+         ('P', [(D, edge), (lb1, top_c), (lb1, top_c - th), (D, edge - th)], 's'),
+         ('R', lb0, edge, lb1, H - 50, 'o'), ('R', lb0 - 20, H - 50, lb1 + 20, H, 's'), ('R', lb0 + 15, H - 45, lb1 - 15, H - 10, 'i'),
+         ('R', lb0 + 10, edge + 10, lb1 - 10, edge + 80, 'i'), ('T', D / 2, edge + 50, 'CRAYON'), ('T', D / 2, H - 140, 'LED'),
+         ('R', 0, 0, 40, edge - th, 'h'), ('R', D - 40, 0, D, edge - th, 'h'), ('C', 8, edge - 3, 6, 'k'), ('C', D - 8, edge - 3, 6, 'k')]
+    return dict(W=L, D=D, H=H, views=[
+        ('TOP VIEW', T, [('H', 0, L, 't', 0), ('H', 0, cab, 't', 1), ('V', 0, D, 'l', 0), ('V', lb0, lb1, 'r', 0)], [(L * 0.6, D / 2, 'ST-02'), (L * 0.3, 120, 'PT-01')]),
+        ('SIDE VIEW (종이보관함면)', S, [('H', 0, D, 'b', 0), ('H', 50, 380, 't', 0), ('V', 0, 600, 'l', 0), ('V', 0, H, 'r', 1), ('V', 120, 240, 'r', 0)], [(200, 300, 'PT-01')]),
+        ('FRONT VIEW', F, [('H', 0, L, 'b', 0), ('V', 0, H, 'r', 1), ('V', 0, edge, 'r', 0), ('V', 0, 600, 'l', 0)], [(L * 0.55, H - 25, 'ST-02'), (L - 25, 300, 'PT-01')]),
+        ('SECTION / LIGHTING BOX SECTION', X, [('H', 0, D, 'b', 0), ('H', lb0, lb1, 't', 0), ('H', lb0 - 20, lb1 + 20, 't', 1), ('V', 0, edge, 'l', 0), ('V', 0, H, 'r', 1), ('V', H - 50, H, 'r', 0)],
+         [(D / 2, H - 25, 'ST-02'), (150, edge - 10, 'PT-01')])])
+
+def sketch_kiosk(W=860, D=400, Hm=350, base=550):
+    """별내 스케치북-03 모듈(터치모니터 + 스캐너, 860×400×350) + 하부 도안 보관함 베이스."""
+    H = base + Hm; m = base
+    T = [('R', 0, 0, W, D, 'o'), ('L', 33, 35, 33, D - 35, 'i'), ('L', W - 33, 35, W - 33, D - 35, 'i'),
+         ('L', 33, 35, W - 33, 35, 'i'), ('L', 33, D - 35, W - 33, D - 35, 'i'), ('L', 515, 35, 515, D - 35, 'i'),
+         ('R', 45, 50, 505, 95, 'i'), ('R', 120, 170, 420, 300, 'i'), ('L', 120, 170, 420, 300, 'i'), ('L', 120, 300, 420, 170, 'i'),
+         ('T', 270, 245, 'TOUCH MONITOR'), ('R', 525, 45, 815, 95, 'i'), ('R', 530, 110, 812, 355, 'g'), ('T', 671, 225, 'SCANNER'), ('T', 671, 260, '297×210 종이 위치')]
+    F = [('R', 30, 0, W - 30, 50, 'f'), ('R', 0, 50, W, base, 'o'), ('R', 60, 120, W - 60, base - 60, 'g'), ('T', W / 2, 300, '도안 보관함 (조명)'),
+         ('R', 0, m, W, H, 'o'), ('L', 33, H - 40, W - 33, H - 40, 'i'),
+         ('R', 50, m + 70, 410, m + 260, 'i'), ('L', 50, m + 70, 410, m + 260, 'i'), ('L', 50, m + 260, 410, m + 70, 'i'),
+         ('R', 450, m + 70, 810, m + 260, 'i'), ('C', 470, m + 165, 8, 'o')]
+    for r in range(3):
+        for c in range(12):
+            F.append(('R', 495 + c * 25, m + 95 + r * 55, 505 + c * 25, m + 135 + r * 55, 'i'))
+    S = [('R', 20, 0, D - 20, 50, 'f'), ('R', 0, 50, D, base, 'o'), ('R', 0, m, D, H, 'o'), ('R', 30, H - 25, D - 30, H, 'i')]
+    X = [('R', 0, m, D, H, 'o'), ('R', 0, m + 260, D, H, 's'), ('R', 35, m + 280, D - 35, H - 20, 'w'),
+         ('R', 0, m + 70, 35, m + 260, 's'), ('R', D - 35, m + 70, D, m + 260, 's'), ('R', 0, m, D, m + 70, 'h'),
+         ('R', 140, m + 8, 260, m + 55, 'i'), ('T', 200, m + 38, 'SMPS'), ('R', 150, m + 90, 250, m + 150, 'i'), ('T', 200, m + 125, '미니PC'),
+         ('R', 0, 50, D, m, 'h')]
+    return dict(W=W, D=D, H=H, views=[
+        ('TOP VIEW', T, [('H', 0, W, 't', 0), ('H', 33, W - 33, 't', 1), ('V', 0, D, 'l', 0)], [(80, 120, 'PT-02')]),
+        ('SIDE VIEW', S, [('H', 0, D, 'b', 0), ('V', 0, H, 'r', 1), ('V', m, H, 'r', 0), ('V', 0, base, 'l', 0)], [(D / 2, 300, 'PT-02')]),
+        ('FRONT VIEW', F, [('H', 0, W, 'b', 0), ('V', 0, H, 'r', 1), ('V', m, H, 'r', 0), ('V', m + 70, m + 260, 'l', 0)], [(W / 2, 300, 'GL-01'), (30, m + 300, 'PT-02')]),
+        ('SECTION VIEW (모듈)', X, [('H', 0, D, 'b', 0), ('H', 35, D - 35, 't', 0), ('V', m, m + 70, 'l', 0), ('V', m + 70, m + 260, 'l', 1), ('V', m + 260, H, 'l', 2), ('V', m, H, 'r', 0)], [])])
+
 DETAILS = [   # (분류, 코드, 빌더) — 치수는 C안_가구배치 JSON 기준
     ('FU', '101', lambda: counter(3000, 700, 1100)),
     ('FU', '102', lambda: counter(4500, 700, 1100, glass=1500)),
     ('FU', '201', lambda: bench()),
     ('FU', '301', lambda: cubby(2100, 620, 2200, 7)),
-    ('FU', '303', lambda: cubby(457 * 6, 457, 2000, 6, shoe=350, hanger=False)),
     ('FU', '401', lambda: table(4457, 600, 700, stools=6)),
     ('FU', '501', lambda: fence_cushion()),
     ('FU', '502', lambda: fence_steel()),
@@ -326,9 +383,9 @@ DETAILS = [   # (분류, 코드, 빌더) — 치수는 C안_가구배치 JSON �
     ('FU', '701', lambda: airgun(2400, 480, 750, 4, back=1480)),
     ('FU', '801', lambda: diaper(1200, 700, 900)),
     ('FU', '802', lambda: vanity(1700, 600, 850)),
-    ('FU', '1101', lambda: drawing_table(3400, 800, 700)),
+    ('FU', '1101', lambda: sketch_table(3400, 800, 700)),
     ('FU', '1501', lambda: stand(2300, 600, 1200)),
-    ('KS', '1102', lambda: kiosk(1000, 600, 1600)),
+    ('KS', '1102', lambda: sketch_kiosk()),
     ('KS', '1201', lambda: kiosk22(500, 600, 1200)),
     ('KS', '1202', lambda: kiosk55(900, 550, 1500)),
 ]
