@@ -1,0 +1,356 @@
+"""제작 가구 상세도 (TOP / FRONT / SIDE + SPEC). 로컬 mm 좌표 DSL → 종이 mm."""
+from draw_common import *
+
+MAT = {
+    'AM-01': 'APP. ARTIFICIAL MARBLE FIN. (그레이)', 'AM-02': 'APP. ARTIFICIAL MARBLE FIN. (화이트)',
+    'AM-03': 'APP. ARTIFICIAL MARBLE FIN. (옐로)', 'LE-14': 'APP. LEATHERETTE FIN. (옐로)',
+    'PT-01': 'APP. PAINT FIN. (지정색)', 'PT-02': 'APP. PAINT FIN. (블랙)', 'GL-01': 'TEMPERED GLASS 8T',
+    'AC-01': 'CLEAR ACRYLIC 10T', 'ST-01': 'STEEL, POWDER COATING (지정색)', 'NT-01': 'SAFETY NET (지정색)',
+    'CU-01': 'CUSHION 50T + LEATHERETTE', 'SS-01': 'STAINLESS FAUCET / FITTING',
+}
+
+DEFS = '''<defs>
+<pattern id="hc" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="0.8" cy="0.8" r="0.22" fill="#777"/><circle cx="2.4" cy="2.4" r="0.22" fill="#777"/></pattern>
+<pattern id="hg" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#8fb4c0" stroke-width="0.15"/></pattern>
+<pattern id="hn" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L3,0 M0,0 L0,3" stroke="#888" stroke-width="0.12"/></pattern>
+<pattern id="hm" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.4" cy="1.9" r="0.2" fill="#aaa"/><circle cx="4.9" cy="5.1" r="0.18" fill="#bbb"/></pattern>
+</defs>'''
+
+STY = {'o': (0.3, '#000', 'none', None), 'i': (0.15, '#222', 'none', None), 'h': (0.13, '#444', 'none', '1 0.6'),
+       'g': (0.15, '#24606f', 'url(#hg)', None), 'c': (0.25, '#000', 'url(#hc)', None), 'n': (0.15, '#333', 'url(#hn)', None),
+       'm': (0.25, '#000', 'url(#hm)', None), 'f': (0.15, '#333', '#e9e9e9', None), 'k': (0.15, '#000', '#333', None),
+       'w': (0.25, '#000', '#fff', None)}
+
+class V:
+    def __init__(self, ox, oy, s, up):
+        self.ox, self.oy, self.k, self.up = ox, oy, 1.0 / s, up
+    def x(self, u): return self.ox + u * self.k
+    def y(self, v): return self.oy - v * self.k if self.up else self.oy + v * self.k
+
+def render(prims, v):
+    o = []
+    for p in prims:
+        t = p[0]
+        if t == 'R':
+            _, u1, v1, u2, v2, kd = p[:6]
+            sw, c, fill, da = STY[kd]
+            X1, X2 = sorted((v.x(u1), v.x(u2))); Y1, Y2 = sorted((v.y(v1), v.y(v2)))
+            rx = p[6] * v.k if len(p) > 6 else 0
+            o.append(rect(X1, Y1, X2 - X1, Y2 - Y1, sw, c, fill, da, rx=rx))
+        elif t == 'L':
+            _, u1, v1, u2, v2, kd = p
+            sw, c, _, da = STY[kd]
+            o.append(line(v.x(u1), v.y(v1), v.x(u2), v.y(v2), sw, c, da))
+        elif t == 'C':
+            _, u, w, r, kd = p
+            sw, c, fill, da = STY[kd]
+            o.append(circle(v.x(u), v.y(w), r * v.k, sw, c, fill))
+        elif t == 'T':
+            _, u, w, s = p
+            o.append(text(v.x(u), v.y(w), s, 1.6, 'middle', fill='#333'))
+    return ''.join(o)
+
+def dims(ds, v, ext):
+    """ds: ('H', u1, u2, v_ref, lvl) 아래(+)/위(-) ; ('V', v1, v2, u_ref, lvl) 오른쪽(+)/왼쪽(-)."""
+    o = []
+    umin, umax, vmin, vmax = ext
+    for d in ds:
+        if d[0] == 'H':
+            _, u1, u2, side, lvl = d
+            if side == 'b':
+                yb = max(v.y(vmin), v.y(vmax)); y = yb + 5 + 4.5 * lvl
+            else:
+                yb = min(v.y(vmin), v.y(vmax)); y = yb - 5 - 4.5 * lvl
+            o.append(hdim(v.x(u1), v.x(u2), y, fmt(abs(u2 - u1)), ext_from=yb + (1 if side == 'b' else -1)))
+        else:
+            _, v1, v2, side, lvl = d
+            if side == 'r':
+                xb = v.x(umax); x = xb + 5 + 4.5 * lvl
+            else:
+                xb = v.x(umin); x = xb - 5 - 4.5 * lvl
+            o.append(vdim(v.y(v1), v.y(v2), x, fmt(abs(v2 - v1)), ext_from=xb + (1 if side == 'r' else -1)))
+    return ''.join(o)
+
+def mats(ms, v, cell_bottom, obj_bottom=None):
+    o = []
+    for i, (u, w, code) in enumerate(ms):
+        px, py = v.x(u), v.y(w)
+        base = min((obj_bottom or cell_bottom) + 16, cell_bottom - 4 - (len(ms) - 1) * 4.2)
+        ty = base + i * 4.2
+        tx = px - 4
+        o.append(line(px, py, px, ty, 0.12) + line(px, ty, tx + 0.6, ty, 0.12) + circle(px, py, 0.35, 0.1, '#111', '#111'))
+        o.append(mat_tag(tx - 0, ty, code, MAT[code]).replace(f'x="{tx:.2f}"', f'x="{tx:.2f}"'))
+    return ''.join(o)
+
+STD = [5, 10, 15, 20, 25, 30, 40, 50, 60]
+
+# ─────────── 가구 정의 ───────────
+def counter(W, D, H, glass=0, drawers=True):
+    top = 30; kick = 50
+    T = [('R', 0, 0, W, D, 'm', 20), ('L', 0, 50, W, 50, 'h')]
+    if glass:
+        T.append(('R', W - glass, 60, W - 20, D - 60, 'g'))
+    F = [('R', 0, H - top, W, H, 'm'), ('R', 0, kick, W, H - top, 'o'), ('R', 50, 0, W - 50, kick, 'f')]
+    if glass:
+        F += [('R', W - glass, kick + 450, W - 30, H - top - 20, 'g'), ('L', W - glass, kick, W - glass, H - top, 'i')]
+    S = [('R', 0, H - top, D, H, 'm'), ('R', 0, kick, D - 50, H - top, 'o'), ('R', 50, 0, D - 100, kick, 'f'),
+         ('L', 0, H - 250, D - 50, H - 250, 'h')]
+    R = [('R', 0, H - top, W, H, 'm'), ('R', 0, kick, W, H - top, 'o')]
+    n = max(2, int((W - 400) // 650))
+    dw = (W - 400) / n
+    if drawers:
+        for i in range(n):
+            R.append(('R', 200 + i * dw, H - top - 200, 200 + (i + 1) * dw, H - top, 'i'))
+            R.append(('T', 200 + (i + 0.5) * dw, H - top - 115, 'DRAWER'))
+        R += [('L', 200, kick, 200, H - top, 'i'), ('L', W - 200, kick, W - 200, H - top, 'i'),
+              ('L', 200, kick, W - 200, H - top - 200, 'h'), ('L', 200, H - top - 200, W - 200, kick, 'h')]
+    dimsT = [('H', 0, W, 't', 0), ('V', 0, D, 'l', 0)]
+    dimsF = [('H', 0, W, 'b', 0), ('V', 0, H, 'r', 1), ('V', 0, kick, 'r', 0), ('V', H - top, H, 'r', 0)]
+    if glass:
+        dimsF.append(('H', W - glass, W, 't', 0))
+    dimsS = [('H', 0, D, 'b', 0), ('V', 0, H, 'r', 0)]
+    dimsR = [('H', 0, W, 'b', 0)] + ([('H', 200, 200 + dw, 't', 0)] if drawers else [])
+    mF = [(W * 0.3, H - 15, 'AM-01'), (W * 0.5, H * 0.5, 'PT-01')] + ([(W - glass / 2, H * 0.6, 'GL-01')] if glass else [])
+    return dict(W=W, D=D, H=H, views=[('TOP VIEW', T, dimsT, [(W * 0.4, D * 0.5, 'AM-01')]),
+                                      ('SIDE VIEW', S, dimsS, []),
+                                      ('FRONT VIEW (고객측)', F, dimsF, mF),
+                                      ('REAR VIEW (운영자측)', R, dimsR, [])])
+
+def bench(L=2000, D=450, H=450):
+    T = [('R', 0, 0, L, D, 'c', 10)]
+    F = [('R', 0, 0, L, H, 'c', 10)]
+    S = [('R', 0, 0, D, H, 'o', 10), ('R', 25, 25, D - 25, H - 60, 'i'), ('R', 9, H - 59, D - 9, H - 9, 'c'),
+         ('T', D / 2, H / 2 - 20, '9T 합판 박스')]
+    return dict(W=L, D=D, H=H, views=[('TOP VIEW', T, [('H', 0, L, 't', 0), ('V', 0, D, 'l', 0)], [(L * 0.35, D / 2, 'LE-14')]),
+                                      ('SECTION VIEW', S, [('H', 0, D, 'b', 0), ('V', 0, H, 'r', 0), ('V', H - 59, H, 'r', 1)], [(D / 2, H - 30, 'CU-01')]),
+                                      ('FRONT VIEW', F, [('H', 0, L, 'b', 0), ('V', 0, H, 'r', 0)], [(L * 0.35, H / 2, 'LE-14')]), None])
+
+def cubby(W, D, H, cols, shoe=0, hanger=True):
+    cw = W / cols; plinth = 50; top_shelf = 400
+    F = [('R', 0, 0, W, H, 'o'), ('R', 0, 0, W, plinth, 'f')]
+    for i in range(1, cols):
+        F.append(('L', i * cw, plinth, i * cw, H, 'i'))
+    F.append(('L', 0, H - top_shelf, W, H - top_shelf, 'i'))
+    if shoe:
+        F.append(('L', 0, plinth + shoe, W, plinth + shoe, 'i'))
+        for i in range(cols):
+            F.append(('T', (i + 0.5) * cw, plinth + shoe / 2 - 20, 'SHOE'))
+    if hanger:
+        for i in range(cols):
+            F.append(('L', i * cw + 60, H - top_shelf - 80, (i + 1) * cw - 60, H - top_shelf - 80, 'h'))
+            F.append(('T', (i + 0.5) * cw, (H - top_shelf + plinth + shoe) / 2, 'HANGER'))
+    T = [('R', 0, 0, W, D, 'o')] + [('L', i * cw, 0, i * cw, D, 'h') for i in range(1, cols)]
+    S = [('R', 0, 0, D, H, 'o'), ('R', 0, 0, D, plinth, 'f'), ('L', 0, H - top_shelf, D, H - top_shelf, 'i'),
+         ('C', D / 2, H - top_shelf - 80, 15, 'i')] + ([('L', 0, plinth + shoe, D, plinth + shoe, 'i')] if shoe else [])
+    dF = [('H', 0, W, 'b', 0), ('H', 0, cw, 't', 0), ('V', 0, H, 'r', 1), ('V', H - top_shelf, H, 'r', 0), ('V', 0, plinth, 'r', 0)]
+    if shoe:
+        dF.append(('V', plinth, plinth + shoe, 'l', 0))
+    return dict(W=W, D=D, H=H, views=[('TOP VIEW', T, [('H', 0, W, 't', 0), ('V', 0, D, 'l', 0)], []),
+                                      ('SIDE VIEW', S, [('H', 0, D, 'b', 0), ('V', 0, H, 'r', 0)], []),
+                                      ('FRONT VIEW', F, dF, [(cw * 0.5, H - 200, 'PT-01')]), None])
+
+def table(L, D, H, stools=0, stool_d=380, stool_h=450):
+    top = 30; leg = 60
+    T = [('R', 0, 0, L, D, 'o')]
+    F = [('R', 0, H - top, L, H, 'o'), ('R', 40, 0, 40 + leg, H - top, 'o'), ('R', L - 40 - leg, 0, L - 40, H - top, 'o')]
+    if L > 2400:
+        F.append(('R', L / 2 - leg / 2, 0, L / 2 + leg / 2, H - top, 'o'))
+    S = [('R', 0, H - top, D, H, 'o'), ('R', D / 2 - leg / 2, 0, D / 2 + leg / 2, H - top, 'o')]
+    if stools:
+        pitch = L / stools
+        for i in range(stools):
+            T.append(('C', (i + 0.5) * pitch, D + 250, stool_d / 2, 'h'))
+            F.append(('R', (i + 0.5) * pitch - stool_d / 2, 0, (i + 0.5) * pitch + stool_d / 2, stool_h, 'h'))
+        S.append(('R', D + 60, 0, D + 60 + stool_d, stool_h, 'h'))
+    dS = [('H', 0, D, 'b', 0), ('V', 0, H, 'r', 0)] + ([('V', 0, stool_h, 'l', 0)] if stools else [])
+    return dict(W=L, D=D + (500 if stools else 0), H=H,
+                views=[('TOP VIEW', T, [('H', 0, L, 't', 0), ('V', 0, D, 'l', 0)], [(L * 0.3, D / 2, 'AM-02')]),
+                       ('SIDE VIEW', S, dS, []),
+                       ('FRONT VIEW', F, [('H', 0, L, 'b', 0), ('V', 0, H, 'r', 0)], [(70, H * 0.4, 'ST-01')]), None])
+
+def fence_cushion(L=2000, T_=150, H=900):
+    T = [('R', 0, 0, L, T_, 'c', 20)]
+    F = [('R', 0, 0, L, H, 'c', 40)]
+    S = [('R', 0, 0, T_, H, 'o', 30), ('R', 30, 0, T_ - 30, H - 40, 'i'), ('T', T_ / 2, H / 2, 'CORE')]
+    return dict(W=L, D=T_, H=H, views=[('TOP VIEW', T, [('H', 0, L, 't', 0), ('V', 0, T_, 'l', 0)], []),
+                                       ('SECTION VIEW', S, [('H', 0, T_, 'b', 0), ('V', 0, H, 'r', 0)], [(T_ / 2, H * 0.7, 'CU-01')]),
+                                       ('FRONT VIEW (1 모듈)', F, [('H', 0, L, 'b', 0), ('V', 0, H, 'r', 0)], [(L * 0.4, H / 2, 'LE-14')]), None])
+
+def fence_steel(L=2400, H=1200, net=True):
+    p = 50
+    F = [('R', 0, 0, p, H, 'w'), ('R', L - p, 0, L, H, 'w'), ('R', 0, H - 40, L, H, 'o'), ('R', 0, 80, L, 120, 'o'),
+         ('R', 0, H, p, H + 30, 'k'), ('R', L - p, H, L, H + 30, 'k')]
+    if net:
+        F.append(('R', p + 30, 150, L - p - 30, H - 70, 'n'))
+    T = [('C', p / 2, 30, p / 2, 'o'), ('C', L - p / 2, 30, p / 2, 'o'), ('L', p, 30, L - p, 30, 'o')]
+    S = [('R', 0, 0, p, H, 'w'), ('R', -10, H, p + 10, H + 30, 'k'), ('R', -20, 0, p + 20, 10, 'f')]
+    return dict(W=L, D=60, H=H + 30, views=[('TOP VIEW', T, [('H', 0, L, 't', 0)], []),
+                                            ('SIDE VIEW', S, [('V', 0, H + 30, 'r', 0)], []),
+                                            ('FRONT VIEW (1 모듈)', F, [('H', 0, L, 'b', 0), ('V', 0, H + 30, 'r', 0), ('V', 80, 120, 'l', 0)],
+                                             [(L * 0.5, H * 0.5, 'NT-01'), (p / 2, H * 0.3, 'ST-01'), (L - p / 2, H + 15, 'CU-01')]), None])
+
+def trough(W, D, H, taps=3, kind='sink'):
+    kick = 80; top = 50
+    T = [('R', 0, 0, W, D, 'm', 30), ('R', 120, 150, W - 120, D - 200, 'o', 60)]
+    for i in range(taps):
+        T.append(('C', W * (i + 0.5) / taps, 90, 30, 'k'))
+    F = [('R', 0, H - top, W, H, 'm'), ('R', 0, kick, W, H - top, 'o'), ('R', 50, 0, W - 50, kick, 'f'),
+         ('L', 120, H - top - 150, W - 120, H - top - 150, 'h')]
+    for i in range(1, taps):
+        F.append(('L', W * i / taps, kick, W * i / taps, H - top - 160, 'i'))
+    for i in range(taps):
+        cx = W * (i + 0.5) / taps
+        F += [('R', cx - 15, H, cx + 15, H + 180, 'o'), ('R', cx - 15, H + 150, cx + 120, H + 180, 'o')]
+    S = [('R', 0, H - top, D, H, 'm'), ('R', 0, kick, D, H - top, 'o'), ('R', 50, 0, D - 50, kick, 'f'),
+         ('R', 150, H - 200, D - 200, H, 'h'), ('R', 75, H, 105, H + 180, 'o')]
+    mc = 'AM-03' if kind == 'sink' else 'PT-02'
+    return dict(W=W, D=D, H=H + 180, views=[('TOP VIEW', T, [('H', 0, W, 't', 0), ('V', 0, D, 'l', 0)], [(W * 0.25, D * 0.5, mc), (W / taps / 2, 90, 'SS-01')]),
+                                            ('SIDE VIEW', S, [('H', 0, D, 'b', 0), ('V', 0, H, 'r', 0)], []),
+                                            ('FRONT VIEW', F, [('H', 0, W, 'b', 0), ('V', 0, H, 'r', 0), ('V', 0, kick, 'l', 0)], [(W * 0.4, H * 0.5, mc)]), None])
+
+def airgun(W, D, H, guns=4):
+    kick = 80; back = 1250
+    T = [('R', 0, 0, W, D, 'o'), ('R', 0, 0, W, 60, 'f')]
+    F = [('R', 0, kick, W, H, 'o'), ('R', 50, 0, W - 50, kick, 'f'), ('R', 0, H, W, back, 'o')]
+    for i in range(guns):
+        cx = W * (i + 0.5) / guns
+        T.append(('C', cx, 200, 60, 'i'))
+        F += [('R', cx - 60, back - 300, cx + 60, back - 180, 'k'), ('L', cx, back - 300, cx, H + 120, 'i'),
+              ('R', cx - 40, H + 40, cx + 40, H + 160, 'o')]
+        F.append(('L', cx - W / guns / 2 + 30, kick + 20, cx - W / guns / 2 + 30, H - 20, 'i') if i else ('L', 0, 0, 0, 0, 'i'))
+    S = [('R', 0, kick, D, H, 'o'), ('R', 50, 0, D - 50, kick, 'f'), ('R', 0, H, 60, back, 'o'), ('R', 60, back - 300, 180, back - 180, 'k')]
+    return dict(W=W, D=D, H=back, views=[('TOP VIEW', T, [('H', 0, W, 't', 0), ('V', 0, D, 'l', 0)], []),
+                                         ('SIDE VIEW', S, [('H', 0, D, 'b', 0), ('V', 0, H, 'r', 0), ('V', H, back, 'r', 0)], []),
+                                         ('FRONT VIEW', F, [('H', 0, W, 'b', 0), ('V', 0, H, 'r', 0), ('V', 0, back, 'r', 1)],
+                                          [(W * 0.2, H * 0.5, 'PT-02'), (W * 0.62, back - 240, 'SS-01')]), None])
+
+def diaper(W, D, H):
+    kick = 80; rail = 100
+    T = [('R', 0, 0, W, D, 'o'), ('R', 40, 40, W - 40, D - 40, 'c', 40), ('R', 0, 0, W, 30, 'f'), ('R', 0, 0, 30, D, 'f'), ('R', W - 30, 0, W, D, 'f')]
+    F = [('R', 0, kick, W, H, 'o'), ('R', 50, 0, W - 50, kick, 'f'), ('R', 0, H, 30, H + rail, 'o'), ('R', W - 30, H, W, H + rail, 'o'),
+         ('R', 30, H, W - 30, H + 60, 'c'), ('L', W / 2, kick + 20, W / 2, H - 50, 'i'), ('R', 30, kick + 20, W - 30, H - 50, 'i')]
+    S = [('R', 0, kick, D, H, 'o'), ('R', 50, 0, D - 50, kick, 'f'), ('R', 0, H, 30, H + rail, 'o'), ('R', 30, H, D, H + 60, 'c')]
+    return dict(W=W, D=D, H=H + rail, views=[('TOP VIEW', T, [('H', 0, W, 't', 0), ('V', 0, D, 'l', 0)], [(W * 0.5, D * 0.5, 'CU-01')]),
+                                             ('SIDE VIEW', S, [('H', 0, D, 'b', 0), ('V', 0, H, 'r', 0), ('V', H, H + rail, 'r', 1)], []),
+                                             ('FRONT VIEW', F, [('H', 0, W, 'b', 0), ('V', 0, H, 'r', 0)], [(W * 0.25, H * 0.5, 'AM-02')]), None])
+
+def vanity(W, D, H):
+    kick = 80; top = 30
+    T = [('R', 0, 0, W, D, 'm', 20), ('R', 100, 120, 600, D - 120, 'o', 120), ('C', 350, 70, 25, 'k'), ('C', W - 300, D / 2, 100, 'o')]
+    F = [('R', 0, H - top, W, H, 'm'), ('R', 0, kick, W, H - top, 'o'), ('R', 50, 0, W - 50, kick, 'f'),
+         ('L', 700, kick, 700, H - top, 'i'), ('L', 700 + (W - 700) / 2, kick, 700 + (W - 700) / 2, H - top, 'i'),
+         ('R', 100, H - top - 180, 600, H - top, 'h'), ('R', 340, H, 360, H + 200, 'o')]
+    S = [('R', 0, H - top, D, H, 'm'), ('R', 0, kick, D, H - top, 'o'), ('R', 50, 0, D - 50, kick, 'f'), ('R', 120, H - 200, D - 120, H, 'h')]
+    return dict(W=W, D=D, H=H + 200, views=[('TOP VIEW', T, [('H', 0, W, 't', 0), ('V', 0, D, 'l', 0), ('H', 100, 600, 'b', 0)], [(W - 300, D / 2, 'PT-01')]),
+                                            ('SIDE VIEW', S, [('H', 0, D, 'b', 0), ('V', 0, H, 'r', 0)], []),
+                                            ('FRONT VIEW', F, [('H', 0, W, 'b', 0), ('V', 0, H, 'r', 0)], [(W * 0.15, H - 15, 'AM-02'), (W * 0.7, H * 0.5, 'PT-01')]), None])
+
+def drawing_table(W, D, H):
+    top = 30; apron = 140; leg = 50
+    T = [('R', 0, 0, W, D, 'o'), ('R', 150, D / 2 - 160, W - 150, D / 2 + 160, 'f'), ('T', W / 2, D / 2 + 30, 'LIGHT BOX')]
+    F = [('R', 0, H - top, W, H, 'o'), ('R', 0, H - top - apron, W, H - top, 'o')]
+    n = 6
+    for i in range(n):
+        F.append(('R', 60 + i * (W - 120) / n + 10, H - top - apron + 15, 60 + (i + 1) * (W - 120) / n - 10, H - top - 15, 'i'))
+    F += [('R', 20, 0, 20 + leg, H - top - apron, 'o'), ('R', W - 20 - leg, 0, W - 20, H - top - apron, 'o'),
+          ('R', W / 2 - 300, 120, W / 2 + 300, 380, 'o'), ('T', W / 2, 230, 'TOOL BOX'), ('T', W / 2, H - top - 60, '6칸 종이보관함')]
+    S = [('R', 0, H - top, D, H, 'o'), ('R', 0, H - top - apron, D, H - top, 'o'), ('R', 20, 0, 20 + leg, H - top - apron, 'o'),
+         ('R', D - 20 - leg, 0, D - 20, H - top - apron, 'o'), ('R', D / 2 - 160, H - top - 60, D / 2 + 160, H - top, 'h')]
+    return dict(W=W, D=D, H=H, views=[('TOP VIEW', T, [('H', 0, W, 't', 0), ('V', 0, D, 'l', 0)], [(W * 0.2, D * 0.3, 'PT-01')]),
+                                      ('SIDE VIEW', S, [('H', 0, D, 'b', 0), ('V', 0, H, 'r', 0), ('V', H - top - apron, H, 'r', 1)], []),
+                                      ('FRONT VIEW', F, [('H', 0, W, 'b', 0), ('V', 0, H, 'r', 0)], [(35, 200, 'ST-01')]), None])
+
+def kiosk(W, D, H):
+    F = [('R', 0, 0, W, H, 'o'), ('R', 0, 0, W, 60, 'f'), ('R', W / 2 - 300, 900, W / 2 + 300, 1260, 'k'), ('T', W / 2, 1060, 'DISPLAY'),
+         ('C', W / 2, 1380, 20, 'k'), ('T', W / 2, 1440, 'CAMERA'), ('R', 60, 460, W - 60, 760, 'i'), ('T', W / 2, 600, '도안 보관함'),
+         ('R', 60, 100, W - 60, 420, 'i'), ('T', W / 2, 250, 'PC 보관함 (통풍구)')]
+    for i in range(6):
+        F.append(('L', 120 + i * 40, 140, 120 + i * 40, 200, 'i'))
+    T = [('R', 0, 0, W, D, 'o'), ('L', 0, D - 40, W, D - 40, 'h')]
+    S = [('R', 0, 0, D, H, 'o'), ('R', 0, 0, D, 60, 'f'), ('R', D - 40, 900, D, 1260, 'k')]
+    return dict(W=W, D=D, H=H, views=[('TOP VIEW', T, [('H', 0, W, 't', 0), ('V', 0, D, 'l', 0)], []),
+                                      ('SIDE VIEW', S, [('H', 0, D, 'b', 0), ('V', 0, H, 'r', 0), ('V', 900, 1260, 'l', 0)], []),
+                                      ('FRONT VIEW', F, [('H', 0, W, 'b', 0), ('V', 0, H, 'r', 0), ('V', 0, 900, 'l', 0)], [(80, 300, 'ST-01')]), None])
+
+def stand(W, D, H):
+    p = 50; base = 250
+    F = [('R', 0, 0, p, H, 'o'), ('R', W - p, 0, W, H, 'o'), ('R', 0, H - p, W, H, 'o'), ('R', p, 0, W - p, base, 'o'),
+         ('R', p, base, W - p, H - p, 'g'), ('T', W / 2, base / 2, 'TOOL BOX')]
+    T = [('R', 0, 0, W, D, 'o', 30), ('R', 0, D / 2 - 15, W, D / 2 + 15, 'g')]
+    S = [('R', 0, 0, D, base, 'o'), ('R', D / 2 - 25, base, D / 2 + 25, H, 'o'), ('R', D / 2 - 5, base, D / 2 + 5, H - p, 'g')]
+    return dict(W=W, D=D, H=H, views=[('TOP VIEW', T, [('H', 0, W, 't', 0), ('V', 0, D, 'l', 0)], []),
+                                      ('SIDE VIEW', S, [('H', 0, D, 'b', 0), ('V', 0, H, 'r', 0), ('V', 0, base, 'r', 1)], [(D / 2, H * 0.6, 'AC-01')]),
+                                      ('FRONT VIEW', F, [('H', 0, W, 'b', 0), ('V', 0, H, 'r', 0)], [(25, H * 0.5, 'ST-01'), (W * 0.6, H * 0.6, 'AC-01')]), None])
+
+DETAILS = [
+    ('101', lambda: counter(3000, 700, 1100)),
+    ('102', lambda: counter(4500, 700, 1100, glass=1500)),
+    ('201', lambda: bench()),
+    ('301', lambda: cubby(2400, 600, 1800, 4)),
+    ('303', lambda: cubby(3000, 600, 2000, 5, shoe=350)),
+    ('401', lambda: table(4400, 600, 700, stools=6)),
+    ('501', lambda: fence_cushion()),
+    ('502', lambda: fence_steel()),
+    ('601', lambda: trough(3000, 1046, 600, 3)),
+    ('701', lambda: airgun(3000, 1046, 750, 4)),
+    ('801', lambda: diaper(1200, 700, 900)),
+    ('802', lambda: vanity(1700, 600, 850)),
+    ('1101', lambda: drawing_table(3400, 800, 700)),
+    ('1102', lambda: kiosk(1000, 600, 1600)),
+    ('1501', lambda: stand(2300, 600, 1200)),
+]
+
+CELLS = [(5, 5, 186.5, 148.5), (186.5, 5, 368, 148.5), (5, 148.5, 186.5, 292), (186.5, 148.5, 368, 292)]
+
+def detail_sheet(code, spec, T, qty, locs):
+    o = [DEFS]
+    W, D, H = spec['W'], spec['D'], spec['H']
+    s = next(s for s in STD if W / s <= 140 and max(D, H) / s <= 88 and D / s <= 120)
+    for i, (x1, y1, x2, y2) in enumerate(CELLS):
+        o.append(rect(x1, y1, x2 - x1, y2 - y1, 0.3))
+    for i, vw in enumerate(spec['views']):
+        x1, y1, x2, y2 = CELLS[i]
+        if vw is None:
+            continue
+        name, prims, ds, ms = vw
+        us = [p for p in prims if p[0] in 'RL']
+        umin = min(min(p[1], p[3]) for p in us); umax = max(max(p[1], p[3]) for p in us)
+        vmin = min(min(p[2], p[4]) for p in us); vmax = max(max(p[2], p[4]) for p in us)
+        k = 1 / s
+        top_view = name.startswith('TOP')
+        cx = (x1 + x2) / 2 - (umin + umax) / 2 * k
+        ch = y2 - 8 - y1
+        if top_view:
+            oy = y1 + ch / 2 - (vmin + vmax) / 2 * k - 4
+            v = V(cx, oy, s, False)
+        else:
+            oy = y1 + ch / 2 + (vmin + vmax) / 2 * k + 2
+            v = V(cx, oy, s, True)
+        o.append(render(prims, v))
+        o.append(dims(ds, v, (umin, umax, vmin, vmax)))
+        if not top_view:
+            o.append(line(v.x(umin) - 12, v.y(0), v.x(umax) + 12, v.y(0), 0.35))
+        o.append(mats(ms, v, y2 - 9, max(v.y(vmin), v.y(vmax))))
+        o.append(view_title(x1, x2, y2 - 8, i + 1, name, f'A3 : 1/{s}'))
+    # 4번째 칸: SPEC
+    x1, y1, x2, y2 = CELLS[3]
+    if spec['views'][3] is None:
+        rows = [('CODE', f'FU {code}'), ('품명', T['ko']), ('NAME', T['en']), ('구분', T['src']), ('SIZE (W×D×H)', T['size']),
+                ('마감', T['fin']), ('수량', qty), ('위치', locs), ('참조', T['ref'] + ' (261124 마감재·가구 PDF)'), ('비고', T['note'] or '-')]
+        yy = y1 + 12
+        o.append(text(x1 + 8, y1 + 9, 'SPECIFICATION', 3.0, weight=700))
+        for k_, v_ in rows:
+            o.append(line(x1 + 8, yy + 2.5, x2 - 8, yy + 2.5, 0.12, '#999'))
+            o.append(text(x1 + 9, yy + 8.5, k_, 2.1, fill='#555'))
+            # 긴 값 줄바꿈
+            val = str(v_); lines_ = []
+            while len(val) > 44:
+                cut = val.rfind(' ', 0, 44); cut = cut if cut > 10 else 44
+                lines_.append(val[:cut]); val = val[cut:].strip()
+            lines_.append(val)
+            for j, ln in enumerate(lines_):
+                o.append(text(x1 + 40, yy + 8.5 + j * 3.6, ln, 2.3, weight=500 if k_ in ('CODE', '품명') else 400))
+            yy += 9 + 3.6 * (len(lines_) - 1)
+        o.append(text(x1 + 9, y2 - 14, '※ 제안 치수 — 시공사 샵드로잉에서 현장 실측 후 확정', 2.0, fill='#c0392b'))
+        o.append(view_title(x1, x2, y2 - 8, 4, 'SPEC / NOTE', '-'))
+    return ''.join(o), s
