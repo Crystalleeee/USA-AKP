@@ -7,11 +7,15 @@ from draw_common import *
 import draw_common
 from draw_plans import Plan
 from draw_details import DETAILS, detail_sheet
-from types2 import T as TYPES, parse
+from types2 import T as TYPES, parse, PRODUCT
+from ready import ready_pages
+import math
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 if len(sys.argv) > 3 and os.path.exists(sys.argv[3]):
     draw_common.set_logo(sys.argv[3])
+if len(sys.argv) > 4 and os.path.exists(sys.argv[4]):
+    draw_common.set_dlogo(sys.argv[4])
 d = json.load(open(SRC, encoding='utf-8'))
 plan = next(o for o in d['options'] if o['name'] == 'C안_가구배치')['plan']
 P = Plan(plan)
@@ -57,9 +61,12 @@ ROWS.append(dict(k='_403', t=dict(cat='FU', code='403', ko='파티룸 식음 테
 ROWS.sort(key=lambda r: (r['t']['cat'] != 'FU', int(r['t']['code'])))
 
 det_codes = {(c, code) for c, code, _ in DETAILS}
+READY = [k for k in PRODUCT if cnt[k] > 0]
+READY.sort(key=lambda k: (int(TYPES[k]['code']), TYPES[k]['parent'] is not None))
+ready_sheet = {k: f'FU-R{i // 8 + 1:02d}' for i, k in enumerate(READY)}
 fu_rows = [r for r in ROWS if r['t']['cat'] == 'FU']
 dk_rows = [r for r in ROWS if r['t']['cat'] in ('KS', 'DP')]
-n_fu = 2 + 4 + sum(1 for c, _, _ in DETAILS if c == 'FU')
+n_fu = 2 + 4 + sum(1 for c, _, _ in DETAILS if c == 'FU') + math.ceil(len(READY) / 8)
 n_dk = 2 + sum(1 for c, _, _ in DETAILS if c != 'FU')
 pages = []
 
@@ -93,8 +100,8 @@ def schedule(rows, title, sub, dwg, sheet, legend):
     for i, r in enumerate(rows):
         t = r['t']; tag = f"{t['cat']} {t['code']}"
         kinds = [r['k']] + [s for s, u in TYPES.items() if u['parent'] == r['k']]
-        vals = [tag, t['ko'], t['en'], t['src'], r['size'], t['fin'], r['qty'], r['loc'], t['note'] or '-',
-                f"{'DK' if t['cat'] != 'FU' else 'FU'}-{t['code']}" if (t['cat'], t['code']) in det_codes else '-']
+        dref = f"{'DK' if t['cat'] != 'FU' else 'FU'}-{t['code']}" if (t['cat'], t['code']) in det_codes else ready_sheet.get(r['k'], '-')
+        vals = [tag, t['ko'], t['en'], t['src'], r['size'], t['fin'], r['qty'], r['loc'], t['note'] or '-', dref]
         o.append(rect(x0, y, sum(w for _, w in cols), rh, 0.1, '#bbb', '#f6f6f6' if i % 2 else '#fff'))
         xx = x0
         for (nm, w), v in zip(cols, vals):
@@ -145,6 +152,12 @@ for cat, code, fn in DETAILS:
     svg_, s = detail_sheet(code, fn(), T, r['qty'], r['loc'])
     pages.append(page(svg_ + frame([f'FURNITURE FU {code}', f'({T["ko"]})'], f'FU-{code}', nxt(TOTAL), f'A3 : 1/{s}',
                                    legend=['단위: mm', '마감 태그 = 코드 | 번호'])))
+
+# ── 기성 가구 입면 ──
+items = [(TYPES[k]['code'], TYPES[k], PRODUCT[k], str(cnt[k]), ', '.join(sorted(zones[k]))) for k in READY]
+for i, body in enumerate(ready_pages(items, None)):
+    pages.append(page(body + frame(['READY-MADE FURNITURE', f'(기성 가구 입면 {i + 1})'], f'FU-R{i + 1:02d}', nxt(TOTAL), 'AS NOTED',
+                                   legend=['단위: mm', '제품 치수 = 제조사 페이지 값'])))
 
 # ═════ 디스플레이 · 키오스크 (KS / DP) ═════
 pages.append(schedule(dk_rows, 'DISPLAY & KIOSK SCHEDULE · 디스플레이·키오스크 일람표',

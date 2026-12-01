@@ -19,7 +19,7 @@ t('바테이블', 'FU', '401', '토들러존 바라보는 테이블', 'TODDLER-V
 t('바스툴', 'FU', '401', '바 스툴', 'BAR STOOL', '기성', '화이트 + 컬러 포인트', 'PDF 4-1', parent='바테이블')
 t('식음테이블', 'FU', '402', 'F&B 테이블', 'F&B TABLE', '기성', '화이트 + 컬러 포인트 / 유아의자 포함', 'PDF 4-2')
 t('식음의자', 'FU', '402', 'F&B 의자', 'F&B CHAIR', '기성', '화이트 + 컬러 포인트', 'PDF 4-2', parent='식음테이블')
-t('생일자테이블', 'FU', '404', '생일자 테이블', 'BIRTHDAY TABLE', '기성', '화이트', 'C안 기존', '파티룸 4실. 파티 테이블(403)은 C안 템플릿')
+t('생일자테이블', 'FU', '404', '생일자 테이블', 'BIRTHDAY TABLE', '기성', '화이트', 'PDF 4-3', '파티 테이블(403)과 같은 모델, 높이만 어린이용')
 t('수납벤치', 'FU', '405', '파티룸 수납 벤치', 'TOY STORAGE BENCH', '기성', 'IKEA SMÅSTAD 수납 벤치 (화이트)', '참고 링크', 'IKEA 90×52×48 cm')
 t('쿠션펜스', 'FU', '501', '쿠션 안전펜스', 'CUSHION FENCE', '제작', 'LE 레자 지정색', 'PDF 5-1', '토들러존 쿠션벽은 C안 실 경계로 표현')
 t('철제펜스', 'FU', '502', '철제 안전펜스', 'STEEL SAFETY FENCE', '기성+추가마감', '쿠션 + 졸탑 / 중앙 그물 (지정색)', 'PDF 5-2')
@@ -86,3 +86,30 @@ def info(name):
     if not p or p[1] not in T:
         return None
     return T[p[1]]
+
+
+# 기성 가구 제품 기준 — 261201 Interior Furniture Plan ver.03 (제품 페이지 2026-12-01 조회값)
+PRODUCT = {   # 종류: (구분, 제품, (W, D, H), 형태)
+    '체크데스크': ('IKEA · Contract', 'IKEA MITTZON desk 63×31 1/2" (H651~851)', (1600, 800, 750), 'desk'),
+    '통합보관함': ('상업용 전문 브랜드', 'Hallowell U1888-1HV-A-HG 1-tier locker', (457, 457, 1981), 'locker'),
+    '직원신발장': ('상업용 전문 브랜드', 'Regency 12"×15"×78" 6-tier locker', (305, 381, 1981), 'locker6'),
+    '바스툴': ('상업용 전문 브랜드', 'Flash Furniture ET-BT3503-18 stool', (400, 400, 457), 'stool'),
+    '식음테이블': ('IKEA · Contract', 'IKEA MITTZON conference table', (1200, 679, 749), 'table'),
+    '식음의자': ('IKEA · Contract', 'IKEA LÄKTARE conference chair', (549, 498, 829), 'chair'),
+    '생일자테이블': ('상업용 전문 브랜드', 'Correll Deluxe 30"×60" activity table (H483~737)', (1524, 762, 600), 'table'),
+    '수납벤치': ('IKEA · 지정 제품', 'IKEA SMÅSTAD bench with toy storage', (900, 520, 480), 'bench'),
+    '수유의자': ('상업용 전문 브랜드', 'Foundations SafeRocker 4304046 glider', (762, 737, 1092), 'rocker'),
+    '선반': ('IKEA · 지정 제품', 'IKEA OMAR 2 shelf sections 140×36×181', (1400, 360, 1810), 'shelf'),
+    '라이트테이블': ('상업용 전문 브랜드', 'Constructive Playthings elevatED LED Light Table (H457~610)', (660, 622, 610), 'table'),
+    '어린이책장': ('상업용 전문 브랜드', 'Community Playthings F645 Fixed Shelf', (1238, 368, 813), 'bookshelf'),
+    '휴게소파': ('상업용 전문 브랜드', 'Lesro Luxe Lounge "Open House" 3-seat sofa', (1829, 775, 787), 'sofa'),
+    '휴게테이블': ('IKEA · Contract', 'IKEA LISABO table 55 1/8×30 3/4"', (1400, 781, 740), 'table'),
+    '휴게의자': ('IKEA · Contract', 'IKEA LÄKTARE conference chair', (549, 498, 829), 'chair'),
+    '오피스데스크': ('IKEA · Contract', 'IKEA MITTZON desk 47 1/4×23 5/8" (H651~851)', (1200, 600, 740), 'desk'),
+    '사무의자': ('IKEA · Contract', 'IKEA HATTEFJÄLL office chair', (679, 679, 1140), 'officechair'),
+    '기저귀교환대': ('상업용 전문 브랜드', 'Koala Kare KB300-01 (벽부형)', (913, 102, 527), 'wallbox'),
+    '핸드드라이어': ('상업용 전문 브랜드', 'Excel Dryer XLERATOR XL-W (벽부형)', (298, 170, 322), 'wallbox'),
+}
+for _k, (_src, _p, _sz, _f) in PRODUCT.items():
+    if _k in T:
+        T[_k]['src'] = _src; T[_k]['fin'] = _p

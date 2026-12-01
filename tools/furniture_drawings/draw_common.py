@@ -75,6 +75,13 @@ def leader(x1, y1, x2, y2):
 
 # ── 프레임 & 타이틀블록 ──
 LOGO = None   # (data-uri, 세로/가로 비율)
+DLOGO = None  # d'strict 로고
+def set_dlogo(path):
+    import base64, struct
+    global DLOGO
+    b = open(path, 'rb').read()
+    w, h = struct.unpack('>II', b[16:24])
+    DLOGO = ('data:image/png;base64,' + base64.b64encode(b).decode(), h / w)
 def set_logo(path):
     import base64, struct
     global LOGO
@@ -109,7 +116,11 @@ def frame(title_lines, dwg_no, sheet_no, scale, legend=None, notes=None):
         o.append(text(X + W / 2, 18, 'Arte kids park', 4.0, 'middle', 700))
     o.append(text(X + W / 2, 24, 'SOUTHGLENN', 2.2, 'middle'))
     cell(30, 52, 'DESIGN')
-    o.append(text(X + W / 2, 45, "d'strict", 7.0, 'middle', 700))
+    if DLOGO:
+        lw = 30; lh = lw * DLOGO[1]
+        o.append(f'<image href="{DLOGO[0]}" x="{X + (W - lw) / 2:.2f}" y="{43 - lh:.2f}" width="{lw}" height="{lh:.2f}"/>')
+    else:
+        o.append(text(X + W / 2, 45, "d'strict", 7.0, 'middle', 700))
     cell(52, 80, 'LEGEND')
     for i, s in enumerate(legend or []):
         if isinstance(s, tuple):
