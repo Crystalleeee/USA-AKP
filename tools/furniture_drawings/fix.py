@@ -80,6 +80,13 @@ for e in [e for e in E if e['type'] == 'furniture' and -500 < e['x'] < W + 500]:
 # 5) MD창고 선반: 동측 벽 따라 2개 맞붙임 (안쪽 2,860에 1,400×2)
 mv('MD창고-선반-01', y=44634 + 122.5 + 10 + 700)
 mv('MD창고-선반-02', y=F['MD창고-선반-01']['y'] + 1400 + 20)
+# 현황(base) 고정 객체는 배치안에서 바꾸면 도구가 열지 않음 → 현황 값으로 되돌림
+_base = {e['id']: e for e in d['base']['entities']}
+for _o in d['options']:
+    for _i, _e in enumerate(_o['plan']['entities']):
+        if _e['id'] in _base and _e != _base[_e['id']]:
+            _keep = {k: _e[k] for k in ('officeLayout', 'officeSeats', 'fixturePlacement', 'floorFinish', 'spaceColor', 'hideLabel') if k in _e}
+            _o['plan']['entities'][_i] = dict(_base[_e['id']], **_keep)
 json.dump(d, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 open(OUT.replace('.json', '_fixlog.txt'), 'w', encoding='utf-8').write('\n'.join(log))
 print(len(log), 'changes')

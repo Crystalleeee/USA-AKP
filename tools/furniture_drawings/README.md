@@ -14,4 +14,6 @@
 
 폰트: Noto Sans KR 고정 굵기 TTF(400/500/700)를 `../fonts/nskr-<굵기>.ttf`에 둡니다 (Google Fonts).
 `topdf.js`는 Playwright(Chromium)가 필요합니다.
+주의: 현황(base)에 있는 고정 객체(예: 루프해치 사다리)는 배치안에서 이름·위치를 바꾸면 공간 도면 시뮬레이터가 "이 도구에서 저장한 평면 JSON 파일을 선택해 주세요"로 거부합니다 (invalid fixed geometry). rename.py·fix.py는 이 객체를 현황 값으로 되돌립니다.
+
 새 가구종류를 쓰면 `types2.py`의 `t(...)`와 `kind_of` 규칙에 추가하세요.

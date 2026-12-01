@@ -91,6 +91,13 @@ for (z, k), items in sorted(groups.items()):
     for i, (e, old) in enumerate(items):
         e['name'] = f'{z}-{k}-{i+1:02d}'
         log.append((e['name'], old, round(e['x']), round(e['y']), e['w'], e['d'], e.get('h')))
+# 현황(base) 고정 객체는 배치안에서 바꾸면 도구가 열지 않음 → 현황 값으로 되돌림
+_base = {e['id']: e for e in d['base']['entities']}
+for _o in d['options']:
+    for _i, _e in enumerate(_o['plan']['entities']):
+        if _e['id'] in _base and _e != _base[_e['id']]:
+            _keep = {k: _e[k] for k in ('officeLayout', 'officeSeats', 'fixturePlacement', 'floorFinish', 'spaceColor', 'hideLabel') if k in _e}
+            _o['plan']['entities'][_i] = dict(_base[_e['id']], **_keep)
 json.dump(d, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 cnt = collections.Counter(k for _, k, _, _ in rows)
 print('renamed', len(log), 'types', len(cnt))
