@@ -53,12 +53,12 @@ def vdim(y1, y2, x, label=None, ext_from=None, size=1.9):
     out.append(text(x - 0.7, (y1 + y2) / 2, label, size, 'middle', rot=-90))
     return ''.join(out)
 
-def fu_tag(x, y, code, size=1.9):
-    """FU | 101 태그 (x,y = 왼쪽 중앙)."""
+def fu_tag(x, y, code, size=1.9, prefix='FU'):
+    """FU | 101 태그 (x,y = 왼쪽 중앙). prefix: FU / KS / DP."""
     w2 = 2.4 + 1.15 * len(code)
     out = [rect(x, y - 1.9, 4.6 + w2, 3.8, 0.2, '#111', '#fff', rx=1.9),
            line(x + 4.6, y - 1.9, x + 4.6, y + 1.9, 0.2),
-           text(x + 2.4, y + 0.7, 'FU', size, 'middle', 500),
+           text(x + 2.4, y + 0.7, prefix, size, 'middle', 500),
            text(x + 4.6 + w2 / 2, y + 0.7, code, size, 'middle', 500)]
     return ''.join(out), 4.6 + w2
 
@@ -74,11 +74,19 @@ def leader(x1, y1, x2, y2):
     return line(x1, y1, x2, y2, 0.13) + circle(x1, y1, 0.35, 0.1, '#111', '#111')
 
 # ── 프레임 & 타이틀블록 ──
+LOGO = None   # (data-uri, 세로/가로 비율)
+def set_logo(path):
+    import base64, struct
+    global LOGO
+    b = open(path, 'rb').read()
+    w, h = struct.unpack('>II', b[16:24])
+    LOGO = ('data:image/png;base64,' + base64.b64encode(b).decode(), h / w)
+
 NOTES_DEFAULT = [
     '1. 치수는 제안 치수입니다.',
     '   시공사 샵드로잉에서 현장 실측 후 확정.',
     '2. 배치 기준: 공간계획 C안',
-    '   (1201_레이아웃_kj) → C안_가구배치.',
+    '   (1201_레이아웃_SJ) → C안_가구배치.',
     '3. 마감 코드 AM·LE는 마감재 리스트(PDF)',
     '   기준, PT·ST·GL·NT·AC는 가칭.',
     '4. 놀이공간 가구 = 프리미엄,',
@@ -94,8 +102,12 @@ def frame(title_lines, dwg_no, sheet_no, scale, legend=None, notes=None):
         o.append(line(X, y2, X + W, y2, 0.25))
         o.append(text(X + 1, y1 + 2.2, label, 1.4, fill='#555'))
     cell(5, 30, 'PROJECT')
-    o.append(text(X + W / 2, 18, 'Arte kids park', 4.0, 'middle', 700))
-    o.append(text(X + W / 2, 23.5, 'SOUTHGLENN', 2.2, 'middle'))
+    if LOGO:
+        lw = 36; lh = lw * LOGO[1]
+        o.append(f'<image href="{LOGO[0]}" x="{X + (W - lw) / 2:.2f}" y="{17.5 - lh:.2f}" width="{lw}" height="{lh:.2f}"/>')
+    else:
+        o.append(text(X + W / 2, 18, 'Arte kids park', 4.0, 'middle', 700))
+    o.append(text(X + W / 2, 24, 'SOUTHGLENN', 2.2, 'middle'))
     cell(30, 52, 'DESIGN')
     o.append(text(X + W / 2, 45, "d'strict", 7.0, 'middle', 700))
     cell(52, 80, 'LEGEND')

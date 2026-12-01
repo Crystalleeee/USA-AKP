@@ -11,22 +11,14 @@ def rr(e):
 def clean(n):
     return (n or '').replace('\n', ' ').strip()
 
+from types2 import info as _info, parse as _parse
+
 def fu_code(e, plan_w):
-    """가구 → (FU코드, 태그대상여부). C안 기존 가구는 규칙으로 코드 부여."""
-    n = e.get('name', '')
-    m = re.match(r'FU (\d+)', n)
-    if m:
-        sub = m.group(1) in ('401', '402', '1702') and bool(re.search(r' (스툴|의자) · ', n))
-        return m.group(1), not sub
-    if e['x'] > plan_w + 500:
-        return None, False
-    if n == '락커':
-        return ('303' if e['y'] > 44000 else '301'), True
-    if n.startswith('신발장'):
-        return '302', True
-    if n == '사각 가구' and e['y'] > 47000:
-        return '1801', True
-    return None, False
+    """가구 → (분류, 코드, 태그대상). 이름 '존-종류-번호' 기준."""
+    t = _info(e.get('name', ''))
+    if not t or e['x'] > plan_w + 500:
+        return None, None, False
+    return t['cat'], t['code'], t['parent'] is None and not t['code'].startswith('9')
 
 class Plan:
     def __init__(self, plan):
@@ -35,7 +27,7 @@ class Plan:
         self.ids = {e['id']: e for e in self.E}
         self.W = plan['rect']['w']; self.D = plan['rect']['d']
 
-    def draw(self, clip, scale, vx, vy, tags=True, labels=True, zones_hl=None, grid=True):
+    def draw(self, clip, scale, vx, vy, tags=True, labels=True, zones_hl=None, grid=True, cats=('FU',)):
         x0, y0, x1, y1 = clip
         k = 1.0 / scale
         X = lambda x: vx + (x - x0) * k
@@ -109,8 +101,8 @@ class Plan:
         furn = [e for e in self.E if e['type'] == 'furniture' and -1000 < e['x'] < self.W + 1500 and e['y'] < self.D + 2500]
         fboxes = []
         for e in furn:
-            code, _ = fu_code(e, self.W)
-            new = e.get('name', '').startswith('FU ')
+            cat, code, _ = fu_code(e, self.W)
+            new = cat in cats and not (code or '9').startswith('9')
             a, b, c, d = rr(e)
             small = not _ and code is not None
             if new:
@@ -149,7 +141,7 @@ class Plan:
         o.append('</g>')
         # 태그
         if tags:
-            o.extend(self._tags(furn, X, Y, k, clip, fboxes + lab_boxes, (vx, vy, vx + (x1 - x0) * k, vy + (y1 - y0) * k)))
+            o.extend(self._tags(furn, X, Y, k, clip, fboxes + lab_boxes, (vx, vy, vx + (x1 - x0) * k, vy + (y1 - y0) * k), cats))
         # 존 하이라이트 (키플랜)
         for (zx0, zy0, zx1, zy1, nm) in zones_hl or []:
             o.append(rect(X(zx0), Y(zy0), (zx1 - zx0) * k, (zy1 - zy0) * k, 0.45, '#d0021b', 'none', '2 1'))
@@ -220,13 +212,15 @@ class Plan:
             o.append(path(f'M{X(leaf[0]):.2f},{Y(leaf[1]):.2f} A{r:.2f},{r:.2f} 0 0 {sweep} {X(other[0]):.2f},{Y(other[1]):.2f}', 0.1, '#333', dash='0.8 0.5'))
         return o
 
-    def _tags(self, furn, X, Y, k, clip, occupied, vbox):
+    def _tags(self, furn, X, Y, k, clip, occupied, vbox, cats=('FU',)):
         x0, y0, x1, y1 = clip
         groups = {}
+        catof = {}
         for e in furn:
-            code, tag = fu_code(e, self.W)
-            if not code or not tag:
+            cat, code, tag = fu_code(e, self.W)
+            if not code or not tag or cat not in cats:
                 continue
+            catof[code] = cat
             if not (x0 <= e['x'] <= x1 and y0 <= e['y'] <= y1):
                 continue
             groups.setdefault(code, []).append(e)
@@ -242,14 +236,13 @@ class Plan:
             return True
         for code, items in sorted(groups.items(), key=lambda t: int(t[0])):
             def base(e):
-                m = re.match(r'FU \d+ .*? · (.+)$', e.get('name', ''))
-                t = m.group(1) if m else ''
-                t = re.sub(r'\s*(\d+(-\d+)?|[북서동남]\d?)$', '', t).strip()
-                return re.sub(r'\s*(레인|\d+)$', '', t).strip()
+                p = _parse(e.get('name', ''))
+                return (p[0], p[1]) if p else None
             clusters = []
             for e in sorted(items, key=lambda e: (e['y'], e['x'])):
                 for c in clusters:
-                    if (base(e) and base(e) == base(c[0])) or any(math.hypot(e['x'] - f['x'], e['y'] - f['y']) < 4200 for f in c):
+                    near = any(math.hypot(e['x'] - f['x'], e['y'] - f['y']) < 6500 for f in c)
+                    if near and base(e) == base(c[0]):
                         c.append(e); break
                 else:
                     clusters.append([e])
@@ -259,7 +252,7 @@ class Plan:
                 rep = min(c, key=lambda f: math.hypot(f['x'] - mx, f['y'] - my))
                 a, b, cc, d = rr(rep)
                 px, py = X(rep['x']), Y(rep['y'])
-                _, tw = fu_tag(0, 0, code)
+                _, tw = fu_tag(0, 0, code, prefix=catof[code])
                 best = None
                 for dist in (4, 7, 10, 14, 18):
                     for ang in (-45, -135, 45, 135, 0, 180, -90, 90, -20, -160, 20, 160):
@@ -281,7 +274,7 @@ class Plan:
                 ax = min(max(tx, X(a)), X(cc)); ay = min(max(ty, Y(b)), Y(d))
                 ex = bx[0] + 0.4 if tx >= px else bx[2] - 0.4
                 o.append(leader(ax, ay, ex, ty))
-                g, _ = fu_tag(lx, ty, code)
+                g, _ = fu_tag(lx, ty, code, prefix=catof[code])
                 o.append(g)
                 occ.append(bx)
         return o

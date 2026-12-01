@@ -11,7 +11,8 @@ def inter(a, b, tol=1):
     return a[0] < b[2] - tol and b[0] < a[2] - tol and a[1] < b[3] - tol and b[1] < a[3] - tol
 
 fur = [e for e in E if e['type'] == 'furniture' and -500 < e['x'] < W + 500]
-mine = [e for e in fur if e['name'].startswith('FU ')]
+from types2 import info
+mine = [e for e in fur if info(e['name'])]
 # 벽 띠: 실(kind room, 벽 있음)의 네 변
 bands = []
 for e in E:
@@ -61,6 +62,6 @@ for e in mine:
         if inter(R, z):
             print(f"[문앞] {e['name']} ↔ {nm} 문"); bad += 1
     for o in fur:
-        if o is not e and inter(R, rect(o)) and (o['name'] > e['name'] or not o['name'].startswith('FU ')):
+        if o is not e and inter(R, rect(o)) and o['name'] > e['name']:
             print(f"[가구] {e['name']} ↔ {o['name']}"); bad += 1
 print('issues', bad, '/ checked', len(mine))

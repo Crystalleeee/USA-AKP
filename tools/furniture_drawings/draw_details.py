@@ -208,8 +208,8 @@ def trough(W, D, H, taps=3, kind='sink'):
                                             ('SIDE VIEW', S, [('H', 0, D, 'b', 0), ('V', 0, H, 'r', 0)], []),
                                             ('FRONT VIEW', F, [('H', 0, W, 'b', 0), ('V', 0, H, 'r', 0), ('V', 0, kick, 'l', 0)], [(W * 0.4, H * 0.5, mc)]), None])
 
-def airgun(W, D, H, guns=4):
-    kick = 80; back = 1250
+def airgun(W, D, H, guns=4, back=1250):
+    kick = 80
     T = [('R', 0, 0, W, D, 'o'), ('R', 0, 0, W, 60, 'f')]
     F = [('R', 0, kick, W, H, 'o'), ('R', 50, 0, W - 50, kick, 'f'), ('R', 0, H, W, back, 'o')]
     for i in range(guns):
@@ -282,22 +282,46 @@ def stand(W, D, H):
                                       ('SIDE VIEW', S, [('H', 0, D, 'b', 0), ('V', 0, H, 'r', 0), ('V', 0, base, 'r', 1)], [(D / 2, H * 0.6, 'AC-01')]),
                                       ('FRONT VIEW', F, [('H', 0, W, 'b', 0), ('V', 0, H, 'r', 0)], [(25, H * 0.5, 'ST-01'), (W * 0.6, H * 0.6, 'AC-01')]), None])
 
-DETAILS = [
-    ('101', lambda: counter(3000, 700, 1100)),
-    ('102', lambda: counter(4500, 700, 1100, glass=1500)),
-    ('201', lambda: bench()),
-    ('301', lambda: cubby(2400, 600, 1800, 4)),
-    ('303', lambda: cubby(3000, 600, 2000, 5, shoe=350)),
-    ('401', lambda: table(4400, 600, 700, stools=6)),
-    ('501', lambda: fence_cushion()),
-    ('502', lambda: fence_steel()),
-    ('601', lambda: trough(3000, 1046, 600, 3)),
-    ('701', lambda: airgun(3000, 1046, 750, 4)),
-    ('801', lambda: diaper(1200, 700, 900)),
-    ('802', lambda: vanity(1700, 600, 850)),
-    ('1101', lambda: drawing_table(3400, 800, 700)),
-    ('1102', lambda: kiosk(1000, 600, 1600)),
-    ('1501', lambda: stand(2300, 600, 1200)),
+def kiosk22(W, D, H):
+    front_h = H - 220
+    S = [('R', 0, 0, D, 60, 'f'), ('L', 0, 60, 0, H, 'o'), ('L', D, 60, D, front_h, 'o'), ('L', 0, H, D, front_h, 'o'),
+         ('L', 0, 60, D, 60, 'o'), ('L', 60, H - 15, D - 60, front_h + 15, 'k'), ('R', 40, 120, D - 40, 520, 'i'), ('T', D / 2, 300, 'PC 보관함')]
+    F = [('R', 0, 0, W, 60, 'f'), ('R', 0, 60, W, front_h, 'o'), ('R', 0, front_h, W, H, 'o'),
+         ('R', (W - 476) / 2, front_h + 15, (W + 476) / 2, H - 15, 'k'), ('T', W / 2, front_h + 90, '22" DISPLAY (경사)'),
+         ('R', 40, 120, W - 40, 520, 'i'), ('C', W / 2, 650, 15, 'o')]
+    T_ = [('R', 0, 0, W, D, 'o'), ('R', (W - 476) / 2, 60, (W + 476) / 2, D - 60, 'k'), ('T', W / 2, D / 2 + 20, 'DISPLAY')]
+    return dict(W=W, D=D, H=H, views=[('TOP VIEW', T_, [('H', 0, W, 't', 0), ('V', 0, D, 'l', 0)], []),
+                                      ('SIDE VIEW', S, [('H', 0, D, 'b', 0), ('V', 0, H, 'l', 0), ('V', 0, front_h, 'r', 0)], []),
+                                      ('FRONT VIEW', F, [('H', 0, W, 'b', 0), ('V', 0, H, 'r', 0)], [(60, 300, 'PT-01')]), None])
+
+def kiosk55(W, D, H):
+    sw = W - 100; sh = min(H - 900, 700)
+    F = [('R', 0, 0, W, 60, 'f'), ('R', 0, 60, W, H, 'o'), ('R', 50, H - 150 - sh, W - 50, H - 150, 'k'),
+         ('T', W / 2, H - 150 - sh / 2, '55" DISPLAY'), ('R', 80, 150, W - 80, 650, 'i'), ('T', W / 2, 400, 'PC / 전원 점검구')]
+    S = [('R', 0, 0, D, 60, 'f'), ('R', 0, 60, D, H, 'o'), ('R', D - 40, H - 150 - sh, D, H - 150, 'k')]
+    T_ = [('R', 0, 0, W, D, 'o'), ('L', 0, D - 40, W, D - 40, 'h')]
+    return dict(W=W, D=D, H=H, views=[('TOP VIEW', T_, [('H', 0, W, 't', 0), ('V', 0, D, 'l', 0)], []),
+                                      ('SIDE VIEW', S, [('H', 0, D, 'b', 0), ('V', 0, H, 'r', 0), ('V', H - 150 - sh, H - 150, 'l', 0)], []),
+                                      ('FRONT VIEW', F, [('H', 0, W, 'b', 0), ('V', 0, H, 'r', 0)], [(60, 300, 'PT-01')]), None])
+
+DETAILS = [   # (분류, 코드, 빌더) — 치수는 C안_가구배치 JSON 기준
+    ('FU', '101', lambda: counter(3000, 700, 1100)),
+    ('FU', '102', lambda: counter(4500, 700, 1100, glass=1500)),
+    ('FU', '201', lambda: bench()),
+    ('FU', '301', lambda: cubby(2100, 620, 2200, 7)),
+    ('FU', '303', lambda: cubby(457 * 6, 457, 2000, 6, shoe=350, hanger=False)),
+    ('FU', '401', lambda: table(4457, 600, 700, stools=6)),
+    ('FU', '501', lambda: fence_cushion()),
+    ('FU', '502', lambda: fence_steel()),
+    ('FU', '601', lambda: trough(3000, 1046, 600, 3)),
+    ('FU', '701', lambda: airgun(2400, 480, 750, 4, back=1480)),
+    ('FU', '801', lambda: diaper(1200, 700, 900)),
+    ('FU', '802', lambda: vanity(1700, 600, 850)),
+    ('FU', '1101', lambda: drawing_table(3400, 800, 700)),
+    ('FU', '1501', lambda: stand(2300, 600, 1200)),
+    ('KS', '1102', lambda: kiosk(1000, 600, 1600)),
+    ('KS', '1201', lambda: kiosk22(500, 600, 1200)),
+    ('KS', '1202', lambda: kiosk55(900, 550, 1500)),
 ]
 
 CELLS = [(5, 5, 186.5, 148.5), (186.5, 5, 368, 148.5), (5, 148.5, 186.5, 292), (186.5, 148.5, 368, 292)]
@@ -335,8 +359,8 @@ def detail_sheet(code, spec, T, qty, locs):
     # 4번째 칸: SPEC
     x1, y1, x2, y2 = CELLS[3]
     if spec['views'][3] is None:
-        rows = [('CODE', f'FU {code}'), ('품명', T['ko']), ('NAME', T['en']), ('구분', T['src']), ('SIZE (W×D×H)', T['size']),
-                ('마감', T['fin']), ('수량', qty), ('위치', locs), ('참조', T['ref'] + ' (261124 마감재·가구 PDF)'), ('비고', T['note'] or '-')]
+        rows = [('CODE', T.get('tag', f'FU {code}')), ('품명', T['ko']), ('NAME', T['en']), ('구분', T['src']), ('SIZE (W×D×H)', T['size']),
+                ('마감', T['fin']), ('수량', qty), ('위치', locs), ('참조', T['ref'] + (' (261124 마감재·가구 PDF)' if T['ref'].startswith('PDF') else '')), ('비고', T['note'] or '-')]
         yy = y1 + 12
         o.append(text(x1 + 8, y1 + 9, 'SPECIFICATION', 3.0, weight=700))
         for k_, v_ in rows:
