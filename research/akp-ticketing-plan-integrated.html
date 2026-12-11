@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arte Park 권종 운영 기획안 (Alt A·B) · 통합본</title>
+<meta name="claude:search" content="실내 키즈 놀이시설의 권종 운영 기획안. 평일 오전·오후 세션과 주말 2시간권(Alt A), 평일 무제한과 주말 2시간권(Alt B) 두 안을 권종·가격·입퇴장 처리·시간 관리·필요 장비와 리스크로 비교하고, 콜로라도 22개 시설의 운영 유형 분포·면적 분석, 경쟁시설 리서치와 미국 시간제 이용·퇴장 정산·멤버십 사례 리서치를 근거와 출처로 함께 정리한 문서. 왼쪽 목차와 비교표, 흐름도, 체크리스트로 구성된 사업 기획 보고서.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kfonts/line-seed-sans-kr@0.1.0/index.css">
+<style>
+/*
+VOICE: Arte Kids Park 디자인시스템(#26) 기준 실무 기획안. 결론 먼저, 근거는 캡션 출처로.
+IDEA: 운영 의사결정 보드 — 두 안을 같은 항목으로 나란히 놓고 고르는 문서.
+PICTURE: 두 안의 하루 운영 타임라인(시간 막대)과 비교표.
+COLOUR and TYPE: bg 흰색 단일, ink/ink-sub/line, 기능색만 C1→C8 순서. LINE Seed Sans KR 40/28/20/15/14/13.
+LAYOUT: 회색 사이드바 목차 + 본문 960px. 카드는 1px line 테두리, 모서리 8px. 컬러 라인 없음.
+*/
+:root{color-scheme:light;
+--bg:#FFFFFF;--ink:#111111;--ink-sub:#353535;--line:#D6D6D6;--side:#F5F5F5;
+--c1:#0065B2;--c2:#FFDF00;--c3:#E41E2E;--c4:#00913B;--c5:#FF8000;--c6:#ED92B9;--c7:#62B5E5;--c8:#00A7B5;
+--fs-min:13px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--r-sm:4px;--r-md:8px;
+--font:"LINE Seed Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/24px var(--font);overflow-x:clip;word-break:keep-all}
+a{color:var(--c1)}
+a:focus-visible,input:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+nav.toc{background:var(--side);border-right:1px solid var(--line);padding:var(--s8) var(--s4);position:sticky;top:0;height:100vh;overflow:auto}
+nav.toc .ttl{font-size:13px;font-weight:700;color:var(--ink-sub);margin:0 var(--s2) var(--s3)}
+nav.toc a{display:block;padding:var(--s2) var(--s3);border-radius:var(--r-sm);color:var(--ink);text-decoration:none;font-size:14px;line-height:22px}
+nav.toc a:hover{background:#EAEAEA}
+nav.toc a.on{background:#E6E6E6;font-weight:700}
+nav.toc .grp{font-size:13px;color:var(--ink-sub);margin:var(--s4) var(--s2) var(--s1)}
+main{padding:40px clamp(16px,4vw,48px) 48px;max-width:1040px}
+.display{font-size:40px;line-height:48px;font-weight:700;letter-spacing:-.02em;margin:var(--s3) 0 var(--s3);text-wrap:balance}
+h2{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.01em;margin:var(--s2) 0 var(--s2);text-wrap:balance}
+h3{font-size:20px;line-height:28px;font-weight:700;margin:var(--s8) 0 var(--s3)}
+p{margin:0 0 var(--s3);max-width:72ch}
+.sm{font-size:14px;line-height:22px}
+.cap{font-size:13px;line-height:20px;color:var(--ink-sub);margin:var(--s2) 0 0}
+.cap a{overflow-wrap:anywhere}
+.meta{font-size:13px;line-height:20px;color:var(--ink-sub)}
+.lead{color:var(--ink-sub);margin-bottom:var(--s4)}
+section{padding:var(--s8) 0;border-top:1px solid var(--line)}
+section.first{border-top:0;padding-top:0}
+/* tag & badge (design system) */
+.tag{display:inline-flex;align-items:center;padding:3px var(--s2);border-radius:var(--r-sm);font-size:13px;line-height:18px;font-weight:700;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap;vertical-align:middle}
+.pill{border-radius:9999px;padding-inline:var(--s3)}
+.t-info{background:var(--c1);color:#fff;box-shadow:none}.t-danger{background:var(--c3);color:#fff;box-shadow:none}
+.t-success{background:var(--c4);color:#fff;box-shadow:none}.t-warning{background:var(--c5);color:var(--ink);box-shadow:none}
+.t-yellow{background:var(--c2);color:var(--ink);box-shadow:none}.t-sky{background:var(--c7);color:var(--ink);box-shadow:none}
+.t-teal{background:var(--c8);color:var(--ink);box-shadow:none}.t-pink{background:var(--c6);color:var(--ink);box-shadow:none}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 var(--s2);border-radius:9999px;background:var(--c1);color:#fff;font-size:13px;line-height:1;font-weight:700;flex:none}
+.badge.o{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink-sub)}
+/* card */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6);margin:var(--s6) 0}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s6)}
+.card h4{font-size:20px;line-height:28px;font-weight:700;margin:var(--s3) 0 var(--s2)}
+.card p,.card li{font-size:14px;line-height:22px;color:var(--ink-sub)}
+.card p:last-child{margin-bottom:0}
+.card .num{font-size:28px;line-height:36px;font-weight:700;color:var(--ink);margin:var(--s2) 0}
+
+.note{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4) var(--s6);margin:var(--s4) 0}
+.note p{margin:var(--s2) 0}
+ul{padding-left:20px;margin:0 0 var(--s3)}li{margin:var(--s1) 0}
+/* table */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:22px;margin:var(--s2) 0 0}
+th,td{border-bottom:1px solid var(--line);padding:var(--s3) var(--s2);text-align:left;vertical-align:top}
+thead th{font-size:13px;line-height:18px;font-weight:700;color:#fff;background:var(--c1);border-bottom:0}
+tbody th{font-weight:700;width:132px}
+td.n{text-align:right;white-space:nowrap}
+.cmp td{width:42%}
+/* flow */
+.flow{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s3)}
+.flow li{display:flex;gap:var(--s3);align-items:flex-start;margin:0;font-size:14px;line-height:22px}
+.flow b{display:block}
+/* timeline */
+.tl{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s6);margin:var(--s6) 0}
+.tl-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--s3);align-items:center;margin:var(--s3) 0}
+.tl-row .lb{font-size:14px;line-height:20px;font-weight:700}
+.tl-row .lb span{display:block;font-weight:400;font-size:13px;color:var(--ink-sub)}
+.track{position:relative;height:34px;border-radius:var(--r-sm);box-shadow:inset 0 0 0 1px var(--line)}
+.seg{position:absolute;top:4px;bottom:4px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.s1{background:var(--c1);color:#fff}.s2{background:var(--c2);color:var(--ink)}.s7{background:var(--c7);color:var(--ink)}
+.tl-axis{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--s3);font-size:13px;color:var(--ink-sub)}
+.tl-axis div{display:flex;justify-content:space-between}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:13px;color:var(--ink-sub);margin-bottom:var(--s2)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:var(--r-sm);vertical-align:-2px;margin-right:6px}
+/* bar chart */
+.chart{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s6);margin:var(--s6) 0}
+.row{display:grid;grid-template-columns:160px minmax(0,1fr) 64px;gap:var(--s3);align-items:center;padding:3px 0;font-size:14px;line-height:20px}
+.row small{display:block;font-size:13px;color:var(--ink-sub)}
+.bt{position:relative;height:20px;border-radius:var(--r-sm);background:var(--side)}
+.bf{position:absolute;left:0;top:0;bottom:0;border-radius:var(--r-sm)}
+.guide{position:absolute;top:-6px;bottom:-6px;border-left:1px dashed var(--ink-sub)}
+.val{text-align:right;font-weight:700;white-space:nowrap}
+.axis{display:grid;grid-template-columns:160px minmax(0,1fr) 64px;gap:var(--s3);font-size:13px;color:var(--ink-sub);margin-top:var(--s2)}
+.axis div{display:flex;justify-content:space-between}
+.gh{font-size:13px;font-weight:700;color:var(--ink-sub);margin:var(--s4) 0 var(--s1)}
+.dist{display:flex;height:36px;border-radius:var(--r-sm);overflow:hidden;margin:var(--s3) 0 var(--s2)}
+.dist div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;white-space:nowrap;padding:0 6px}
+/* checklist */
+.check{display:flex;gap:var(--s2);align-items:flex-start;font-size:14px;line-height:22px;margin:var(--s3) 0;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:2px 0 0;border:1.5px solid var(--ink-sub);border-radius:var(--r-sm);display:grid;place-content:center;cursor:pointer}
+.check input::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-1px) rotate(-45deg);opacity:0}
+.check input:checked{background:var(--c1);border-color:var(--c1)}.check input:checked::after{opacity:1}
+.check small{display:block;font-size:13px;line-height:20px;color:var(--ink-sub)}
+footer{padding:var(--s6) 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink-sub)}
+.src{list-style:none;padding:0}.src li{font-size:13px;line-height:20px;color:var(--ink-sub);overflow-wrap:anywhere;margin:6px 0}
+@media(max-width:960px){.cards{grid-template-columns:minmax(0,1fr)}.cards.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.wrap{grid-template-columns:minmax(0,1fr)}
+nav.toc{position:sticky;top:0;z-index:5;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:var(--s2);display:flex;overflow-x:auto;gap:var(--s1)}
+nav.toc .ttl,nav.toc .grp{display:none}nav.toc a{flex:none;white-space:nowrap}
+html{scroll-padding-top:64px}
+.display{font-size:32px;line-height:40px}
+.row,.axis{grid-template-columns:104px minmax(0,1fr) 56px}
+.tl-row,.tl-axis{grid-template-columns:96px minmax(0,1fr)}
+}
+@media(max-width:520px){main{padding:24px 16px 40px}.card{padding:var(--s4)}.tl,.chart{padding:var(--s4)}.note{padding:var(--s3) var(--s4)}
+.stack thead{display:none}.stack tr{display:grid;padding-block:var(--s2);border-bottom:1px solid var(--line)}.stack td,.stack tbody th{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;width:auto}.stack td::before,.stack tbody th::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-size:13px;font-weight:700;color:var(--ink-sub)}.stack td:empty{display:none}}
+/* strip chart (면적) */
+.srow{display:grid;grid-template-columns:160px minmax(0,1fr);gap:var(--s3);align-items:center;padding:var(--s2) 0;font-size:14px;line-height:20px}
+.srow small{display:block;font-size:13px;line-height:18px;color:var(--ink-sub)}
+.st{position:relative;height:28px;border-radius:var(--r-sm);background:var(--side)}
+.dot{position:absolute;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border:0;padding:0;background:none;cursor:pointer;font:inherit}
+.dot::before{content:"";position:absolute;inset:6px;border-radius:9999px;background:var(--c1);box-shadow:0 0 0 2px #fff}
+.dot:hover::after,.dot:focus::after{content:attr(data-t);position:absolute;bottom:26px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;line-height:18px;padding:4px 8px;border-radius:var(--r-sm);white-space:nowrap;z-index:3}
+.dot.l:hover::after,.dot.l:focus::after{left:0;transform:none}
+.dot.r:hover::after,.dot.r:focus::after{left:auto;right:0;transform:none}
+.axis.sa{grid-template-columns:160px minmax(0,1fr)}
+.axis .sx{display:block;position:relative;height:20px}.sx span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.sx span:first-child{transform:none}.sx span:last-child{transform:translateX(-100%)}
+@media(max-width:760px){.srow,.axis.sa{grid-template-columns:104px minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l]),.stack tbody th:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="ttl">목차</div>
+  <a href="#summary">결론 · 검토 의견</a>
+  <a href="#compare">Alt 비교표</a>
+  <div class="grp">기획안</div>
+  <a href="#alt-a">Alt A 평일 세션 · 주말 2시간</a>
+  <a href="#alt-b">Alt B 평일 무제한 · 주말 2시간</a>
+  <a href="#weekend">주말 2시간권 운영 (공통)</a>
+  <a href="#addon">공통 부가 과금</a>
+  <a href="#decide">결정 · 다음 단계</a>
+  <div class="grp">근거 · 경쟁시설</div>
+  <a href="#r-ticket">운영 유형 분포 · 면적</a>
+  <a href="#r-area">면적과 운영 유형 (추정)</a>
+  <a href="#r-ops">시간 관리 · 퇴장</a>
+  <a href="#r-addon">부가 과금 사례</a>
+  <div class="grp">근거 · 미국 시간제 · 퇴장 정산</div>
+  <a href="#us-types">운영 유형 3가지</a>
+  <a href="#us-spaceclub">체류 시간 과금 · Space Club</a>
+  <a href="#us-thirdspace">멤버십 중심 · Third Space</a>
+  <a href="#us-playwell">세션 + 멤버십 · PlayWell</a>
+  <a href="#us-session">세션제 · Terra · M&amp;EM's</a>
+  <a href="#us-halfday">오전 · 오후 세션 사례 (CO · 미국)</a>
+  <a href="#us-lava">파티 정산 · Lava Island</a>
+  <a href="#us-arcade">아케이드 · Morristown</a>
+  <a href="#us-member">멤버십 손익분기</a>
+  <a href="#us-akp">AKP 적용</a>
+  <div class="grp">참고</div>
+  <a href="#limits">한계</a>
+  <a href="#sources">출처</a>
+</nav>
+<main>
+
+<section class="first" id="summary">
+  <span class="tag pill t-info">Arte Kids Park USA</span> <span class="tag pill">운영 · 권종</span> <span class="tag t-warning">검토</span>
+  <h1 class="display">권종 운영 기획안 — Alt A · B</h1>
+  <p class="meta">2026.12.11 · 전제: 손목밴드 미사용 · 면적 30,512 sf(858평) · 쾌적 수용 520–560명 · 근거: 콜로라도 22개 시설 공식 사이트 · 기사(2026.12.10–11 확인) · 미국 오전 · 오후 세션 · 퇴장 정산 사례 · 리서치 시트(2026.08) · 내부 261211 Operation</p>
+
+  <div class="cards two">
+    <div class="card">
+      <span class="tag t-info">Alt A</span>
+      <h4>평일 오전 · 오후 세션 &amp; 주말 2시간</h4>
+      <p>평일은 하루 2개 세션(오전 · 오후)으로 나눠 세션마다 일괄 입장 · 퇴장한다. 주말은 세션 없이 <b>입장 시각부터 개인별 2시간</b>이다.</p>
+      <p>평일 정원과 청소 시간을 확실히 관리할 수 있다. 콜로라도 22곳 중 오전 · 오후 세션 운영은 0곳이고, 다른 주 소형 시설에서만 확인된다.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-yellow">Alt B</span>
+      <h4>평일 무제한 &amp; 주말 2시간</h4>
+      <p>평일은 시간 제한 없이 마감까지 이용한다. 주말은 Alt A와 같이 <b>입장 시각부터 개인별 2시간</b>이다(세션 아님).</p>
+      <p>평일에는 시간 관리가 필요 없다. SouthGlenn과 같은 Centennial의 <b>Kids Wonder</b>가 같은 구조(평일 무제한 · 주말 2시간)로 운영 중이다.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <p><span class="tag">공통</span> 두 안은 <b>주말이 같고 평일만 다르다.</b> 주말 2시간권은 세션이 아니라서 사람마다 종료 시각이 다르다. 손목밴드 없이 개인별 시간을 확인할 방법이 두 안 모두의 핵심 결정이다 → <a href="#weekend">주말 2시간권 운영</a></p>
+    <p><span class="tag t-info">근거</span> 콜로라도 22곳 운영 유형은 시간제 36.4% · 종일제 31.8% · 혼합 18.2% · 종량제 9.1% · 미확인 4.5%. 면적과 함께 보면 <b>작은 시설일수록 시간제, 큰 시설일수록 종일 · 혼합</b>이다. 20,000 sf를 넘는 6곳 중 시간제만 운영하는 곳은 없다(추정 근거: <a href="#r-area">면적과 운영 유형</a>).</p>
+    <p><span class="tag t-danger">리스크</span> 주말 2시간권의 퇴장 확인 · 초과 정산은 미국에서도 소규모 시설(Space Club, 데스크 정산) 사례뿐이다. AKP 규모에서 처리 속도는 검증되지 않았다. 평일 수요(평일 무제한의 체류 시간, 오전 · 오후 수요 비율) 데이터도 없다.</p>
+    <p><span class="tag">검토 의견</span> AKP 면적대(30,512 sf)의 콜로라도 시설은 종일 · 혼합 · 종량제이고, 인근 Kids Wonder가 Alt B와 같은 구조다. 시장 관행으로는 <b>Alt B</b>가 맞다. 평일 정원 초과가 우려되면 <b>Alt A</b>로 판단한다. 평일 예상 방문객 수가 나오면 다시 비교한다.</p>
+  </div>
+</section>
+
+<section id="compare">
+  <h2>Alt 비교표</h2>
+  <p class="lead">주말은 두 안이 같다. 가격은 시장 근거에서 나온 범위이며 확정안이 아니다.</p>
+  <div class="scroll"><table class="cmp stack">
+    <thead><tr><th>항목</th><th>Alt A 평일 세션 · 주말 2시간</th><th>Alt B 평일 무제한 · 주말 2시간</th></tr></thead>
+    <tbody>
+      <tr><th>평일 권종</th><td>오전 세션 / 오후 세션 (예: 10:00–14:30 · 15:30–20:00)</td><td>무제한 (마감까지)</td></tr>
+      <tr><th>주말 · 공휴일 권종</th><td colspan="2">2시간권 — 입장 시각부터 개인별 2시간 (세션 아님)</td></tr>
+      <tr><th>가격 (제안)</th><td>평일 세션 $19–24 · 주말 2시간 $24–30</td><td>평일 무제한 $19–24 · 주말 2시간 $24–30</td></tr>
+      <tr><th>평일 시간 관리</th><td>세션 일괄 시작 · 종료. 개인별 확인 불필요</td><td>불필요</td></tr>
+      <tr><th>평일 퇴장</th><td>세션 종료 시 일괄 퇴장 → 정리 · 소독 1시간</td><td>자유 퇴장</td></tr>
+      <tr><th>평일 정원 관리</th><td>세션 정원 520–560명 · 하루 상한 1,040–1,120명(계산)</td><td>동시 체류 인원 기준. 입장 · 퇴장 인원 집계 필요</td></tr>
+      <tr><th>주말 시간 관리</th><td colspan="2">30분 단위 입장 시간대 예매 + 개인별 종료 시각 확인(퇴장 QR 스캔 등) · 초과 정산</td></tr>
+      <tr><th>장비 · 인력</th><td>평일: 입구 스캔 · 세션 안내 / 주말: 퇴장 확인 장비 · 인력</td><td>평일: 입구 스캔 / 주말: 퇴장 확인 장비 · 인력</td></tr>
+      <tr><th>콜로라도 선례</th><td>평일 오전 · 오후 세션: 0곳</td><td>Kids Wonder (Centennial) 같은 구조</td></tr>
+      <tr><th>다른 주 선례</th><td>Saratoga (NY) · Luumi (WA) · Main Street (OH) · Smart Toys (TN) 등 소형 시설</td><td>Sky Zone 멤버십 이용 조건 (평일 무제한 · 주말 2시간)</td></tr>
+      <tr><th>면적대 관행</th><td>오전 · 오후 세션 시설은 모두 동네형 소형</td><td>20,000 sf 초과 시설의 종일 · 혼합 운영과 같은 방향</td></tr>
+      <tr><th>주요 리스크</th><td>고객에게 낯선 구조 · 오후 쏠림 · 세션 중간 입장 시 시간 손해 · 평일 / 주말 운영 방식이 달라 안내가 복잡</td><td>평일 장시간 체류로 혼잡 · 평일 회전율 저하 · 평일 체류 시간 데이터 없음</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: 아래 '근거' 각 항목 · <a href="https://www.kidswonder.net/">Kids Wonder</a> · <a href="https://skyzone.com/faq">Sky Zone FAQ</a> · 리서치 시트(<a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">Arte Kids Park USA Facility research</a>) · 내부 261211 Operation(수용 인원). 하루 상한 = 세션 정원 × 2.</p>
+
+  <div class="tl" aria-label="하루 운영 예시 타임라인">
+    <h3 style="margin-top:0">하루 운영 예시 (영업시간 10–20시 가정)</h3>
+    <div class="legend"><span><i class="sw" style="background:var(--c1)"></i>평일 세션</span><span><i class="sw" style="background:var(--c2)"></i>평일 무제한</span><span><i class="sw" style="background:var(--c7)"></i>주말 개인별 2시간</span></div>
+    <div class="tl-row"><div class="lb">Alt A 평일<span>오전 · 오후 세션</span></div><div class="track">
+      <div class="seg s1" style="left:0%;width:45%">오전 10:00–14:30</div><div class="seg s1" style="left:55%;width:45%">오후 15:30–20:00</div></div></div>
+    <div class="tl-row"><div class="lb">Alt B 평일<span>무제한</span></div><div class="track"><div class="seg s2" style="left:0%;width:100%">입장 후 마감까지</div></div></div>
+    <div class="tl-row"><div class="lb">주말 (A · B)<span>10:00 입장 고객</span></div><div class="track"><div class="seg s7" style="left:0%;width:20%">~12:00</div></div></div>
+    <div class="tl-row"><div class="lb">주말 (A · B)<span>11:30 입장 고객</span></div><div class="track"><div class="seg s7" style="left:15%;width:20%">~13:30</div></div></div>
+    <div class="tl-row"><div class="lb">주말 (A · B)<span>15:00 입장 고객</span></div><div class="track"><div class="seg s7" style="left:50%;width:20%">~17:00</div></div></div>
+    <div class="tl-axis"><span></span><div><span>10시</span><span>12시</span><span>14시</span><span>16시</span><span>18시</span><span>20시</span></div></div>
+    <p class="cap">영업시간과 세션 시각은 예시이며 미정. 평일 세션 사이 1시간은 퇴장 · 정리 · 소독(Saratoga 청소 휴관 1시간 사례). 주말 막대는 입장 시각이 사람마다 다르다는 뜻의 예시.</p>
+  </div>
+</section>
+
+<section id="alt-a">
+  <span class="tag t-info">Alt A</span>
+  <h2>Alt A · 평일 오전 · 오후 세션 &amp; 주말 2시간</h2>
+  <p class="lead">평일은 하루를 오전 · 오후 두 세션으로 나눈다. 플로어에 있는 사람이 모두 같은 세션이므로 평일에는 개인별 시간 확인이 필요 없다. 주말은 <a href="#weekend">주말 2시간권</a>(공통)으로 운영한다.</p>
+
+  <h3>권종 구성 (제안)</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>권종</th><th>가격 (제안)</th><th>산정 근거</th></tr></thead>
+    <tbody>
+      <tr><td>평일 오전 세션 · 오후 세션</td><td class="n">$19–24</td><td>주말가 × 0.8(리서치 시트 평일 −20%). 다른 주 사례는 오전 · 오후 같은 가격(Luumi $24 · Saratoga · Main Street · Kidz)</td></tr>
+      <tr><td>평일 오전 + 오후 연결 (선택)</td><td class="n">세션가 × 1.4–1.5</td><td>Luumi 종일 $35 = 반일 $24의 1.46배. 운영 여부 결정 필요</td></tr>
+      <tr><td>주말 2시간</td><td class="n">$24–30</td><td><a href="#weekend">주말 2시간권 운영</a> 참고</td></tr>
+      <tr><td>형제 · 회차권</td><td class="n">−15% · −20%</td><td>리서치 시트 도출값</td></tr>
+      <tr><td>월 멤버십</td><td class="n">$60–70</td><td>Operation 값. 평일 세션 예약 + 주말 2시간. 월 2–3회에 손익분기라 주말 이용 조건 필요</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: 내부 261211 Operation p.6 · <a href="https://luumiplaycafe.com/booknow">Luumi</a> · <a href="#us-halfday">오전 · 오후 세션 사례</a> · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트</a></p>
+
+  <div class="card" style="margin-top:var(--s6)">
+    <span class="tag">평일 운영 흐름</span>
+    <ol class="flow">
+      <li><span class="badge">1</span><span><b>예매 · 현장 구매</b>세션(오전 / 오후) 지정 QR 티켓. 세션 정원 520–560명에서 판매 마감</span></li>
+      <li><span class="badge">2</span><span><b>입장</b>입구 QR 스캔으로 세션 확인. 늦게 와도 종료 시각은 같다</span></li>
+      <li><span class="badge">3</span><span><b>종료 안내</b>종료 15분 · 5분 전 장내 방송과 플로어 직원 안내</span></li>
+      <li><span class="badge">4</span><span><b>일괄 퇴장</b>출구에서 보호자 · 아동 매칭 확인(선택)</span></li>
+      <li><span class="badge">5</span><span><b>정리 · 소독</b>세션 사이 1시간. 수요 없는 세션은 닫는 사례도 있다(Main Street PM 예약 없으면 16시 마감)</span></li>
+    </ol>
+  </div>
+
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>구분</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag t-success">장점</span></td><td>평일 정원 상한이 명확(하루 1,040–1,120명, 계산) · 하루 1회 전면 정리 · 소독 시간 확보 · 평일 퇴장 정산 없음 · 파티 슬롯을 세션 사이 시간에 배치 가능</td></tr>
+      <tr><td><span class="tag t-danger">리스크</span></td><td>콜로라도 선례 0곳이라 고객 안내 부담 · 오후 세션 쏠림(하교 후) · 세션 중간 입장 고객의 시간 손해 · 평일은 세션, 주말은 개인별이라 운영 방식이 두 가지</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">선례: <a href="#us-halfday">Saratoga Children's Museum (NY) 9–12 / 13–16 · Luumi (WA) 오전 · 오후 각 $24 · Main Street (OH) · Smart Toys and Books (TN) · Kidz Indoor Playground (MI)</a>. 모두 동네형 소형 시설이다.</p>
+</section>
+
+<section id="alt-b">
+  <span class="tag t-yellow">Alt B</span>
+  <h2>Alt B · 평일 무제한 &amp; 주말 2시간</h2>
+  <p class="lead">평일은 한 번 입장하면 마감까지 이용한다. 평일에는 시간 확인, 연장, 초과 정산이 없다. 주말은 <a href="#weekend">주말 2시간권</a>(공통)으로 운영한다.</p>
+
+  <h3>권종 구성 (제안)</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>권종</th><th>가격 (제안)</th><th>산정 근거</th></tr></thead>
+    <tbody>
+      <tr><td>평일 무제한</td><td class="n">$19–24</td><td>주말가 × 0.8(리서치 시트 평일 −20%). Kids Wonder는 평일 무제한과 주말 2시간이 같은 가격($18). 평일 종일 경쟁가 $18–30(Spark the Senses $18 · Kids Empire $24.90 · Urban Air $29.99)</td></tr>
+      <tr><td>주말 2시간</td><td class="n">$24–30</td><td><a href="#weekend">주말 2시간권 운영</a> 참고</td></tr>
+      <tr><td>보호자</td><td class="n">정책 결정</td><td>아동당 성인 2명 무료(Kids Empire) ~ 보호자 유료 $3–14.99(Kids Wonder $3 · Lava · Urban Air)</td></tr>
+      <tr><td>형제 · 회차권</td><td class="n">−15% · −20%</td><td>리서치 시트 도출값</td></tr>
+      <tr><td>월 멤버십</td><td class="n">$60–70</td><td>Operation 값. 이용 조건을 권종과 같게(평일 무제한 · 주말 2시간) 두면 Sky Zone 멤버십과 같은 구조</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://www.kidswonder.net/">Kids Wonder</a> · <a href="https://www.kidsempire.com/general-admission">Kids Empire</a> · <a href="https://www.urbanair.com/colorado-aurora/">Urban Air Aurora</a> · <a href="https://www.sparkthesenses.com/about-1">Spark the Senses</a> · <a href="https://skyzone.com/faq">Sky Zone FAQ</a> · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트</a> · 내부 261211 Operation p.6</p>
+
+  <div class="card" style="margin-top:var(--s6)">
+    <span class="tag">평일 운영 흐름</span>
+    <ol class="flow">
+      <li><span class="badge">1</span><span><b>예매 · 현장 구매</b>날짜 지정 QR 티켓. 시간대 지정 불필요</span></li>
+      <li><span class="badge">2</span><span><b>입장</b>입구 QR 스캔. 동시 체류 인원이 쾌적 수용(520–560명)에 닿으면 입장 대기</span></li>
+      <li><span class="badge">3</span><span><b>재입장</b>허용 여부 결정 필요(Kids Empire 식사용 재입장 허용 · Urban Air 불가)</span></li>
+      <li><span class="badge">4</span><span><b>퇴장</b>자유 퇴장. 동시 인원 집계를 위해 퇴장 스캔 또는 출구 카운터 필요</span></li>
+    </ol>
+  </div>
+
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>구분</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag t-success">장점</span></td><td>콜로라도 선례(Kids Wonder, 같은 Centennial) · 평일 운영 가장 단순 · 평일 '무제한' 메시지로 경쟁 종일권과 같은 조건 비교 · 체류가 길어 카페 · MD 구매 기회가 늘 가능성(추정)</td></tr>
+      <tr><td><span class="tag t-danger">리스크</span></td><td>평일 장시간 체류로 혼잡 · 평일 회전율이 낮아 매출 상한 · 평일 동시 인원 관리 장치 필요 · 미디어아트 존의 체류 시간 데이터 없음</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">Kids Wonder 공식 사이트 확인(2026.12.11): "Weekday admission includes unlimited play" · "Weekend admission is good for 2 hours of play", 아동 $18 · 성인 $3. 주말 2시간 확인 · 초과 처리 방식은 공식 페이지에 없다. 출처: <a href="https://www.kidswonder.net/">Kids Wonder</a> · <a href="https://www.kidsempire.com/general-admission">Kids Empire (all-day reentry)</a> · <a href="https://www.urbanair.com/faq/">Urban Air FAQ (no same-day re-entry)</a></p>
+</section>
+
+<section id="weekend">
+  <span class="tag t-sky">Alt A · B 공통</span>
+  <h2>주말 · 공휴일 2시간권 운영</h2>
+  <p class="lead">세션이 아니므로 입장 시각이 사람마다 다르고 종료 시각도 다르다. 손목밴드를 쓰지 않으므로 <b>입장 분산</b>, <b>개인별 시간 확인</b>, <b>초과 처리</b> 세 가지를 정해야 한다.</p>
+
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>항목</th><th>운영안 (제안)</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><th>가격</th><td>$24–30</td><td>대규모 액티브군 기본가 $22–36 · Sky Zone 120분 $26.99 · Kids Dig 2시간 $30 · Kids Wonder 주말 2시간 $18(소형)</td></tr>
+      <tr><th>입장 분산</th><td>30분 단위 입장 시간대 예매. 시간대 정원 약 130–140명</td><td>계산: 2시간 체류 · 30분 간격이면 동시에 4개 시간대가 겹침 → 520–560명 ÷ 4. Bounce Empire는 종일권도 시간대 지정 예매</td></tr>
+      <tr><th>시간 확인</th><td>① 입장 QR 스캔으로 시각 기록 + 퇴장 QR 스캔으로 경과 시간 확인<br>② (선택) 입장 시 종료 시각을 적은 스티커 · 스탬프 — 플로어 직원이 눈으로 확인<br>③ (선택) 종료 15분 전 보호자 문자 + 연장 결제 링크</td><td>Space Club: 일행 전원 데스크 체크인 · 체크아웃. 문자 알림 · 연장 링크는 Altitude 시범 사례(밴드 연동). Kids Wonder 방식은 미공개</td></tr>
+      <tr><th>초과 처리</th><td>유예 10분 · 이후 30분 단위 $5–6. 연장은 사전 구매 권장</td><td>시장 구간 차액 $4–6(Kids Dig 1.5→2시간 +$5 · Lava 1시간→종일 +$6 · Air City 90분→Unlimited +$4)</td></tr>
+      <tr><th>퇴장 혼잡</th><td>입장이 30분 간격으로 나뉘므로 퇴장도 30분마다 약 130–140명씩 분산</td><td>계산값. 세션 일괄 퇴장(520–560명 동시)보다 출구 부담이 작음</td></tr>
+      <tr><th>고지</th><td>초과요금 · 필수 양말 · 온라인 수수료를 예매 단계 총액에 표시</td><td>콜로라도 HB25-1090 법무 검토</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://spaceclub.com/pages/new-single-pass">Space Club</a> · <a href="https://thekidsdig.com/pricing/">Kids Dig Pricing</a> · <a href="https://lavaisland.com/englewood/pricing/">Lava Island Pricing</a> · <a href="https://www.franchising.com/news/20240925_altitude_trampoline_park_announces_partnership_with_intelliplay.html">Altitude · Intelliplay</a> · <a href="https://leg.colorado.gov/bills/HB25-1090">Colorado HB25-1090</a> · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트(Sky Zone · Air City · Bounce Empire)</a></p>
+
+  <div class="note">
+    <p><span class="tag t-danger">리스크</span> 퇴장 확인 · 초과 정산 사례는 모두 동네형 소규모 시설이고 데스크에서 처리한다. 30분마다 130–140명이 나가는 AKP 규모에서 출구 처리 속도는 확인되지 않았다. 확인 없이 자유 퇴장하면 2시간 제한이 사실상 종일권이 된다.</p>
+  </div>
+</section>
+
+<section id="addon">
+  <h2>공통 · 부가 과금 설계</h2>
+  <p class="lead">두 안 모두 들어가는 항목이다. 안에 따라 달라지는 부분만 표시했다.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>항목</th><th>시장 관행</th><th>Alt별 차이</th></tr></thead>
+    <tbody>
+      <tr><td>시간 연장</td><td>현장에서 미리 추가 구매(Sky Zone, Lava). 30분 $5 사례(Desert Bloom)</td><td>주말만 해당(A · B 공통) · 평일 A는 세션제라 연장 없음 · 평일 B는 무제한</td></tr>
+      <tr><td>보호자 입장</td><td>아동당 1–2명 무료 또는 $3–14.99</td><td>B 평일은 체류가 길어 보호자 유료화 검토 여지</td></tr>
+      <tr><td>그립 양말</td><td>필수 착용, $3.50–4.99 현장 판매</td><td>공통. 필수 품목이면 총액 표시 대상인지 법무 확인</td></tr>
+      <tr><td>F&amp;B</td><td>대형 시설은 외부 음식 금지 + 자체 카페</td><td>A 평일은 세션 4.5시간이라 식사 시간대 포함 · B 평일은 체류가 길어 식음 정책과 재입장 허용 여부가 연동</td></tr>
+      <tr><td>프리미엄 존</td><td>특정 어트랙션 별도 요금(Air City THE 360 $6.99)</td><td>공통</td></tr>
+      <tr><td>MD · 락커 · 온라인 수수료</td><td>멤버 리테일 10% 할인 · 유료 락커 · 주문당 $1.99</td><td>공통</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://skyzone.com/faq">Sky Zone FAQ</a> · <a href="https://lavaisland.com/englewood/policies/">Lava Island Policies</a> · <a href="https://www.desertbloomplaycafe.com/memberships">Desert Bloom</a> · <a href="https://www.urbanair.com/colorado-aurora/">Urban Air Aurora</a> · <a href="https://aircity360.com/faq/">Air City 360 FAQ</a> · <a href="https://www.bloomplaylab.com/pricing">Bloom Play Lab</a></p>
+</section>
+
+<section id="decide">
+  <h2>결정 필요 항목 · 다음 단계</h2>
+  <div class="cards two">
+    <div class="card">
+      <span class="tag t-warning">결정 필요</span>
+      <label class="check"><input type="checkbox"><span>Alt A / Alt B 선택<small>평일 예상 방문객 수와 평일 체류 시간 가정이 기준</small></span></label>
+      <label class="check"><input type="checkbox"><span>주말 개인별 시간 확인 방식<small>퇴장 QR 스캔 · 종료 시각 스티커 · 문자 알림 중 조합</small></span></label>
+      <label class="check"><input type="checkbox"><span>영업시간 · 평일 세션 시각 (Alt A)<small>세션 길이와 정리 시간(예시 1시간), 오전 + 오후 연결권 여부</small></span></label>
+      <label class="check"><input type="checkbox"><span>평일 가격 (주말가 −20% 또는 같은 가격)<small>Kids Wonder는 평일 · 주말 같은 가격</small></span></label>
+      <label class="check"><input type="checkbox"><span>재입장 · 보호자 요금 · 외부 음식 정책</span></label>
+      <label class="check"><input type="checkbox"><span>멤버십 이용 조건<small>월 $60–70은 월 2–3회에 손익분기 → 주말 예약 조건 등 피크 제한</small></span></label>
+    </div>
+    <div class="card">
+      <span class="tag t-info">다음 단계</span>
+      <label class="check"><input type="checkbox"><span>Kids Wonder 현장 · 전화 확인<small>주말 2시간 확인 방법, 초과 처리, 평일 평균 체류 시간</small></span></label>
+      <label class="check"><input type="checkbox"><span>티켓 시스템 기능 확인<small>ROLLER 등: 세션 판매, 30분 입장 시간대 정원, 퇴장 스캔 초과 계산, 종료 전 문자</small></span></label>
+      <label class="check"><input type="checkbox"><span>주말 출구 처리 검증<small>30분마다 130–140명 퇴장 시 단말 · 인력 처리 속도</small></span></label>
+      <label class="check"><input type="checkbox"><span>법무 검토<small>HB25-1090: 초과요금 · 필수 양말 · 온라인 수수료 표시</small></span></label>
+      <label class="check"><input type="checkbox"><span>현지 부모 설문 · FGI<small>평일 무제한 vs 오전 · 오후 세션 선호, 주말 2시간 수용도</small></span></label>
+    </div>
+  </div>
+  <p class="cap">체크 상태는 저장되지 않는다.</p>
+</section>
+
+<section id="r-ticket">
+  <span class="tag">근거 · 경쟁시설</span>
+  <h2>콜로라도 운영 유형 분포 · 운영 면적 · 가격</h2>
+  <p class="lead">콜로라도 놀이형 어린이 시설 22곳(경쟁시설 18곳 + 이번에 확인한 4곳)의 기본 권종 운영 유형. <b>오전권 · 오후권으로 운영하는 곳은 0곳</b>이고, 시간제와 종일제가 2/3를 차지한다. 작은 시설은 시간제, 큰 시설은 종일 · 혼합이 많다(<a href="#r-area">면적과 운영 유형</a>). 다른 주 소형 시설의 오전 · 오후 운영은 <a href="#us-halfday">오전 · 오후권 사례</a> 참고.</p>
+  <div class="dist" aria-label="운영 유형 분포">
+    <div style="flex:8;background:var(--c1);color:#fff">시간제 8 · 36.4%</div>
+    <div style="flex:7;background:var(--c2);color:var(--ink)">종일제 7 · 31.8%</div>
+    <div style="flex:4;background:var(--c3);color:#fff">혼합 4</div>
+    <div style="flex:2;background:var(--c4);color:#fff">2</div>
+    <div style="flex:1;background:#D6D6D6;color:var(--ink)">1</div>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>운영 유형</th><th>시설 수</th><th>비율</th><th>시설</th></tr></thead>
+    <tbody>
+      <tr><th><span class="tag t-info">시간제</span></th><td class="n">8</td><td class="n">36.4%</td><td>Kids Dig · Bloom Play Lab · tumble HAUS · Play Street Museum · Sky Zone · Activate · Immersive Gamebox · Pikes Peak Children's Museum</td></tr>
+      <tr><th><span class="tag t-yellow">종일제</span></th><td class="n">7</td><td class="n">31.8%</td><td>Urban Air · Kids Empire · The Sand Place · Spark the Senses · SweetPlay · Bounce Empire · WOW! Children's Museum</td></tr>
+      <tr><th><span class="tag t-danger">혼합</span></th><td class="n">4</td><td class="n">18.2%</td><td>시간권 + 종일권 병행: Lava Island · Air City 360 · The Bounce Place / 요일별: Kids Wonder(평일 무제한 · 주말 2시간)</td></tr>
+      <tr><th><span class="tag t-success">종량제</span></th><td class="n">2</td><td class="n">9.1%</td><td>Main Event · Malibu Jack's</td></tr>
+      <tr><th><span class="tag">미확인</span></th><td class="n">1</td><td class="n">4.5%</td><td>Children's Museum of Denver</td></tr>
+      <tr><th><span class="tag">오전 · 오후권</span></th><td class="n">0</td><td class="n">0.0%</td><td>없음</td></tr>
+      <tr><th>합계</th><td class="n">22</td><td class="n">100%</td><td>Alt 기준: 평일 오전 · 오후 세션(Alt A) 0곳 · 평일 무제한 + 주말 2시간(Alt B) 1곳(Kids Wonder, 4.5%)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">유형은 각 시설의 기본 입장 상품 기준. 할인 창 · 이벤트(토들러 타임, 늦은 오후 할인)는 유형에서 제외. 비율은 소수 첫째 자리 반올림. 출처: 아래 시설별 표 · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트(2026.08)</a></p>
+
+  <h3>시설별 운영 유형 · 운영 공간 크기</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>시설</th><th>지역</th><th>유형</th><th>기본 권종</th><th>면적 (sf)</th><th>평</th><th>면적 근거</th></tr></thead>
+    <tbody>
+      <tr><th>Arte Kids Park (참고)</th><td>Centennial · SouthGlenn</td><td><span class="tag">검토 중</span></td><td>Alt A · B 검토</td><td class="n">30,512</td><td class="n">858</td><td>내부 자료</td></tr>
+      <tr><th>Kids Dig</th><td>Littleton</td><td><span class="tag t-info">시간제</span></td><td>30분–2시간</td><td class="n">미공개 · 모래놀이장 825</td><td class="n">23 (모래놀이장)</td><td><a href="https://kool1079.com/its-colorados-biggest-sandbox-for-kids/">KOOL 107.9</a></td></tr>
+      <tr><th>Bloom Play Lab</th><td>Loveland</td><td><span class="tag t-info">시간제</span></td><td>90분</td><td class="n">소규모 (수치 미공개)</td><td class="n">—</td><td>내부 확인 · <a href="https://www.bloomplaylab.com/">공식 사이트</a> 기재 없음</td></tr>
+      <tr><th>tumble HAUS</th><td>Denver</td><td><span class="tag t-info">시간제</span></td><td>90분</td><td class="n">소규모 (수치 미공개)</td><td class="n">—</td><td>내부 확인 · <a href="https://www.tumblehaus.com/">공식 사이트</a> 기재 없음</td></tr>
+      <tr><th>Play Street Museum</th><td>Colorado Springs</td><td><span class="tag t-info">시간제</span></td><td>90분 세션</td><td class="n">3,039</td><td class="n">85</td><td><a href="https://www.bisnow.com/news/denver/retail/play-time-play-street-museum-to-open-first-colorado-location-97842">Bisnow</a> (임차 면적)</td></tr>
+      <tr><th>Sky Zone</th><td>Arvada</td><td><span class="tag t-info">시간제</span></td><td>120분 등</td><td class="n">약 20,000</td><td class="n">562</td><td><a href="https://arvada.macaronikid.com/directory/644163e66dcbc033bf84ca88/sky-zone-arvada">Macaroni Kid</a> (디렉터리)</td></tr>
+      <tr><th>Activate</th><td>Aurora</td><td><span class="tag t-info">시간제</span></td><td>게임 세션</td><td class="n">12,985</td><td class="n">365</td><td><a href="https://playactivate.com/media/213/activate-unveils-exciting-new-gaming-experiences-in-aurora-and-westminster-this-winter">공식 보도자료</a></td></tr>
+      <tr><th>Immersive Gamebox</th><td>Denver</td><td><span class="tag t-info">시간제</span></td><td>30–60분 룸</td><td class="n">미공개 · 체인 매장 2,000–3,000</td><td class="n">—</td><td><a href="https://www.amny.com/entertainment/things-to-do/immersive-gamebox-to-open-new-location-in-lower-east-side/attachment/img_2281/">amNY</a> (체인 일반)</td></tr>
+      <tr><th>Pikes Peak Children's Museum</th><td>Colorado Springs</td><td><span class="tag t-info">시간제</span></td><td>시간 지정 입장</td><td class="n">소규모 · 방 1개 박물관</td><td class="n">—</td><td><a href="https://pikespeakchildrensmuseum.org/">공식 사이트</a> ("one room museum")</td></tr>
+      <tr><th>Urban Air</th><td>Aurora</td><td><span class="tag t-yellow">종일제</span></td><td>종일 $29.99</td><td class="n">미공개 · CO 다른 지점 37,000–43,793</td><td class="n">—</td><td><a href="https://www.urbanair.com/colorado-aurora">공식</a> · <a href="https://www.cbsnews.com/colorado/news/urban-air-stapleton-climbing-walls-obstacle-course">CBS(Stapleton)</a> · <a href="https://www.franchising.com/news/20230905_let_em_soar_urban_air_adventure_park_coming_to_park_meadows.html">Park Meadows</a></td></tr>
+      <tr><th>Kids Empire</th><td>Colorado Springs · Johnstown</td><td><span class="tag t-yellow">종일제</span></td><td>종일 $19.90–24.90</td><td class="n">15,000</td><td class="n">422</td><td>내부 확인 · <a href="https://www.kidsempire.com/park/co-springs">공식 사이트</a> 기재 없음</td></tr>
+      <tr><th>The Sand Place</th><td>Aurora</td><td><span class="tag t-yellow">종일제</span></td><td>종일 $20</td><td class="n">1,800</td><td class="n">51</td><td><a href="https://thesandplace.com/about-us/">공식 사이트</a></td></tr>
+      <tr><th>Spark the Senses</th><td>Centennial</td><td><span class="tag t-yellow">종일제</span></td><td>종일</td><td class="n">미공개 · 소프트플레이존 300</td><td class="n">8 (소프트플레이존)</td><td><a href="https://www.sparkthesenses.com/about-1">공식 사이트</a></td></tr>
+      <tr><th>SweetPlay</th><td>Greenwood Village</td><td><span class="tag t-yellow">종일제</span></td><td>종일 $26</td><td class="n">약 16,000</td><td class="n">450</td><td><a href="https://classcub.com/provider/sweetplay-indoor-playground-denver-co">Class Cub</a> (디렉터리)</td></tr>
+      <tr><th>Bounce Empire</th><td>Lafayette</td><td><span class="tag t-yellow">종일제</span></td><td>종일 $36</td><td class="n">50,000</td><td class="n">1,405</td><td><a href="https://303magazine.com/2023/05/bounce-empire-amusement-park/">303 Magazine</a></td></tr>
+      <tr><th>WOW! Children's Museum</th><td>Lafayette</td><td><span class="tag t-yellow">종일제</span></td><td>종일 $15 · 15시 후 $2 할인</td><td class="n">8,000 (전시 공간)</td><td class="n">225</td><td><a href="https://www.coloradogives.org/WOWMuseum">Colorado Gives</a></td></tr>
+      <tr><th>Lava Island</th><td>Englewood (Centennial 별도)</td><td><span class="tag t-danger">혼합</span></td><td>1시간 $18 / 종일 $24</td><td class="n">36,896 (Englewood)</td><td class="n">1,037</td><td><a href="https://whatnow.com/?p=157129">What Now Denver</a></td></tr>
+      <tr><th>Air City 360</th><td>Colorado Springs</td><td><span class="tag t-danger">혼합</span></td><td>90분 / Unlimited</td><td class="n">30,000–31,000</td><td class="n">843–871</td><td>내부 확인 · <a href="https://aircity360.com/">공식 사이트</a> 기재 없음</td></tr>
+      <tr><th>Kids Wonder</th><td>Centennial</td><td><span class="tag t-danger">혼합</span></td><td>평일 무제한 · 주말 2시간</td><td class="n">13,000</td><td class="n">365</td><td><a href="https://www.kidswonder.net/">공식 사이트</a></td></tr>
+      <tr><th>The Bounce Place</th><td>Lakewood</td><td><span class="tag t-danger">혼합</span></td><td>1시간 $15 / 종일 $20</td><td class="n">약 10,000</td><td class="n">281</td><td>내부 확인 · <a href="https://www.thebounceplace.com/">공식 사이트</a> 기재 없음</td></tr>
+      <tr><th>Main Event</th><td>Highlands Ranch</td><td><span class="tag t-success">종량제</span></td><td>게임 · 놀이별</td><td class="n">49,885</td><td class="n">1,402</td><td><a href="https://armays.com/main-event-highlands-ranch">A.R. Mays(시공사)</a></td></tr>
+      <tr><th>Malibu Jack's</th><td>Thornton</td><td><span class="tag t-success">종량제</span></td><td>놀이기구별</td><td class="n">120,000</td><td class="n">3,372</td><td><a href="https://www.malibujacksthornton.com/">공식 사이트</a></td></tr>
+      <tr><th>Children's Museum of Denver</th><td>Denver</td><td><span class="tag ">미확인</span></td><td>공식 페이지 응답 없음</td><td class="n">약 47,000 (실내)</td><td class="n">1,321</td><td><a href="https://5280.com/the-childrens-museum-unveils-its-largest-renovation/">5280</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">1평 = 35.58 sf로 환산. <b>미공개</b> = 공식 사이트 · 기사에서 시설 전체 면적을 찾지 못함(괄호 안은 일부 구역이나 다른 지점 값이라 시설 면적으로 쓰지 않음). "약"과 "(디렉터리)"는 공식 자료가 아닌 목록 사이트 값. "내부 확인" = 내부에서 확인한 값으로, 공개 출처는 찾지 못함. 22곳 중 면적 수치 15곳 · 소규모(수치 없음 · 체인 기준) 4곳 · 미공개 3곳. 2026.12.11 확인.</p>
+  <ul class="sm">
+    <li><b>규모 구간(22곳)</b>: 소규모 · 5,000 sf 미만 6곳 · 5,000–20,000 sf 7곳 · 20,000 sf 초과 6곳 · 미공개 3곳. 운영 유형과의 관계는 <a href="#r-area">면적과 운영 유형</a>.</li>
+    <li><b>AKP 30,512 sf와 비슷하거나 큰 곳</b>은 Air City 360(30,000–31,000, 혼합) · Lava Island(36,896, 혼합) · Children's Museum of Denver(약 47,000) · Main Event(49,885, 종량제) · Bounce Empire(50,000, 종일제) · Malibu Jack's(120,000, 종량제). 이 규모에서 시간제만 운영하는 곳은 없다.</li>
+    <li>영유아 중심 시설(Kids Wonder 13,000 · SweetPlay 약 16,000 · Kids Empire 15,000 · The Sand Place 1,800)은 AKP의 1/2 이하다.</li>
+  </ul>
+
+  <div class="chart">
+    <h3 style="margin-top:0">경쟁시설 기본권 가격과 Arte 주말 2시간권 $24–30</h3>
+    <div class="legend"><span><i class="sw" style="background:var(--c1)"></i>시간제 권종</span><span><i class="sw" style="background:var(--c2)"></i>종일권</span><span><i class="sw" style="border:1px dashed var(--ink-sub)"></i>점선 = Arte $24 · $30</span></div>
+    <div id="bars"></div>
+    <div class="axis"><span></span><div><span>$15</span><span>$20</span><span>$25</span><span>$30</span><span>$35</span><span>$40</span></div><span></span></div>
+    <p class="cap">아동 1인, 세금·수수료 별도. '재확인' = 2026.12.10 공식 사이트 확인값, 나머지는 시트(2026.08). Kids Empire는 지점별 $17.90–24.90 중 상단.</p>
+  </div>
+
+  <h3>시간대 상품은 권종이 아니라 할인 창·이벤트로 운영</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>형태</th><th>사례</th></tr></thead>
+    <tbody>
+      <tr><td>오전 전용 운영</td><td>The Sand Place 화–금 9–13시 · Bloom Play Lab 9:30–14:30 · Kids Dig 오전 중심 운영</td></tr>
+      <tr><td>늦은 오후 할인</td><td>Kids Wonder 월–목 16–17시 50% · tumble HAUS 'Play and Pour Hour' 수·금 16–18시 · Main Event 17시 전후 요금 분리</td></tr>
+      <tr><td>토들러 타임</td><td>Sky Zone 'Little Leapers' · Air City 360 'Toddler Time'(7세 이하) · SweetPlay 화요일 토들러 $12</td></tr>
+      <tr><td>야간 이벤트</td><td>Sky Zone GLOW 금·토 20–22시 $33.99 · Air City Glow 금·토 19–22시 · Children's Museum 화요일 야간 $12</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://thesandplace.com/prices/">The Sand Place</a> · <a href="https://www.bloomplaylab.com/pricing">Bloom Play Lab</a> · <a href="https://www.tumblehaus.com/">tumble HAUS</a> · <a href="https://skyzone.com/faq">Sky Zone FAQ</a> · <a href="https://aircity360.com/faq/">Air City 360 FAQ</a> · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트</a></p>
+</section>
+
+<section id="r-area">
+  <span class="tag">근거 · 경쟁시설</span> <span class="tag t-warning">추정</span>
+  <h2>면적과 운영 유형 — 관계 추정</h2>
+  <p class="lead">콜로라도 22곳을 면적 구간으로 나눠 운영 유형을 세었다. <b>면적이 작을수록 시간제, 클수록 종일 · 혼합 · 종량제</b> 경향이 뚜렷하다. 시간제 비율은 소규모 83% → 중간 29% → 대형 0%. 중간 규모에서는 면적보다 콘텐츠와 체인 정책이 유형을 정한다.</p>
+
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>면적 구간</th><th>시간제</th><th>종일제</th><th>혼합</th><th>종량제 · 미확인</th><th>계</th><th>시간제 비율</th></tr></thead>
+    <tbody>
+      <tr><th>소규모 · 5,000 sf 미만</th><td class="n">5</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">6</td><td class="n"><b>83%</b></td></tr>
+      <tr><th>5,000–20,000 sf</th><td class="n">2</td><td class="n">3</td><td class="n">2</td><td class="n">0</td><td class="n">7</td><td class="n"><b>29%</b></td></tr>
+      <tr><th>20,000 sf 초과</th><td class="n">0</td><td class="n">1</td><td class="n">2</td><td class="n">3</td><td class="n">6</td><td class="n"><b>0%</b></td></tr>
+      <tr><th>미공개</th><td class="n">1</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">3</td><td class="n">—</td></tr>
+      <tr><th>계</th><td class="n">8</td><td class="n">7</td><td class="n">4</td><td class="n">3</td><td class="n">22</td><td class="n">36%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">소규모 6곳 = Play Street Museum 3,039 · The Sand Place 1,800 + 수치 없는 소규모 Bloom Play Lab · tumble HAUS · Pikes Peak Children's Museum · Immersive Gamebox(체인 매장 2,000–3,000 기준). 미공개 = Kids Dig · Urban Air · Spark the Senses. 구간 경계: Sky Zone 약 20,000은 중간 구간. 시설별 값과 출처는 <a href="#r-ticket">시설별 표</a>.</p>
+
+  <div class="chart" aria-label="운영 유형별 시설 면적 분포">
+    <h3 style="margin-top:0">운영 유형별 시설 면적 (sf)</h3>
+    <div class="legend"><span><i class="sw" style="background:var(--c1);border-radius:9999px"></i>시설 1곳 (면적 수치 있는 15곳)</span><span><i class="sw" style="border:1px dashed var(--ink-sub)"></i>점선 = AKP 30,512 sf</span></div>
+    <div id="strip"></div>
+    <div class="axis sa"><span></span><div class="sx"><span style="left:0.0000%">0</span><span style="left:16.6667%">10k</span><span style="left:33.3333%">20k</span><span style="left:50.0000%">30k</span><span style="left:66.6667%">40k</span><span style="left:83.3333%">50k</span><span style="left:100.0000%">60k</span></div></div>
+    <p class="cap">점에 마우스를 올리거나 탭하면 시설명과 면적이 보인다. Malibu Jack's 120,000 sf는 축 밖(오른쪽 끝 표시). Air City 360은 30,000–31,000의 가운데 30,500에 표시.</p>
+  </div>
+
+  <h3>해석 (추정)</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>구간</th><th>관찰</th><th>이유 (추정)</th></tr></thead>
+    <tbody>
+      <tr><th>소규모</th><td>6곳 중 5곳 시간제 · 세션. 예외 The Sand Place(종일)는 평일 오전(9–13시)만 영업</td><td>동시 정원이 작아(Play Street 세션당 아동 20명) 회전으로 하루 방문객을 늘려야 한다</td></tr>
+      <tr><th>중간</th><td>시간제 2 · 종일제 3 · 혼합 2로 섞여 있음</td><td>면적보다 콘텐츠가 결정. 시간제는 트램펄린 · 게임 체인(Sky Zone · Activate: 시간 자체가 상품, 전국 공통 정책), 종일제는 소프트플레이 체인 · 박물관(Kids Empire · SweetPlay · WOW!)</td></tr>
+      <tr><th>대형</th><td>시간제만 운영 0곳. 종일(Bounce Empire) · 혼합(Lava · Air City) · 종량(Main Event · Malibu)</td><td>동시 수용이 커서 체류 제한 없이도 피크를 받을 수 있다. 매출은 입장료 외에 F&amp;B · 어트랙션 종량으로 보완</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note">
+    <p><span class="tag t-info">AKP 적용</span> AKP 30,512 sf는 대형 구간이다. 이 구간에 시간제만 운영하는 콜로라도 시설은 없고, 시간 제한을 두는 곳은 혼합형(Lava 1시간 / 종일 · Air City 90분 / Unlimited)이다. <b>Alt B</b>(평일 무제한 · 주말 2시간)는 이 혼합형 범주에 든다. <b>Alt A</b>의 평일 오전 · 오후 세션은 소형 시설의 방식을 대형 공간에 적용하는 것이라 같은 규모의 선례가 없다.</p>
+    <p><span class="tag">한계</span> 표본 22곳 · 면적 출처가 공식 · 기사 · 디렉터리 · 내부 확인으로 섞여 있고 수치 없는 소규모 4곳이 포함돼 통계 검정은 하지 않았다. 구간별 경향으로만 본다.</p>
+  </div>
+</section>
+
+<section id="r-ops">
+  <span class="tag">근거 · 경쟁시설</span>
+  <h2>시간 관리 · 퇴장 처리</h2>
+  <p class="lead">시간 관리는 다섯 가지로 나뉜다. 퇴장할 때 결제 단계가 있는 것은 데스크 체크아웃 정산(소규모 시설)뿐이고, 무인 정산 키오스크 사례는 확인되지 않았다.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>방식</th><th>시간 확인</th><th>만료를 아는 방법</th><th>퇴장 처리</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag t-info">시간 무제한</span></td><td>안 함</td><td>해당 없음</td><td>자유 퇴장. 출구 확인은 아동 안전용(Chuck E. Cheese: 일행 같은 번호 UV 도장, "Staff verifies all stamps under a blacklight flashlight before anyone leaves.")</td></tr>
+      <tr><td><span class="tag t-yellow">고정 세션제</span></td><td>직원, 전체 일괄</td><td>종료 시각이 모두 같음</td><td>세션 단위 퇴장(Play Street 예약 90분 · 세션당 20명, Lattes and Littles 2시간)</td></tr>
+      <tr><td><span class="tag t-pink">색깔 종이 밴드</span></td><td>플로어 직원이 눈으로</td><td>직원이 알려줌: "Court Monitors and Soft Play Attendants will kindly let guests know when it's time to exit."</td><td>정산 없음. 직원 순찰</td></tr>
+      <tr><td><span class="tag t-teal">스마트 밴드</span></td><td>시스템</td><td>10분 전 LED 노랑 + 보호자 문자, 미연장 시 빨강</td><td>문 RFID 리더가 이탈 감지. 연장은 문자 속 웹앱 결제(Altitude 2024 시범)</td></tr>
+      <tr><td><span class="tag t-info">데스크 체크아웃 정산</span></td><td>데스크 체크인·체크아웃 시각</td><td>보호자가 스스로 관리. 시간 제한 없음</td><td>일행 전원 데스크 체크아웃 후 등록 카드로 결제. 첫 2시간 $39, 이후 시간당 $15. 체크아웃 누락 시 하루 남은 시간 전액 청구(Space Club). 밴드 없음</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://www.chuckecheese.com/kid-check/">Chuck E. Cheese Kid Check</a> · <a href="https://spaceclub.com/pages/new-single-pass">Space Club Single Pass</a> · <a href="https://mommypoppins.com/new-york-city-kids/indoor-activities/play-street-museum-manhattan-play-space-open">Play Street Museum (Mommy Poppins)</a> · <a href="https://lattesandlittles.com/openplay">Lattes and Littles</a> · <a href="https://flyingsquirrelsports.ca/ottawa-ontario/?p=26">Flying Squirrel FAQ</a> · <a href="https://www.rfidjournal.com/?p=222013">RFID Journal</a> · <a href="https://www.franchising.com/news/20240925_altitude_trampoline_park_announces_partnership_with_intelliplay.html">Franchising.com</a></p>
+
+  <h3>초과 시간 정책 유형</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>유형</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td>시간 무제한</td><td>Urban Air "There are no time limits once admitted." · Kids Avenue "We do not run a timed clock on open play."</td></tr>
+      <tr><td>만료 시 퇴장 + 연장 선구매</td><td>Lava Island "Guests are required to leave at the end of the purchased time, when the wristband expires. Additional time may be purchased as capacity allows." · Sky Zone "add on time in park"</td></tr>
+      <tr><td>초과요금 명시 (파티·대관만)</td><td>Play Street 파티 30분 연장 $50/$75 · Enchanted 15분당 $50(5분 유예) · Kids Avenue 파티 초과 $200 · ACAC 30분 $75, 종료 시 잔액 결제</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://www.urbanair.com/faq/">Urban Air FAQ</a> · <a href="https://kidsavenueplayground.com/indoor-playground-timed-sessions/">Kids Avenue</a> · <a href="https://lavaisland.com/englewood/policies/">Lava Island Policies</a> · <a href="https://skyzone.com/faq">Sky Zone FAQ</a> · <a href="https://www.enchantedindoorplayground.com/partyfaq">Enchanted</a> · <a href="https://acac.com/?p=3762">ACAC</a></p>
+</section>
+
+<section id="r-addon">
+  <span class="tag">근거 · 경쟁시설</span>
+  <h2>부가 과금 사례</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>항목</th><th>사례</th></tr></thead>
+    <tbody>
+      <tr><td>등급 업그레이드</td><td>Urban Air Unlimited Play $29.99 → Play+ $39.99(고카트 포함)</td></tr>
+      <tr><td>보호자</td><td>Urban Air Parent $14.99(최대 2명) · Lava 성인 $9/$12 · Kids Empire 성인 2명 무료, 추가 $5 · Kids Dig 2명 무료, 추가 $3 · Sand Place 2명 초과 $3 · Air City 관람객 무료</td></tr>
+      <tr><td>그립 양말</td><td>Urban Air $4.99 · Lava $3.50 · Sky Zone · Kids Empire · Air City 필수 · Bloom 체크인 시 판매</td></tr>
+      <tr><td>F&amp;B</td><td>Sky Zone Fuel Zone · Lava 카페(피자·윙·스무디) · Air City City Cafe · Main Event 레스토랑: 모두 외부 음식 금지 · Kids Empire 외부 음식 금지(밀폐 텀블러 허용), 재입장으로 외부 식사 가능 · tumble HAUS 커피·와인바 · Kids Dig 스낵룸 간식 허용</td></tr>
+      <tr><td>프리미엄 존</td><td>Air City 'THE 360' $6.99 · Sky Zone 레이저태그·SkyClimb 별도</td></tr>
+      <tr><td>아케이드 카드</td><td>Chuck E. Cheese Play Pass 카드 $2 · Malibu Jack's 카드 발급 $2</td></tr>
+      <tr><td>락커 · MD</td><td>Sky Zone 유료 락커 · Spark the Senses·Bloom 멤버 카페·리테일 10% 할인 · Meow Wolf 머치 샵</td></tr>
+      <tr><td>결제 방식</td><td>Sky Zone Arvada "Cashless Location. Card Payments Only." · Kids Empire 카드 전용 · Urban Air 온라인 주문당 $1.99</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://www.urbanair.com/colorado-aurora/">Urban Air Aurora</a> · <a href="https://lavaisland.com/englewood/faq/">Lava Island FAQ</a> · <a href="https://www.kidsempire.com/general-admission">Kids Empire</a> · <a href="https://thekidsdig.com/frequenty-asked-questions/">Kids Dig FAQ</a> · <a href="https://thesandplace.com/prices/">The Sand Place</a> · <a href="https://skyzone.com/faq">Sky Zone FAQ</a> · <a href="https://www.skyzone.com/arvada/">Sky Zone Arvada</a> · <a href="https://aircity360.com/faq/">Air City 360 FAQ</a> · <a href="https://www.mainevent.com/content/mainevent/us/en/our-story/faqs">Main Event FAQ</a> · <a href="https://www.chuckecheese.com/arcade">Chuck E. Cheese Arcade</a> · <a href="https://www.sparkthesenses.com/play-options">Spark the Senses</a> · <a href="https://www.bloomplaylab.com/pricing">Bloom Play Lab</a> · <a href="https://meowwolf.com/visit/denver">Meow Wolf</a></p>
+</section>
+
+<section id="us-types">
+  <span class="tag">근거 · 미국 사례</span>
+  <h2>미국 시간제 이용 · 퇴장 정산 — 운영 유형 3가지</h2>
+  <p class="lead">콜로라도 밖 미국 시설의 시간제 이용, 퇴장 정산, 멤버십을 공식 페이지로 확인했다(2026.12.11). 초과요금이 있느냐보다 <b>무엇을 팔고 있느냐</b>로 나눠야 한다. 한 시설이 두 유형을 함께 쓰기도 한다.</p>
+  <div class="cards">
+    <div class="card">
+      <span class="tag t-info">A</span> <span class="tag">세션제</span>
+      <h4>정해진 시간을 판다</h4>
+      <p>예약한 회차에 입장해 정해진 시간만 이용. 늦게 와도 종료 시각은 같다. 초과요금은 시간을 지키게 하는 장치.</p>
+      <p><b>사례</b> M &amp; EM's · Terra · PlayWell</p>
+      <p><b>퇴장 정산 필요성</b> 낮음</p>
+    </div>
+    <div class="card">
+      <span class="tag t-sky">B</span> <span class="tag">멤버십 중심</span>
+      <h4>정기 방문을 판다</h4>
+      <p>일회권 시간당 요금을 높게 두고 멤버십을 싸게 보이게 한다. 회원은 앱 체크인·무제한 체류.</p>
+      <p><b>사례</b> Third Space · PlayWell · Terra</p>
+      <p><b>퇴장 정산 필요성</b> 낮음 (비회원만 해당)</p>
+    </div>
+    <div class="card">
+      <span class="tag t-yellow">C</span> <span class="tag">체류 시간 과금</span>
+      <h4>머문 시간을 판다</h4>
+      <p>자유 입장, 기본 시간 후 자유 연장, 퇴장 때 실제 시간으로 결제.</p>
+      <p><b>사례</b> Space Club · Morristown Game Vault(아케이드)</p>
+      <p><b>퇴장 정산 필요성</b> 높음 (키오스크는 선택)</p>
+    </div>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>시설</th><th>지역</th><th>입장 방식</th><th>일반 이용</th><th>멤버 이용 조건</th><th>유형</th></tr></thead>
+    <tbody>
+      <tr><th>Space Club</th><td>NY Brooklyn</td><td>자유 입장 · 예약 안 받음</td><td>2시간 $39 + 시간당 $15</td><td>무제한 우선 입장 · 제한 문구 없음</td><td>C + B</td></tr>
+      <tr><th>Third Space for Kids</th><td>MD Bethesda</td><td>시간 단위 방문 (온라인 예약 링크 있음)</td><td>시간당 $19</td><td>무제한 체류 · 수용 여유 있을 때 · 앱 체크인</td><td>B</td></tr>
+      <tr><th>PlayWell Brooklyn</th><td>NY Brooklyn</td><td>시간대 예약 · 여유 있으면 현장 입장</td><td>시간당 $35 · +30분 $15 · +1시간 $26</td><td>하루 3시간 · 주말은 09–12시만</td><td>A + B</td></tr>
+      <tr><th>Terra Play Center</th><td>FL Lake Nona</td><td>1·2시간 세션 예약</td><td>공식 페이지 미확인</td><td>하루 1회 세션 · 평일 전용 또는 매일(Founders)</td><td>A + B</td></tr>
+      <tr><th>M &amp; EM's Imagination</th><td>NJ Union</td><td>고정 회차 · 예약 필수</td><td>2시간 $37.99</td><td>평일 전용 월 6회 $99</td><td>A</td></tr>
+      <tr><th>Lava Island Centennial</th><td>CO Centennial</td><td>자유 입장 · 예약 불필요</td><td>1시간 $18 · 종일 $24</td><td>멤버십 없음 · 포인트 적립</td><td>종일권 중심</td></tr>
+      <tr><th>Morristown Game Vault</th><td>NJ Morristown</td><td>자유 입장 · 개인별 밴드</td><td>30분 $14 ~ 5시간 $30</td><td>공식 페이지에 멤버십 없음</td><td>C (아케이드)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">유형 분류는 공개된 요금·약관으로 판단한 것. 실제 매출 구성은 공개되지 않음.</p>
+</section>
+
+<section id="us-spaceclub">
+  <span class="tag t-yellow">C 체류 시간 과금</span> <span class="tag t-info">주말 2시간 퇴장 확인 참고</span>
+  <h2>Space Club — Brooklyn (Greenpoint · Fort Greene · DUMBO)</h2>
+  <p class="lead">매일 08–19시, 연중무휴. 예약을 받지 않고 이용 시간을 제한하지 않는다. "Check in and play for as long as you like!"</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>구분</th><th>처음 2시간</th><th>추가 1시간마다</th></tr></thead>
+    <tbody>
+      <tr><th>아동 1 + 보호자 1</th><td>$39</td><td>$15</td></tr>
+      <tr><th>추가 보호자 1</th><td>$10</td><td>$4</td></tr>
+      <tr><th>1세 미만 동반 형제</th><td>무료</td><td>무료</td></tr>
+    </tbody>
+  </table></div>
+  <h3>입장부터 정산까지</h3>
+  <ol class="flow">
+    <li><span class="badge">1</span><div><b>사전 등록</b>온라인으로 웨이버 서명 + 결제 카드 저장. "Both waiver and payment details will need to be on file in order to check in."</div></li>
+    <li><span class="badge">2</span><div><b>체크인</b>일행 전원이 함께 있어야 체크인. 입장 시각 기록</div></li>
+    <li><span class="badge">3</span><div><b>이용</b>시간 제한 없음. 기본 2시간 이후는 시간당 요금</div></li>
+    <li><span class="badge">4</span><div><b>체크아웃 · 결제</b>일행 전원 확인 후 실제 시간으로 정산. 저장 카드 외 다른 카드·현금·기프트카드도 가능</div></li>
+  </ol>
+  <div class="note">
+    <p><span class="tag t-danger">규칙</span> "Failure to check out will result in a charge equal to the full remainder of the day" — 체크아웃 없이 나가면 그날 남은 시간 전체를 저장 카드로 청구. 체크아웃 후에는 카페에도 머물 수 없다(밖 테이블만 이용).</p>
+    <p><span class="tag">모름</span> 정산 장비(POS·키오스크·앱), 요금 단위(1시간 단위 올림인지 분 단위인지), 퇴장 대기 관리 방식은 공식 페이지에 없다.</p>
+  </div>
+  <h3>멤버십 — 싸게 유도하는 구조는 아님</h3>
+  <p class="sm">가입비 $299 + 월 $299(연간은 $3,229.20 일시불, 월 $269 환산). 혜택: 전 지점 무제한 우선 입장, 회원 아동당 보호자 2명 무료, 카페·상품·파티 50% 할인, 매일 무료 클래스. 2시간 기준 월 8회는 와야 일회권($312)보다 싸고, 가입비까지 넣으면 첫해는 월 9회 수준이다(계산). 체류 시간 매출과 프리미엄 회원 매출을 같이 가져가는 구조로 읽힌다(추론).</p>
+  <p class="cap">출처: <a href="https://spaceclub.com/pages/new-single-pass">Single Pass</a> · <a href="https://spaceclub.com/pages/who-are-we-anyway">FAQ</a> · <a href="https://spaceclub.com/pages/join-the-club">Join the Club</a> · <a href="https://spaceclub.com/">홈페이지</a></p>
+</section>
+
+<section id="us-thirdspace">
+  <span class="tag t-sky">B 멤버십 중심</span>
+  <h2>Third Space for Kids — Bethesda, MD</h2>
+  <p class="lead">"추가 이용요금"은 따로 있는 벌금이 아니라 <b>같은 시간당 $19가 계속 붙는 것</b>이다. 초과요금으로 볼 게 아니라 시간당 과금이다. 수~일만 운영.</p>
+  <div class="cards two">
+    <div class="card">
+      <span class="tag">일반 방문</span>
+      <div class="num">$19 / 시간</div>
+      <p>아동 1 + 보호자 1. 15분 유예 후 다음 1시간 전액. 프런트 데스크에서 직원 확인 후 입장, 나갈 때 체크아웃. "All drop-in guests must check in at the front desk upon arrival and check out when leaving."</p>
+    </div>
+    <div class="card">
+      <span class="tag t-info">멤버십</span>
+      <div class="num">주 $40 · 월 $125</div>
+      <p>아동 1 + 보호자 1 기준. "unlimited playtime, space permitting" — 1회 최대 체류 시간 문구 없음. 앱 바코드로 체크인·아웃, 전자 출입. 게스트 패스 주 1회 / 월 3회(혼잡한 날 중단 가능).</p>
+    </div>
+  </div>
+  <p class="sm"><b>해석</b> 주 $40은 일반 요금 약 2.1시간 값이다. 주 3시간(또는 1시간씩 3회)부터 멤버십이 싸다. 월 $125는 약 6.6시간 값이다. 일회 방문은 신규 고객용, 반복 방문은 멤버십으로 넘기는 가격으로 읽힌다(추론). 다만 관광객 등 비회원에게는 실제 비용이고, 회원 가입률·초과 매출 비중은 공개되지 않았다.</p>
+  <p class="cap">출처: <a href="https://thirdspaceforkids.com/visit/">Visit (요금·멤버십)</a> · <a href="https://thirdspaceforkids.com/drop-in-terms-of-use/">Drop-in Terms (2026.04)</a> · <a href="https://thirdspaceforkids.com/membership-terms-of-use/">Membership Terms (2026.04)</a> · <a href="https://thirdspaceforkids.com/guest-pass-policy/">Guest Pass Policy (2026.08)</a></p>
+</section>
+
+<section id="us-playwell">
+  <span class="tag t-info">A 세션제</span> <span class="tag t-sky">B 멤버십</span>
+  <h2>PlayWell Brooklyn — Brooklyn, NY</h2>
+  <p class="lead">시간대를 예약해 오는 세션제다. FAQ: 지정 시간에 와야 하느냐는 질문에 "Yes!", 이유는 "To make sure every family gets their full time on the floor." 세션을 넘기면 추가요금. "Staying beyond your session will be subject to an additional fee."</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>상품</th><th>가격</th><th>조건</th></tr></thead>
+    <tbody>
+      <tr><th>오픈 플레이</th><td>$35 / 시간 · 아동 1</td><td>시간대 예약 · 정원 차기 전까지 현장 입장 · 데스크 입·퇴장</td></tr>
+      <tr><th>추가 시간</th><td>30분 $15 · 1시간 $26</td><td>세션 초과분</td></tr>
+      <tr><th>5회권 · 10회권</th><td>$150 · $260</td><td>회당 $30 · $26</td></tr>
+      <tr><th>Explorer</th><td>$64 / 월</td><td>월 2회 (회당 $32)</td></tr>
+      <tr><th>Unlimited Monthly</th><td>$250 / 월</td><td>하루 최대 3시간 · 평일 09–18시(홈페이지는 09–16시) · 주말 09–12시</td></tr>
+      <tr><th>Unlimited Annual</th><td>$2,580 / 년 ($215 / 월)</td><td>위와 같음 · 클래스 50% · 파티 10% 할인</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sm"><b>해석</b> "무제한" 회원도 하루 3시간, <b>주말은 오전만</b>이다. 주말 오후 피크는 일반 유료 고객 몫으로 남겨 두는 구조(추론). 초과요금은 체류 판매보다 세션 준수 장치에 가깝다.</p>
+  <p class="cap">출처: <a href="https://playwellbrooklyn.com/open-play">Open Play</a> · <a href="https://playwellbrooklyn.com/memberships">Memberships</a> · <a href="https://playwellbrooklyn.com/play-passes">Play Passes</a> · <a href="https://www.playwellbrooklyn.com/">홈페이지</a></p>
+</section>
+
+<section id="us-session">
+  <span class="tag t-info">A 세션제</span>
+  <h2>세션제 사례 — Terra Play Center · M &amp; EM's Imagination</h2>
+  <div class="cards two">
+    <div class="card">
+      <span class="tag">FL Lake Nona</span>
+      <h4>Terra Play Center</h4>
+      <ul>
+        <li>세션 1시간 또는 2시간, 예약제</li>
+        <li>Family 멤버십 $75/월(평일 하루 1회) · Founders $95/월(매일 하루 1회)</li>
+        <li>최대 13일 전 예약 · 20분 지각 시 취소 가능</li>
+        <li>종료 15분 전부터 "마무리를 시작해 달라"는 요청</li>
+      </ul>
+      <p>"무제한"이 무제한 체류가 아니라 <b>하루 1세션</b>이다.</p>
+    </div>
+    <div class="card">
+      <span class="tag">NJ Union</span>
+      <h4>M &amp; EM's Imagination</h4>
+      <ul>
+        <li>모든 세션 예약 필수, 2시간 고정 회차</li>
+        <li>화–금 10–12 · 12:30–14:30 · 16–18시 (회차 사이 공백)</li>
+        <li>"we are unable to extend session times beyond the original booking" — 지각해도 연장 없음</li>
+        <li>오픈 플레이 $37.99 · 6회권 $145(60일) · 평일 전용 월 6회 $99</li>
+      </ul>
+      <p>체류 시간이 아니라 <b>정해진 2시간의 이용 권한</b>을 판다. Alt A 평일 세션과 같은 방식.</p>
+    </div>
+  </div>
+  <p class="cap">출처: <a href="https://terraplaycenter.com/membership/">Terra Membership</a> · <a href="https://terraplaycenter.com/">Terra 홈페이지</a> · <a href="https://www.mandemsimagination.com/book-now-membership">M &amp; EM's Book Now · Membership</a> · <a href="https://www.mandemsimagination.com/faqs">M &amp; EM's FAQ</a></p>
+</section>
+
+<section id="us-halfday">
+  <span class="tag">근거 · 오전 · 오후 세션</span> <span class="tag t-info">Alt A · B 근거</span>
+  <h2>오전 · 오후 세션 운영 사례 — 콜로라도 · 미국</h2>
+  <p class="lead">콜로라도에서 <b>오전권 · 오후권을 공식 상품으로 파는 시설은 확인하지 못했다.</b> 가까운 형태는 세 가지다: 평일 무제한 · 주말 2시간(Kids Wonder), 평일은 오전만 영업(The Sand Place), 늦은 오후 할인(Kids Wonder · WOW!). 다른 주에서는 플레이카페 · 어린이박물관 · 시립 실내 놀이터 8곳이 오전 · 오후 세션을 운영한다. 모두 소형이고, 정원 수백 명 규모 사례는 없다. 미국 KidZania(텍사스 Frisco)도 종일권이다.</p>
+
+  <div class="cards">
+    <div class="card">
+      <span class="tag t-yellow">Alt B 선례</span>
+      <h4>Kids Wonder · Centennial, CO</h4>
+      <div class="num">평일 무제한 · 주말 2시간</div>
+      <p>"Weekday admission includes unlimited play." "Weekend admission is good for 2 hours of play." 아동 $18 · 성인 $3. 예약은 더 이상 필수 아님. SouthGlenn과 같은 도시.</p>
+    </div>
+    <div class="card">
+      <span class="tag">콜로라도</span>
+      <h4>The Sand Place · Aurora, CO</h4>
+      <div class="num">평일 오전만</div>
+      <p>화–금 9:00–13:00, 주말 9:00–16:00. 종일권 $20(둘째 $18), 시간 제한 없음 · 재입장 가능. 주말은 48시간 전 예약 권장.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-info">Alt A 선례</span>
+      <h4>다른 주 소형 시설 8곳</h4>
+      <div class="num">오전 · 오후 세션</div>
+      <p>예) Children's Museum at Saratoga(NY) 9–12 · 13–16, 사이 1시간 청소 휴관 · Luumi(WA) AM · PM 각 $24, 종일 $35.</p>
+    </div>
+  </div>
+
+  <h3>콜로라도</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>시설</th><th>지역</th><th>운영 방식</th><th>시간</th><th>가격</th><th>판정</th></tr></thead>
+    <tbody>
+      <tr><th>Kids Wonder</th><td>Centennial</td><td>평일 무제한 · 주말 2시간 (세션 아님)</td><td>평일 9–17 · 주말 9–15 · 월–목 16–17 해피아워</td><td>아동 $18 · 성인 $3 · 해피아워 50%</td><td><span class="tag t-yellow">Alt B와 같은 구조</span></td></tr>
+      <tr><th>The Sand Place</th><td>Aurora</td><td>종일권 · 평일은 오전만 영업</td><td>화–금 9–13 · 토 · 일 9–16</td><td>$20 · 둘째 $18 · 셋째 $16 · 성인 무료</td><td><span class="tag">오전 운영</span></td></tr>
+      <tr><th>WOW! Children's Museum</th><td>Lafayette</td><td>종일권 + 15시 이후 할인</td><td>화–토 9–17 · 일 12–17</td><td>아동 $15 · 성인 $9 · 15시 이후 $2 할인</td><td><span class="tag">오후 할인</span></td></tr>
+      <tr><th>The Bounce Place</th><td>Lakewood</td><td>1시간권 · 종일권 병행</td><td>월–토 10–20 · 일 11–18</td><td>1시간 $15 · 종일 $20</td><td><span class="tag">시간권 + 종일권</span></td></tr>
+      <tr><th>KidSpace, Inc.</th><td>Westminster</td><td>Morning Entry 9–12 · Afternoon Entry 12–15 · 주말 Evening 15–18</td><td>—</td><td>$15</td><td><span class="tag">미확인</span> 2021년 목록 정보, 공식 사이트 내용 없음</td></tr>
+      <tr><th>Pikes Peak Children's Museum</th><td>Colorado Springs</td><td>시간 지정 입장(timed entry, 1–7세)</td><td>공식 페이지에 시각 없음</td><td>—</td><td><span class="tag">미확인</span></td></tr>
+      <tr><th>Children's Museum of Denver</th><td>Denver</td><td>공식 페이지 응답 없음</td><td>—</td><td>—</td><td><span class="tag">미확인</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://www.kidswonder.net/">Kids Wonder</a> · <a href="https://thesandplace.com/prices/">The Sand Place Prices</a> · <a href="https://thesandplace.com/indoor-playgrounds-near-parker-colorado/">The Sand Place (Parker)</a> · <a href="https://wowchildrensmuseum.org/visit/hours-prices-directions.html">WOW! Hours · Prices</a> · <a href="https://www.thebounceplace.com/">The Bounce Place</a> · <a href="https://angelplayground.com/best-indoor-playground-colorado-usa-fort-collins-lakewood-littleton-a-550.html?page=32">KidSpace 목록 (2021)</a> · <a href="https://pikespeakchildrensmuseum.org/">Pikes Peak Children's Museum</a> · <a href="https://dallas.kidzaniausa.com/">KidZania Dallas</a> (2026.12.11 확인)</p>
+
+  <h3>다른 주 — 오전 · 오후 세션 운영</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>시설</th><th>지역</th><th>세션</th><th>세션 사이</th><th>가격</th><th>예약 · 조건</th></tr></thead>
+    <tbody>
+      <tr><th>Children's Museum at Saratoga</th><td>NY Saratoga Springs</td><td>오전 9–12 / 오후 13–16</td><td>1시간 · 청소 휴관</td><td>$14 (12개월 이상 전원)</td><td>예약 불필요 · 정원 차면 대기 명단</td></tr>
+      <tr><th>Luumi Play Cafe</th><td>WA Kirkland</td><td>AM 9–13 / PM 13–17 · 종일 · 1시간</td><td>없음</td><td>AM · PM 각 $24 · 종일 $35 (아동 1 + 성인 1)</td><td>워크인 가능 · 세션 안 자유 출입 · 반일 멤버십 월 $120</td></tr>
+      <tr><th>Main Street Play &amp; Cafe</th><td>OH Broadview Heights</td><td>수–금 AM 9:30–13 / PM 13:30–16:30</td><td>30분</td><td>$11 온라인 · $12 현장 · 성인 무료</td><td>예약 권장 · PM 예약이 없으면 16시 조기 종료</td></tr>
+      <tr><th>Wondergarden</th><td>FL Royal Palm Beach</td><td>화 · 목 9–13:30 / 15–18 · 그 외 오전만</td><td>1시간 30분</td><td>$25 / 아동 · 성인 무료</td><td>티켓 1장으로 두 세션 이용 · 주말 오후는 파티 전용</td></tr>
+      <tr><th>Kidz Indoor Playground</th><td>MI Grand Rapids</td><td>Session 1 9–13 / Session 2 16–20</td><td>3시간</td><td>$4.99 / 1인 (아동 · 성인 같음) · 최대 4시간</td><td>예약 없음 · 세션 안 아무 때나 입장 · 요일별 운영은 페이지에서 불명확</td></tr>
+      <tr><th>Smart Toys &amp; Books</th><td>TN Knoxville</td><td>평일 10–12 / 13–15 / 16–18</td><td>1시간</td><td>$10 · 둘째 $7 · 10회권 $80</td><td>예약 권장(정원 제한) · 토요일은 파티</td></tr>
+      <tr><th>New Berlin 시립 실내 놀이터</th><td>WI New Berlin</td><td>주말만 AM 9–12 / PM 14–15:30 · 평일은 종일 개방</td><td>2시간</td><td>1일 $3–7 · 월 · 연 회원권</td><td>주말 나머지 시간은 생일파티</td></tr>
+      <tr><th>Scandinavia House</th><td>NY Manhattan</td><td>10–12 / 14:30–16:30</td><td>2시간 30분</td><td>회원 $20 · 비회원 $25 / 아동</td><td>사전 예약 필수 · 동시 아동 12명 + 성인 24명</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">하루 3세션만 운영: <a href="https://www.eventbrite.com/e/amuseum-timed-ticketed-play-sessions-tickets-108455978752">aMuse'um(TN)</a> · <a href="https://www.gooddayplaycafe.com/">Good Day Play Cafe(NY)</a> · <a href="https://theplayhousetx.com/openplays">The Play House(TX)</a> · <a href="https://www.mandemsimagination.com/book-now-membership">M &amp; EM's(NJ)</a>. 출처: <a href="https://cmssny.org/tickets/">Saratoga Tickets</a> · <a href="https://cmssny.org/admission-2/">Admission</a> · <a href="https://luumiplaycafe.com/booknow">Luumi</a> · <a href="https://mainstreetplaycafe.com/register/">Main Street</a> · <a href="https://wondergardenfl.com/">Wondergarden</a> · <a href="https://wondergardenfl.com/memberships-and-pricing">Pricing</a> · <a href="https://www.kidzindoorplayground.com/pricing">Kidz Indoor Playground</a> · <a href="https://smarttoysandbooks.com/indoor-playground/">Smart Toys &amp; Books</a> · <a href="https://www.newberlinwi.gov/1120/Indoor-Playground">New Berlin Indoor Playground</a> · <a href="https://newberlinwi.gov/1231/RecPASS--New-Berlin-Activity-and-Recreat">RecPASS</a> · <a href="https://www.scandinaviahouse.org/playing-learning-center/">Scandinavia House</a> (2026.12.11 확인)</p>
+
+  <h3>공통점</h3>
+  <ul class="sm">
+    <li><b>오전 · 오후 같은 가격</b>: Luumi, Main Street, Saratoga, Kidz 모두 같다. 종일은 따로 더 받는다(Luumi 종일 $35 = 반일의 1.46배).</li>
+    <li><b>세션 사이 공백</b>: 청소 · 교체에 30분–1시간(Saratoga 청소 휴관 1시간, Main Street 30분, Smart Toys 1시간). 주말 사이 시간을 파티에 쓰는 곳도 있다(New Berlin, Wondergarden).</li>
+    <li><b>요일별로 다르게 운영</b>: 주말만 오전 · 오후로 나누거나(New Berlin), 평일만 나눈다(Main Street, Smart Toys). Kids Wonder는 평일 무제한, 주말만 시간 제한.</li>
+    <li><b>수요 없는 세션은 닫는다</b>: Main Street는 PM 예약이 없으면 16시에 닫는다.</li>
+    <li><b>규모</b>: 정원이 공개된 곳은 Scandinavia House(아동 12명)뿐이다. 모두 동네형 소형 시설이다.</li>
+  </ul>
+
+  <h3>Alt A · B에 주는 근거</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>안</th><th>확인된 선례</th><th>운영에서 정할 것</th></tr></thead>
+    <tbody>
+      <tr><th>Alt A · 평일 오전 · 오후 세션</th><td>콜로라도 없음. 다른 주 소형 시설 8곳(오전 · 오후 같은 가격 · 사이 30분–1시간 정리)</td><td>세션 시각(예: 1부 10:00–14:30 · 2부 15:30–20:00) · 두 세션을 잇는 종일 옵션 여부 · 오후 쏠림 대응. 세션 정원 520–560명이면 하루 상한 1,040–1,120명(계산)</td></tr>
+      <tr><th>Alt B · 평일 무제한 · 주말 2시간</th><td><b>Kids Wonder(Centennial)</b>가 같은 구조: 평일 무제한, 주말 2시간(세션 아님). The Bounce Place(Lakewood)도 1시간권 · 종일권 병행</td><td>주말 시간권은 사람마다 입장 시각이 달라 <b>개인별 시간 확인 수단</b>이 필요(손목밴드 미사용 전제). Kids Wonder의 확인 · 초과 처리 방식은 공식 페이지에 없다 → 현장 확인 필요</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: 위 표 · 내부 261211 Operation(세션 정원 520–560명) · 계산값은 정원 × 세션 수</p>
+</section>
+
+<section id="us-lava">
+  <span class="tag">종일권 중심</span>
+  <h2>Lava Island — Centennial, CO (SouthGlenn 인근 경쟁시설)</h2>
+  <p class="lead">일반 입장은 사전 결제 상품(1시간 $18 · 종일 $24)이고 퇴장 정산은 없다. 퇴장 전 정산은 <b>파티에서만</b> 확인된다.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>구분</th><th>일반 방문</th><th>파티</th></tr></thead>
+    <tbody>
+      <tr><th>결제</th><td>입장 시 1시간권 또는 종일권 구매 · 전원 밴드 착용</td><td>예약금 $100(환불 불가) · 잔액은 퇴장 전 전액 결제</td></tr>
+      <tr><th>예약</th><td>불필요 · 종일권은 당일 재입장</td><td>코디네이터가 48시간 안에 전화 확인</td></tr>
+      <tr><th>미결제</th><td>해당 없음</td><td>미결제 퇴장 시 $500 (walk-out fee)</td></tr>
+      <tr><th>멤버십</th><td>없음 · 포인트 10점 = 종일권 1장</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sm">파티 정책 원문: "The Party Host must notify a staff member when they are ready to check out and pay the bill in full before leaving." Englewood 지점 정책은 "밴드가 만료되면 퇴장, 추가 시간은 수용 여유가 있을 때 구매"다.</p>
+  <p class="cap">출처: <a href="https://lavaisland.com/centennial/pricing/">Pricing</a> · <a href="https://lavaisland.com/centennial/faq/">FAQ</a> · <a href="https://lavaisland.com/centennial/party/">Party</a> · <a href="https://lavaisland.com/centennial/party-policies/">Party Policies</a> · <a href="https://lavaisland.com/englewood/policies/">Englewood Policies</a></p>
+</section>
+
+<section id="us-arcade">
+  <span class="tag t-yellow">C 체류 시간 과금</span> <span class="tag">어린이 시설 아님</span>
+  <h2>아케이드 사례 — Morristown Game Vault (NJ)</h2>
+  <div class="card">
+    <p>"When you enter, we'll give you a wrist band to wear." "On your way out, we'll scan your band. You'll only pay for the time you spent at The Vault." 개인별로 시간을 재므로 일행이 함께 나갈 필요가 없다. 현금 · 카드.</p>
+    <p>30분 $14 · 1시간 $17 · 1.5시간 $19 · 2시간 $21 · 2.5시간 $25 · 5시간 패스 $30. 밴드가 RFID인지 바코드인지는 공식 페이지에 없다. 밴드를 쓰는 방식이라 AKP(손목밴드 미사용)에는 구조 참고용이다.</p>
+  </div>
+  <p class="cap">출처: <a href="https://www.morristowngamevault.com/pricing/">Morristown Game Vault Pricing</a></p>
+</section>
+
+<section id="us-member">
+  <h2>멤버십 손익분기 — 몇 번 오면 회원이 싸지나</h2>
+  <p class="lead">일반 요금으로 같은 이용을 했을 때와 비교. 세금·다회권·부가 혜택 제외. 모두 계산값.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>시설</th><th>멤버십</th><th>일반 요금 기준</th><th>회원이 싸지는 시점</th><th>이용 제한</th></tr></thead>
+    <tbody>
+      <tr><th>Third Space</th><td>주 $40</td><td>$19 / 시간</td><td>주 3시간</td><td>수용 여유 있을 때</td></tr>
+      <tr><th>Third Space</th><td>월 $125</td><td>$19 / 시간</td><td>월 7시간</td><td>수용 여유 있을 때</td></tr>
+      <tr><th>PlayWell</th><td>월 $250</td><td>1시간 $35 · 2시간 $61</td><td>1시간 방문 월 8회 · 2시간 방문 월 5회</td><td>하루 3시간 · 주말 오전만</td></tr>
+      <tr><th>M &amp; EM's</th><td>월 $99 (6회)</td><td>2시간 $37.99</td><td>월 3회</td><td>평일 전용 · 월 6회</td></tr>
+      <tr><th>Space Club</th><td>월 $299 + 가입비 $299</td><td>2시간 $39</td><td>2시간 방문 월 8회 (가입비 제외)</td><td>문구 없음</td></tr>
+      <tr><th>AKP (Operation)</th><td>월 $60–70</td><td>Child $30</td><td>월 2–3회</td><td>미정</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sm"><b>읽는 법</b> Third Space · M &amp; EM's는 2–3회만 와도 회원이 싸서 멤버십 유도형, Space Club은 월 8회 이상이어야 해서 고빈도 · 프리미엄형이다. 회원이 싼 시설일수록 <b>피크 시간 · 횟수를 막아 둔다</b>(PlayWell 주말 오전만, M &amp; EM's 평일만, Terra 하루 1회).</p>
+  <p class="cap">출처: 위 시설별 공식 페이지 · AKP 값은 내부 자료 261211 Operation p.6</p>
+</section>
+
+<section id="us-akp">
+  <h2>AKP 적용 — 미국 사례에서 가져올 것</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>항목</th><th>확인된 사실</th><th>AKP 적용</th></tr></thead>
+    <tbody>
+      <tr><th>퇴장 정산 선례</th><td>Space Club(어린이) · Morristown(아케이드)</td><td>주말 2시간권 퇴장 확인 · 초과 정산 참고 사례. 둘 다 소규모 시설이고 정산은 데스크(아케이드는 밴드 스캔)</td></tr>
+      <tr><th>밴드 없는 시간 기록</th><td>Space Club은 일행 단위 체크인·체크아웃으로 시간 기록. 밴드 언급 없음</td><td>손목밴드 없이도 가능. 대신 일행 전원 확인 · 카드 사전 등록이 필요</td></tr>
+      <tr><th>미체크아웃 대응</th><td>Space Club 남은 영업시간 전체 청구 · Lava 파티 $500</td><td>주말 2시간권 퇴장 확인을 QR로 하면 미체크아웃 규칙이 함께 가야 함. 콜로라도 HB25-1090 고지 검토</td></tr>
+      <tr><th>추가 시간 가격</th><td>Space Club 시간당 $19.5 → 추가 $15 · PlayWell $35 → $26 · Third Space 동일 $19</td><td>추가 시간은 벌금이 아니라 할인된 연장 상품. 기획안의 30분 $5–6(기본 시간당 $15 대비 20–33% 낮음)과 같은 방향</td></tr>
+      <tr><th>멤버십 설계</th><td>회원가가 싼 곳은 피크 시간·횟수 제한</td><td>월 $60–70(월 2–3회에 손익분기)이면 주말 예약 조건 또는 평일 중심 조건 필요 (Alt A · B 공통)</td></tr>
+      <tr><th>세션제</th><td>PlayWell · Terra · M &amp; EM's 모두 예약 시간대 운영, 지각해도 연장 없음</td><td>Alt A 평일 세션 방식의 선례</td></tr>
+      <tr><th>파티 정산</th><td>Lava 파티: 퇴장 전 잔액 전액 결제</td><td>파티룸 v1.3의 애드온·추가 인원 정산을 퇴장 전 1회로 묶는 근거</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">
+    <p><span class="tag t-danger">리스크</span> 확인한 시설은 모두 동네형 소규모 공간이다. AKP 주말 2시간권은 입장이 30분 간격으로 나뉘어 퇴장도 분산되지만, 30분마다 130–140명(계산)이 나가는 규모에서 데스크 확인 · 정산이 감당되는지는 근거가 없다. 주말 출구 처리 속도가 가장 큰 검증 과제다.</p>
+  </div>
+  <p class="cap">출처: 위 시설별 공식 페이지 · <a href="https://leg.colorado.gov/bills/HB25-1090">Colorado HB25-1090</a> · 내부 자료 261211 Operation p.6·7</p>
+</section>
+
+<section id="limits">
+  <span class="tag t-danger">한계</span>
+  <h2>한계 · 확인하지 못한 것</h2>
+  <ul class="sm">
+    <li><b>모름</b>: Lava Island가 밴드 만료를 어떻게 알리고 확인하는지 공식 페이지에 없다. 30분 연장을 파는 Desert Bloom, Kids Dig도 결제 시점이 나와 있지 않다.</li>
+    <li><b>모름</b>: 퇴장 스캔 초과 자동 계산, 종료 전 문자 발송을 미국 티켓 시스템이 지원하는지 확인하지 못했다. ROLLER 문서에서는 세션 판매·수용 인원 관리·세션 조기 종료까지만 확인했다. Semnox의 시간 과금 사례는 태국 Mario Land다.</li>
+    <li><b>모름</b>: 미국 부모의 초과 정산 수용도, 평일 무제한 · 오전 · 오후 세션 · 주말 2시간의 가치 인식. 설문·FGI가 필요하다.</li>
+    <li>Kids Wonder 공식 사이트는 운영시간 표기가 서로 다르고(금요일 17시 / 20시) 하단 표기가 2022년이다. Play Street Lowry(404), Bounce Empire, SweetPlay, Children's Museum Denver는 공식 페이지 재확인 실패로 시트 값을 썼다.</li>
+    <li>Lava Island 가격이 시트(1시간 $16 / 종일 $22)보다 올랐다(1시간 $18 / 종일 $24). 다른 시설도 변동 가능.</li>
+    <li><b>모름</b>: Space Club의 정산 장비(POS · 키오스크 · 앱), 추가 시간 요금 단위(1시간 올림인지 분 단위인지), 주말 체크아웃 대기 관리 방식은 공식 페이지에 없다.</li>
+    <li>미국 사례 시설의 회원 가입률, 평균 체류 시간, 초과요금 매출 비중은 공개되지 않았다. "멤버십 유도"는 가격 구조로 한 해석이다.</li>
+    <li>PlayWell은 사이트 안에서 회원 이용 시간(평일 09–18시 / 09–16시)과 등급 설명이 서로 다르다. Third Space 추가 보호자 $10은 멤버십 안내에만 있다.</li>
+    <li>오전 · 오후권: Children's Museum of Denver(503), Pikes Peak Children's Museum(예매 페이지 차단), Children's Museum of New Hampshire(403), Seattle Children's Museum, Confetti Play and Café, Bounce Empire 목요일 오전 영유아 세션은 공식 페이지를 읽지 못해 제외했다. KidSpace(Westminster)의 오전 · 오후 입장은 2021년 목록에만 있다.</li>
+    <li>YESTERcades(NJ)는 공식 사이트가 자동 접근을 막아 확인하지 못해 제외했다. Third Space 예약 페이지, Terra 일반 요금도 읽지 못했다.</li>
+    <li>기획안의 가격 범위, 세션 시각, 운영 흐름은 위 근거에서 도출한 제안이며 평일 · 주말 수요 데이터 없이 작성했다.</li>
+    <li>면적: Kids Empire(15,000) · Air City 360(30,000–31,000) · The Bounce Place(약 10,000) · Bloom Play Lab · tumble HAUS(소규모)는 내부 확인 값이다. 공식 사이트 · 기사에서 같은 수치를 찾지 못했다. Sky Zone · SweetPlay는 디렉터리 값, Lava Island는 개장 전 보도 값이다.</li>
+    <li>면적과 운영 유형의 관계는 22곳 표본의 구간별 집계로 본 경향이다. 통계 검정은 하지 않았고, 면적 출처가 섞여 있다(공식 · 기사 · 디렉터리 · 내부).</li>
+  </ul>
+  <p class="cap">출처: <a href="https://mysupport.roller.software/docs/create-your-session-pass-products">ROLLER 세션 패스 문서</a> · <a href="https://blooloop.com/technology/news/semnox-provides-cashless-debit-card-system-3-mario-land-fecs-thailand/">Blooloop (Semnox · Mario Land)</a> · <a href="https://leg.colorado.gov/bills/HB25-1090">Colorado HB25-1090</a> · <a href="https://www.clarkhill.com/news-events/news/what-is-colorados-junk-fee-ban-compliance-checklist-for-hotels-restaurants-hospitality-businesses-hb-25-1090/">Clark Hill 해설</a></p>
+</section>
+
+<section id="sources">
+  <h2>출처 전체</h2>
+  <ul class="src">
+    <li>내부: 261211 Operation (첨부 PDF) p.3 · 5 · 6 · 7 · 15</li>
+    <li>기존 리서치: <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">Arte Kids Park USA Facility research 시트</a></li>
+    <li>콜로라도 시설: <a href="https://thekidsdig.com/pricing/">Kids Dig</a> · <a href="https://lavaisland.com/englewood/pricing/">Lava Island Pricing</a> · <a href="https://lavaisland.com/englewood/faq/">FAQ</a> · <a href="https://lavaisland.com/englewood/policies/">Policies</a> · <a href="https://www.urbanair.com/colorado-aurora/">Urban Air Aurora</a> · <a href="https://www.urbanair.com/faq/">Urban Air FAQ</a> · <a href="https://www.skyzone.com/arvada/">Sky Zone Arvada</a> · <a href="https://aircity360.com/faq/">Air City 360</a> · <a href="https://thesandplace.com/prices/">The Sand Place</a> · <a href="https://www.sparkthesenses.com/play-options">Spark the Senses</a> · <a href="https://www.bloomplaylab.com/pricing">Bloom Play Lab</a> · <a href="https://www.tumblehaus.com/">tumble HAUS</a> · <a href="https://www.mainevent.com/content/mainevent/us/en/our-story/faqs">Main Event</a> · <a href="https://meowwolf.com/visit/denver">Meow Wolf Denver</a></li>
+    <li>전국 체인 · 기타: <a href="https://skyzone.com/faq">Sky Zone FAQ</a> · <a href="https://www.kidsempire.com/general-admission">Kids Empire</a> · <a href="https://www.chuckecheese.com/arcade">Chuck E. Cheese Arcade</a> · <a href="https://www.chuckecheese.com/kid-check/">Kid Check</a> · <a href="https://kidsavenueplayground.com/indoor-playground-timed-sessions/">Kids Avenue</a> · <a href="https://www.enchantedindoorplayground.com/partyfaq">Enchanted</a> · <a href="https://acac.com/?p=3762">ACAC</a> · <a href="https://www.desertbloomplaycafe.com/memberships">Desert Bloom</a> · <a href="https://lattesandlittles.com/openplay">Lattes and Littles</a> · <a href="https://mommypoppins.com/new-york-city-kids/indoor-activities/play-street-museum-manhattan-play-space-open">Play Street Museum (Mommy Poppins)</a> · <a href="https://wanderlog.com/place/details/4977698/kidtopia-indoor-play-center">KidTopia (Wanderlog)</a> · <a href="https://flyingsquirrelsports.ca/ottawa-ontario/?p=26">Flying Squirrel</a></li>
+    <li>기술 · 법규: <a href="https://www.rfidjournal.com/?p=222013">RFID Journal</a> · <a href="https://www.franchising.com/news/20240925_altitude_trampoline_park_announces_partnership_with_intelliplay.html">Franchising.com</a> · <a href="https://mysupport.roller.software/docs/create-your-session-pass-products">ROLLER</a> · <a href="https://blooloop.com/technology/news/semnox-provides-cashless-debit-card-system-3-mario-land-fecs-thailand/">Blooloop</a> · <a href="https://leg.colorado.gov/bills/HB25-1090">HB25-1090</a> · <a href="https://www.clarkhill.com/news-events/news/what-is-colorados-junk-fee-ban-compliance-checklist-for-hotels-restaurants-hospitality-businesses-hb-25-1090/">Clark Hill</a></li>
+    <li>미국 시간제 · 퇴장 정산: Space Club <a href="https://spaceclub.com/">홈페이지</a> · <a href="https://spaceclub.com/pages/new-single-pass">Single Pass</a> · <a href="https://spaceclub.com/pages/who-are-we-anyway">FAQ</a> · <a href="https://spaceclub.com/pages/join-the-club">Join the Club</a> · Third Space for Kids <a href="https://thirdspaceforkids.com/visit/">Visit</a> · <a href="https://thirdspaceforkids.com/drop-in-terms-of-use/">Drop-in Terms</a> · <a href="https://thirdspaceforkids.com/membership-terms-of-use/">Membership Terms</a> · <a href="https://thirdspaceforkids.com/guest-pass-policy/">Guest Pass Policy</a> · PlayWell Brooklyn <a href="https://www.playwellbrooklyn.com/">홈페이지</a> · <a href="https://playwellbrooklyn.com/open-play">Open Play</a> · <a href="https://playwellbrooklyn.com/memberships">Memberships</a> · <a href="https://playwellbrooklyn.com/play-passes">Play Passes</a> · Terra Play Center <a href="https://terraplaycenter.com/">홈페이지</a> · <a href="https://terraplaycenter.com/membership/">Membership</a> · M &amp; EM's Imagination <a href="https://www.mandemsimagination.com/book-now-membership">Book Now · Membership</a> · <a href="https://www.mandemsimagination.com/faqs">FAQ</a> · Lava Island Centennial <a href="https://lavaisland.com/centennial/pricing/">Pricing</a> · <a href="https://lavaisland.com/centennial/faq/">FAQ</a> · <a href="https://lavaisland.com/centennial/party/">Party</a> · <a href="https://lavaisland.com/centennial/party-policies/">Party Policies</a> · <a href="https://www.morristowngamevault.com/pricing/">Morristown Game Vault</a></li>
+    <li>오전 · 오후권: <a href="https://www.kidswonder.net/">Kids Wonder</a> · <a href="https://thesandplace.com/prices/">The Sand Place</a> · <a href="https://wowchildrensmuseum.org/visit/hours-prices-directions.html">WOW! Children's Museum</a> · <a href="https://www.thebounceplace.com/">The Bounce Place</a> · <a href="https://pikespeakchildrensmuseum.org/">Pikes Peak Children's Museum</a> · <a href="https://dallas.kidzaniausa.com/">KidZania Dallas</a> · <a href="https://cmssny.org/tickets/">Children's Museum at Saratoga</a> · <a href="https://luumiplaycafe.com/booknow">Luumi</a> · <a href="https://mainstreetplaycafe.com/register/">Main Street Play &amp; Cafe</a> · <a href="https://wondergardenfl.com/">Wondergarden</a> · <a href="https://www.kidzindoorplayground.com/pricing">Kidz Indoor Playground</a> · <a href="https://smarttoysandbooks.com/indoor-playground/">Smart Toys &amp; Books</a> · <a href="https://www.newberlinwi.gov/1120/Indoor-Playground">New Berlin</a> · <a href="https://www.scandinaviahouse.org/playing-learning-center/">Scandinavia House</a> · <a href="https://www.eventbrite.com/e/amuseum-timed-ticketed-play-sessions-tickets-108455978752">aMuse'um</a> · <a href="https://www.gooddayplaycafe.com/">Good Day Play Cafe</a> · <a href="https://theplayhousetx.com/openplays">The Play House</a></li>
+  </ul>
+</section>
+
+<footer>아르떼 키즈파크 · Arte Kids Park USA 운영 기획 · 디자인시스템 #26 · LINE Seed Sans KR</footer>
+</main>
+</div>
+
+<script>
+{
+const D=[
+ {g:'시간제 권종',n:'Kids Dig',s:'2시간 · 재확인',p:30,t:1},
+ {g:'시간제 권종',n:'Sky Zone (CO)',s:'120분',p:26.99,t:1},
+ {g:'시간제 권종',n:'tumble HAUS',s:'90분 · 재확인',p:25,t:1},
+ {g:'시간제 권종',n:'Air City 360',s:'90분',p:20.99,t:1},
+ {g:'시간제 권종',n:'Play Street Lowry',s:'90분',p:18.5,t:1},
+ {g:'시간제 권종',n:'Lava Island',s:'1시간 · 재확인',p:18,t:1},
+ {g:'시간제 권종',n:'Kids Wonder',s:'주말 2시간',p:18,t:1},
+ {g:'시간제 권종',n:'Bloom Play Lab',s:'90분 · 재확인',p:16,t:1},
+ {g:'종일권',n:'Bounce Empire',s:'종일',p:36,t:2},
+ {g:'종일권',n:'Urban Air Aurora',s:'종일 · 재확인',p:29.99,t:2},
+ {g:'종일권',n:'Air City 360',s:'종일 Fun',p:29.99,t:2},
+ {g:'종일권',n:'SweetPlay',s:'종일',p:26,t:2},
+ {g:'종일권',n:'Kids Empire',s:'종일 · 재확인',p:24.9,t:2},
+ {g:'종일권',n:'Lava Island',s:'종일 · 재확인',p:24,t:2},
+ {g:'종일권',n:'The Sand Place',s:'종일 · 재확인',p:20,t:2},
+ {g:'종일권',n:'Spark the Senses',s:'종일 · 재확인',p:18,t:2}
+];
+const lo=15,hi=40,pct=x=>Math.max(0,Math.min(100,(x-lo)/(hi-lo)*100));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let last='',h='';
+for(const d of D){
+  if(d.g!==last){h+=`<div class="gh">${esc(d.g)}</div>`;last=d.g}
+  h+=`<div class="row"><div>${esc(d.n)}<small>${esc(d.s)}</small></div><div class="bt"><div class="bf" style="width:${pct(d.p)}%;background:${d.t===1?'var(--c1)':'var(--c2)'}"></div><div class="guide" style="left:${pct(24)}%"></div><div class="guide" style="left:${pct(30)}%"></div></div><div class="val">$${d.p.toFixed(2).replace('.00','')}</div></div>`;
+}
+document.getElementById('bars').innerHTML=h;
+const S=[
+ {n:'시간제',s:'8곳 · 수치 없는 소규모 4 · 미공개 1',d:[['Play Street Museum · 3,039 sf',3039],['Activate · 12,985 sf',12985],['Sky Zone · 약 20,000 sf',20000]]},
+ {n:'종일제',s:'7곳 · 미공개 2',d:[['The Sand Place · 1,800 sf',1800],['WOW! · 8,000 sf (전시 공간)',8000],['Kids Empire · 15,000 sf',15000],['SweetPlay · 약 16,000 sf',16000],['Bounce Empire · 50,000 sf',50000]]},
+ {n:'혼합',s:'4곳',d:[['The Bounce Place · 약 10,000 sf',10000],['Kids Wonder · 13,000 sf',13000],['Air City 360 · 30,000–31,000 sf',30500],['Lava Island · 36,896 sf',36896]]},
+ {n:'종량제 · 미확인',s:'3곳',d:[["Children's Museum of Denver · 약 47,000 sf (유형 미확인)",47000],['Main Event · 49,885 sf',49885],["Malibu Jack's · 120,000 sf (축 밖)",120000]]}
+];
+const X=v=>Math.min(v,60000)/60000*100;
+let sh='';
+for(const r of S){
+  sh+=`<div class="srow"><div>${esc(r.n)}<small>${esc(r.s)}</small></div><div class="st"><div class="guide" style="left:${X(30512)}%"></div>`;
+  for(const [t,v] of r.d){const x=X(v);sh+=`<button type="button" class="dot${x<15?' l':x>80?' r':''}" style="left:${x}%" data-t="${esc(t)}" aria-label="${esc(t)}"></button>`}
+  sh+='</div></div>';
+}
+document.getElementById('strip').innerHTML=sh;
+
+const links=[...document.querySelectorAll('#toc a')];
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}},{rootMargin:'-15% 0px -75% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
+}
+</script>
+</body>
+</html>
