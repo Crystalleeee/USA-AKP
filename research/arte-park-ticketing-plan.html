@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arte Park 권종 운영 기획안 (Alt A·B·C)</title>
+<meta name="claude:search" content="실내 키즈 놀이시설의 권종 운영 기획안. 2시간권 시간제, 종일권, 혼합 운영의 세 가지 안을 권종·가격·입퇴장 처리·시간 관리·필요 장비와 리스크로 비교하고, 미국 경쟁시설 리서치 근거와 출처를 함께 정리한 문서. 왼쪽 목차와 비교표, 흐름도, 체크리스트로 구성된 사업 기획 보고서.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kfonts/line-seed-sans-kr@0.1.0/index.css">
+<style>
+/*
+VOICE: Arte Kids Park 디자인시스템(#26) 기준 실무 기획안. 결론 먼저, 근거는 캡션 출처로.
+IDEA: 운영 의사결정 보드 — 세 안을 같은 항목으로 나란히 놓고 고르는 문서.
+PICTURE: 세 안의 하루 운영 타임라인(시간 막대)과 비교표.
+COLOUR and TYPE: bg 흰색 단일, ink/ink-sub/line, 기능색만 C1→C8 순서. LINE Seed Sans KR 40/28/20/15/14/13.
+LAYOUT: 회색 사이드바 목차 + 본문 960px. 카드는 1px line 테두리, 모서리 8px. 컬러 라인 없음.
+*/
+:root{color-scheme:light;
+--bg:#FFFFFF;--ink:#111111;--ink-sub:#353535;--line:#D6D6D6;--side:#F5F5F5;
+--c1:#0065B2;--c2:#FFDF00;--c3:#E41E2E;--c4:#00913B;--c5:#FF8000;--c6:#ED92B9;--c7:#62B5E5;--c8:#00A7B5;
+--fs-min:13px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--r-sm:4px;--r-md:8px;
+--font:"LINE Seed Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/24px var(--font);overflow-x:clip;word-break:keep-all}
+a{color:var(--c1)}
+a:focus-visible,input:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+nav.toc{background:var(--side);border-right:1px solid var(--line);padding:var(--s8) var(--s4);position:sticky;top:0;height:100vh;overflow:auto}
+nav.toc .ttl{font-size:13px;font-weight:700;color:var(--ink-sub);margin:0 var(--s2) var(--s3)}
+nav.toc a{display:block;padding:var(--s2) var(--s3);border-radius:var(--r-sm);color:var(--ink);text-decoration:none;font-size:14px;line-height:22px}
+nav.toc a:hover{background:#EAEAEA}
+nav.toc a.on{background:#E6E6E6;font-weight:700}
+nav.toc .grp{font-size:13px;color:var(--ink-sub);margin:var(--s4) var(--s2) var(--s1)}
+main{padding:40px clamp(16px,4vw,48px) 48px;max-width:1040px}
+.display{font-size:40px;line-height:48px;font-weight:700;letter-spacing:-.02em;margin:var(--s3) 0 var(--s3);text-wrap:balance}
+h2{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.01em;margin:var(--s2) 0 var(--s2);text-wrap:balance}
+h3{font-size:20px;line-height:28px;font-weight:700;margin:var(--s8) 0 var(--s3)}
+p{margin:0 0 var(--s3);max-width:72ch}
+.sm{font-size:14px;line-height:22px}
+.cap{font-size:13px;line-height:20px;color:var(--ink-sub);margin:var(--s2) 0 0}
+.cap a{overflow-wrap:anywhere}
+.meta{font-size:13px;line-height:20px;color:var(--ink-sub)}
+.lead{color:var(--ink-sub);margin-bottom:var(--s4)}
+section{padding:var(--s8) 0;border-top:1px solid var(--line)}
+section.first{border-top:0;padding-top:0}
+/* tag & badge (design system) */
+.tag{display:inline-flex;align-items:center;padding:3px var(--s2);border-radius:var(--r-sm);font-size:13px;line-height:18px;font-weight:700;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap;vertical-align:middle}
+.pill{border-radius:9999px;padding-inline:var(--s3)}
+.t-info{background:var(--c1);color:#fff;box-shadow:none}.t-danger{background:var(--c3);color:#fff;box-shadow:none}
+.t-success{background:var(--c4);color:#fff;box-shadow:none}.t-warning{background:var(--c5);color:var(--ink);box-shadow:none}
+.t-yellow{background:var(--c2);color:var(--ink);box-shadow:none}.t-sky{background:var(--c7);color:var(--ink);box-shadow:none}
+.t-teal{background:var(--c8);color:var(--ink);box-shadow:none}.t-pink{background:var(--c6);color:var(--ink);box-shadow:none}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 var(--s2);border-radius:9999px;background:var(--c1);color:#fff;font-size:13px;line-height:1;font-weight:700;flex:none}
+.badge.o{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink-sub)}
+/* card */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6);margin:var(--s6) 0}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s6)}
+.card h4{font-size:20px;line-height:28px;font-weight:700;margin:var(--s3) 0 var(--s2)}
+.card p,.card li{font-size:14px;line-height:22px;color:var(--ink-sub)}
+.card p:last-child{margin-bottom:0}
+.card .num{font-size:28px;line-height:36px;font-weight:700;color:var(--ink);margin:var(--s2) 0}
+
+.note{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4) var(--s6);margin:var(--s4) 0}
+.note p{margin:var(--s2) 0}
+ul{padding-left:20px;margin:0 0 var(--s3)}li{margin:var(--s1) 0}
+/* table */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:22px;margin:var(--s2) 0 0}
+th,td{border-bottom:1px solid var(--line);padding:var(--s3) var(--s2);text-align:left;vertical-align:top}
+thead th{font-size:13px;line-height:18px;font-weight:700;color:var(--ink-sub);border-bottom:1px solid var(--ink-sub)}
+tbody th{font-weight:700;width:132px}
+td.n{text-align:right;white-space:nowrap}
+.cmp td{width:29%}
+/* flow */
+.flow{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s3)}
+.flow li{display:flex;gap:var(--s3);align-items:flex-start;margin:0;font-size:14px;line-height:22px}
+.flow b{display:block}
+/* timeline */
+.tl{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s6);margin:var(--s6) 0}
+.tl-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--s3);align-items:center;margin:var(--s3) 0}
+.tl-row .lb{font-size:14px;line-height:20px;font-weight:700}
+.tl-row .lb span{display:block;font-weight:400;font-size:13px;color:var(--ink-sub)}
+.track{position:relative;height:34px;border-radius:var(--r-sm);box-shadow:inset 0 0 0 1px var(--line)}
+.seg{position:absolute;top:4px;bottom:4px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.s1{background:var(--c1);color:#fff}.s2{background:var(--c2);color:var(--ink)}.s7{background:var(--c7);color:var(--ink)}
+.tl-axis{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--s3);font-size:13px;color:var(--ink-sub)}
+.tl-axis div{display:flex;justify-content:space-between}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:13px;color:var(--ink-sub);margin-bottom:var(--s2)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:var(--r-sm);vertical-align:-2px;margin-right:6px}
+/* bar chart */
+.chart{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s6);margin:var(--s6) 0}
+.row{display:grid;grid-template-columns:160px minmax(0,1fr) 64px;gap:var(--s3);align-items:center;padding:3px 0;font-size:14px;line-height:20px}
+.row small{display:block;font-size:13px;color:var(--ink-sub)}
+.bt{position:relative;height:20px;border-radius:var(--r-sm);background:var(--side)}
+.bf{position:absolute;left:0;top:0;bottom:0;border-radius:var(--r-sm)}
+.guide{position:absolute;top:-6px;bottom:-6px;border-left:1px dashed var(--ink-sub)}
+.val{text-align:right;font-weight:700;white-space:nowrap}
+.axis{display:grid;grid-template-columns:160px minmax(0,1fr) 64px;gap:var(--s3);font-size:13px;color:var(--ink-sub);margin-top:var(--s2)}
+.axis div{display:flex;justify-content:space-between}
+.gh{font-size:13px;font-weight:700;color:var(--ink-sub);margin:var(--s4) 0 var(--s1)}
+.dist{display:flex;height:36px;border-radius:var(--r-sm);overflow:hidden;margin:var(--s3) 0 var(--s2)}
+.dist div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;white-space:nowrap;padding:0 6px}
+/* checklist */
+.check{display:flex;gap:var(--s2);align-items:flex-start;font-size:14px;line-height:22px;margin:var(--s3) 0;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:2px 0 0;border:1.5px solid var(--ink-sub);border-radius:var(--r-sm);display:grid;place-content:center;cursor:pointer}
+.check input::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-1px) rotate(-45deg);opacity:0}
+.check input:checked{background:var(--c1);border-color:var(--c1)}.check input:checked::after{opacity:1}
+.check small{display:block;font-size:13px;line-height:20px;color:var(--ink-sub)}
+footer{padding:var(--s6) 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink-sub)}
+.src{list-style:none;padding:0}.src li{font-size:13px;line-height:20px;color:var(--ink-sub);overflow-wrap:anywhere;margin:6px 0}
+@media(max-width:960px){.cards{grid-template-columns:minmax(0,1fr)}.cards.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.wrap{grid-template-columns:minmax(0,1fr)}
+nav.toc{position:sticky;top:0;z-index:5;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:var(--s2);display:flex;overflow-x:auto;gap:var(--s1)}
+nav.toc .ttl,nav.toc .grp{display:none}nav.toc a{flex:none;white-space:nowrap}
+html{scroll-padding-top:64px}
+.display{font-size:32px;line-height:40px}
+.row,.axis{grid-template-columns:104px minmax(0,1fr) 56px}
+.tl-row,.tl-axis{grid-template-columns:96px minmax(0,1fr)}
+}
+@media(max-width:520px){main{padding:24px 16px 40px}.card{padding:var(--s4)}.tl,.chart{padding:var(--s4)}.note{padding:var(--s3) var(--s4)}
+.stack thead{display:none}.stack tr{display:grid;padding-block:var(--s2);border-bottom:1px solid var(--line)}.stack td,.stack tbody th{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;width:auto}.stack td::before,.stack tbody th::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-size:13px;font-weight:700;color:var(--ink-sub)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l]),.stack tbody th:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="ttl">목차</div>
+  <a href="#summary">결론 · 권고</a>
+  <a href="#compare">Alt 비교표</a>
+  <div class="grp">기획안</div>
+  <a href="#alt-a">Alt A 2시간권</a>
+  <a href="#alt-b">Alt B 종일권</a>
+  <a href="#alt-c">Alt C 혼합</a>
+  <a href="#addon">공통 부가 과금</a>
+  <a href="#decide">결정 · 다음 단계</a>
+  <div class="grp">근거 리서치</div>
+  <a href="#r-ticket">권종 구조 · 가격</a>
+  <a href="#r-ops">시간 관리 · 퇴장</a>
+  <a href="#r-addon">부가 과금 사례</a>
+  <a href="#limits">한계</a>
+  <a href="#sources">출처</a>
+</nav>
+<main>
+
+<section class="first" id="summary">
+  <span class="tag pill t-info">Arte Kids Park USA</span> <span class="tag pill">운영 · 권종</span> <span class="tag t-warning">검토</span>
+  <h1 class="display">권종 운영 기획안 — Alt A·B·C</h1>
+  <p class="meta">2026.12.11 · 전제: 손목밴드 미사용 · 일반권 $24–30 · 근거: 콜로라도 경쟁시설 공식 사이트(2026.12.10–11 확인) + 기존 리서치 시트(2026.08)</p>
+
+  <div class="cards">
+    <div class="card">
+      <span class="tag t-info">Alt A</span>
+      <h4>2시간권 (시간제)</h4>
+      <p>회전율과 수용 인원 관리가 가장 쉽다. 밴드 없이 운영하려면 <b>고정 세션제</b>가 전제다. 다만 같은 가격대의 경쟁사 종일권과 비교되는 부담이 있다.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-yellow">Alt B</span>
+      <h4>종일권</h4>
+      <p>시간 추적과 초과 정산이 필요 없어 운영이 가장 단순하다. 대형 액티브 경쟁사가 주로 쓰는 방식이다. 주말 혼잡과 회전율 저하가 리스크다.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-sky">Alt C</span> <span class="tag t-info">권고 검토</span>
+      <h4>혼합 운영</h4>
+      <p><b>C-2 요일 분리</b>(평일 시간 무제한 · 주말 2시간 세션)를 1순위로 검토할 것을 권한다. 밴드 없이도 운영할 수 있고, 수요가 몰리는 주말만 세션으로 관리한다.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <p><span class="tag t-danger">리스크</span> 미국 키즈시설에서 <b>퇴장 시 초과분을 정산하는 일반 입장 사례와 퇴장 정산 키오스크는 찾지 못했다.</b> 한국식 후불 정산(Alt A-2)은 장비·인력이 더 들고, 고객 불만과 콜로라도 가격표시법(HB25-1090) 리스크도 있다.</p>
+    <p><span class="tag">권고</span> 1순위 C-2, 2순위 A-1. 주말 수요와 세션당 수용 인원이 확정되면 다시 판단한다.</p>
+  </div>
+</section>
+
+<section id="compare">
+  <h2>Alt 비교표</h2>
+  <p class="lead">세 안을 같은 항목으로 비교했다. 가격은 시장 근거에서 나온 범위이며 확정안이 아니다.</p>
+  <div class="scroll"><table class="cmp stack">
+    <thead><tr><th>항목</th><th>Alt A 2시간권</th><th>Alt B 종일권</th><th>Alt C 혼합</th></tr></thead>
+    <tbody>
+      <tr><th>기본 권종</th><td>2시간권</td><td>종일권</td><td>C-1 2시간권+종일권 병행 / C-2 평일 무제한·주말 2시간</td></tr>
+      <tr><th>일반가 범위</th><td>$24–30 (기존 계획)</td><td>$25–30</td><td>C-1 2시간 $24–26, 종일 = 2시간 × 1.2–1.33 / C-2 단일가 $24–28</td></tr>
+      <tr><th>시간 관리</th><td>A-1 고정 세션 일괄 / A-2 개인별 QR 기록</td><td>불필요</td><td>C-1 개인별 QR 기록 / C-2 주말만 세션 일괄</td></tr>
+      <tr><th>퇴장 처리</th><td>A-1 세션 일괄 퇴장 / A-2 퇴장 QR 스캔·정산</td><td>자유 퇴장, 출구 아동 확인(선택)</td><td>C-1 퇴장 QR 스캔 / C-2 평일 자유, 주말 일괄</td></tr>
+      <tr><th>연장·초과</th><td>A-1 다음 세션 잔여석 연장권 / A-2 30분 단위 후불</td><td>해당 없음</td><td>C-1 초과 시 종일권 차액 / C-2 주말 다음 세션 연장권</td></tr>
+      <tr><th>퇴장 키오스크</th><td>A-1 불필요 / A-2 필요(게이트·카운터+결제)</td><td>불필요</td><td>C-1 필요 / C-2 불필요</td></tr>
+      <tr><th>현장 인력 부담</th><td>A-1 중 / A-2 상</td><td>하</td><td>C-1 상 / C-2 중</td></tr>
+      <tr><th>경쟁 포지션</th><td>Sky Zone 120분 $26.99와 유사. 종일권 경쟁사와 가격이 겹침</td><td>Urban Air $29.99·Lava $24 종일과 정면 비교</td><td>Lava·Air City(병행), Kids Wonder(요일 분리) 선례</td></tr>
+      <tr><th>미국 선례</th><td>A-1 있음(Play Street·Lattes and Littles) / A-2 확인 안 됨</td><td>있음(Urban Air·Kids Empire)</td><td>있음(Lava·Air City·Kids Wonder)</td></tr>
+      <tr><th>주요 리스크</th><td>가치 비교 열세, 지각 고객 시간 손해</td><td>주말 과밀, 회전율·객단가 저하</td><td>C-1 운영 복잡 / C-2 평일 장시간 체류</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: 아래 '근거 리서치' 각 항목 · 기존 리서치 시트(<a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">Arte Kids Park USA Facility research</a>)</p>
+
+  <div class="tl" aria-label="하루 운영 예시 타임라인">
+    <h3 style="margin-top:0">하루 운영 예시 (영업시간 10–20시 가정)</h3>
+    <div class="legend"><span><i class="sw" style="background:var(--c1)"></i>2시간 세션</span><span><i class="sw" style="background:var(--c2)"></i>시간 무제한 입장</span><span><i class="sw" style="background:var(--c7)"></i>2시간권 개인별 입장</span></div>
+    <div class="tl-row"><div class="lb">Alt A-1<span>고정 세션</span></div><div class="track">
+      <div class="seg s1" style="left:0%;width:20%">10:00</div><div class="seg s1" style="left:25%;width:20%">12:30</div><div class="seg s1" style="left:50%;width:20%">15:00</div><div class="seg s1" style="left:75%;width:20%">17:30</div></div></div>
+    <div class="tl-row"><div class="lb">Alt A-2<span>자유 입장 + 퇴장 정산</span></div><div class="track">
+      <div class="seg s7" style="left:0%;width:20%">입장+2h</div><div class="seg s7" style="left:22%;width:20%"></div><div class="seg s7" style="left:47%;width:20%"></div><div class="seg s7" style="left:72%;width:20%"></div></div></div>
+    <div class="tl-row"><div class="lb">Alt B<span>종일권</span></div><div class="track"><div class="seg s2" style="left:0%;width:100%">입장 후 마감까지</div></div></div>
+    <div class="tl-row"><div class="lb">Alt C-2 평일<span>시간 무제한</span></div><div class="track"><div class="seg s2" style="left:0%;width:100%">입장 후 마감까지</div></div></div>
+    <div class="tl-row"><div class="lb">Alt C-2 주말<span>2시간 세션</span></div><div class="track">
+      <div class="seg s1" style="left:0%;width:20%">10:00</div><div class="seg s1" style="left:25%;width:20%">12:30</div><div class="seg s1" style="left:50%;width:20%">15:00</div><div class="seg s1" style="left:75%;width:20%">17:30</div></div></div>
+    <div class="tl-axis"><span></span><div><span>10시</span><span>12시</span><span>14시</span><span>16시</span><span>18시</span><span>20시</span></div></div>
+    <p class="cap">세션 사이 30분은 퇴장·정리·다음 세션 입장 시간. 영업시간과 세션 시각은 예시이며 미정. A-2 막대는 입장 시각이 사람마다 다르다는 뜻의 예시.</p>
+  </div>
+</section>
+
+<section id="alt-a">
+  <span class="tag t-info">Alt A</span>
+  <h2>Alt A · 2시간권 (시간제) 운영</h2>
+  <p class="lead">현재 계획(2시간 기본, $24–30)을 그대로 쓰는 안이다. 손목밴드가 없으므로 시간을 누가 어떻게 확인할지에 따라 두 가지로 나뉜다.</p>
+
+  <h3>권종 구성 (제안)</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>권종</th><th>가격 (제안)</th><th>산정 근거</th></tr></thead>
+    <tbody>
+      <tr><td>2시간권 일반</td><td class="n">$24–30</td><td>대규모 액티브군 기본가 $22–36 · Sky Zone 120분 $26.99 · Kids Dig 2시간 $30</td></tr>
+      <tr><td>30분 연장</td><td class="n">$5–6</td><td>시장 구간 차액 $4–6 (Kids Dig 1.5→2시간 +$5 · Lava 1시간→종일 +$6 · Air City 90분→Unlimited +$4)</td></tr>
+      <tr><td>형제 · 평일 · 회차권</td><td class="n">−15% · −20% · −20%</td><td>기존 시트 도출값 유지</td></tr>
+      <tr><td>월 멤버십</td><td class="n">$59.9</td><td>2시간권에서는 '평일 무제한 · 주말 2시간' 조건이 선례 (Sky Zone 멤버십, Kids Wonder)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://thekidsdig.com/pricing/">Kids Dig Pricing</a> · <a href="https://lavaisland.com/englewood/pricing/">Lava Island Pricing</a> · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트(Sky Zone·Air City·Kids Wonder)</a></p>
+
+  <div class="cards two">
+    <div class="card">
+      <span class="tag t-info">A-1</span> <span class="tag t-success">권장</span>
+      <h4>고정 세션제</h4>
+      <p>정해진 시각에 모두 함께 시작하고 함께 끝난다. 플로어에 있는 사람이 모두 같은 세션이라 <b>개인별 시간 확인이 필요 없다.</b></p>
+      <ol class="flow">
+        <li><span class="badge">1</span><span><b>예매 · 현장 구매</b>세션 시각 지정 QR 티켓(모바일·종이)</span></li>
+        <li><span class="badge">2</span><span><b>입장</b>입구에서 QR 스캔으로 세션 확인. 늦게 와도 종료 시각은 같다</span></li>
+        <li><span class="badge">3</span><span><b>종료 알림</b>종료 15분 · 5분 전 장내 방송과 플로어 직원 안내</span></li>
+        <li><span class="badge">4</span><span><b>퇴장</b>세션 단위 일괄 퇴장. 출구에서 보호자·아동 매칭 확인(선택)</span></li>
+        <li><span class="badge o">+</span><span><b>연장</b>다음 세션 잔여석이 있을 때만 '다음 세션 연장권' 판매. 플로어 판매나 사전 온라인 구매</span></li>
+      </ol>
+      <p class="cap">선례: Play Street Museum 예약 90분 세션(세션당 아동 20명) · Lattes and Littles 2시간 세션</p>
+    </div>
+    <div class="card">
+      <span class="tag t-info">A-2</span> <span class="tag t-warning">검토</span>
+      <h4>자유 입장 + 퇴장 QR 정산</h4>
+      <p>한국식 후불 정산이다. 입장 시각을 QR로 기록하고, 퇴장할 때 다시 스캔해 초과분을 계산·결제한다.</p>
+      <ol class="flow">
+        <li><span class="badge">1</span><span><b>입장</b>QR 스캔으로 입장 시각 기록(시스템)</span></li>
+        <li><span class="badge">2</span><span><b>알림</b>종료 15분 전 보호자에게 문자 + 연장 결제 링크(선택)</span></li>
+        <li><span class="badge">3</span><span><b>퇴장</b>출구 카운터·게이트에서 QR 스캔 → 경과 시간 표시</span></li>
+        <li><span class="badge">4</span><span><b>정산</b>유예 10분 초과 시 30분 단위 초과요금 결제 → 게이트 통과</span></li>
+      </ol>
+      <p class="cap">미국 키즈시설 선례 확인 안 됨. 필요: 퇴장 게이트 또는 카운터, 결제 단말, 피크 시간 출구 인력, 초과 자동 계산을 지원하는 티켓 시스템(지원 여부 미확인)</p>
+    </div>
+  </div>
+
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>구분</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag t-success">장점</span></td><td>회전율 높음 · 세션당 수용 인원 관리 쉬움(A-1) · 2시간 기준 객단가 유지 · 파티 슬롯과 일정 맞추기 쉬움</td></tr>
+      <tr><td><span class="tag t-danger">리스크</span></td><td>2시간 $24–30이 경쟁사 종일권(Urban Air $29.99, Lava $24)과 같은 가격대 · A-1은 지각 고객의 시간 손해(KidTopia 후기 사례) · A-2는 퇴장 대기줄·예상 밖 청구 불만, HB25-1090 고지 검토 필요</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="alt-b">
+  <span class="tag t-yellow">Alt B</span>
+  <h2>Alt B · 종일권 운영</h2>
+  <p class="lead">한 번 입장하면 마감까지 이용한다. 시간 확인, 연장, 초과 정산이 모두 없어진다. Arte가 속한 대형 액티브군 5곳 중 4곳이 종일권을 판다.</p>
+
+  <h3>권종 구성 (제안)</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>권종</th><th>가격 (제안)</th><th>산정 근거</th></tr></thead>
+    <tbody>
+      <tr><td>종일권 일반</td><td class="n">$25–30</td><td>기존 시트 결론 '종일권 $25 기준' · 대형 액티브군 종일 $24–36 (Lava $24 · Urban Air $29.99 · Bounce Empire $36)</td></tr>
+      <tr><td>보호자</td><td class="n">정책 결정</td><td>아동당 성인 2명 무료(Kids Empire) ~ 보호자 유료 $12–14.99(Lava · Urban Air)</td></tr>
+      <tr><td>형제 · 평일 · 회차권 · 멤버십</td><td class="n">기존 도출값</td><td>형제 −15% · 평일 −20% · 10회 −20% · 월 $59.9</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://www.urbanair.com/colorado-aurora/">Urban Air Aurora</a> · <a href="https://lavaisland.com/englewood/pricing/">Lava Island Pricing</a> · <a href="https://www.kidsempire.com/general-admission">Kids Empire</a> · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트</a></p>
+
+  <div class="card" style="margin-top:var(--s6)">
+    <span class="tag">운영 흐름</span>
+    <ol class="flow">
+      <li><span class="badge">1</span><span><b>예매 · 현장 구매</b>주말은 입장 시간대 지정 예매로 동시 입장을 분산(Bounce Empire는 종일권도 시간대 지정 예매)</span></li>
+      <li><span class="badge">2</span><span><b>입장</b>QR 스캔. 시간 기록 불필요</span></li>
+      <li><span class="badge">3</span><span><b>재입장</b>허용 여부 결정 필요. 허용 시 QR 재스캔(Kids Empire는 식사용 재입장 허용, Urban Air는 불가)</span></li>
+      <li><span class="badge">4</span><span><b>퇴장</b>자유 퇴장. 출구 아동 확인은 안전 목적(Chuck E. Cheese Kid Check 방식) 선택</span></li>
+    </ol>
+  </div>
+
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>구분</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag t-success">장점</span></td><td>운영 가장 단순 · 퇴장 키오스크·시간 추적 불필요 · 경쟁 종일권과 '같은 조건' 비교 가능 · 체류가 길어 카페·MD 구매 기회가 늘 가능성(추정)</td></tr>
+      <tr><td><span class="tag t-danger">리스크</span></td><td>주말 과밀로 체험 품질 저하 · 회전율이 낮아 피크 매출 상한이 생김 · 미디어아트 존의 체류 시간·혼잡도 데이터 없음</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://www.kidsempire.com/general-admission">Kids Empire (all-day reentry)</a> · <a href="https://www.urbanair.com/faq/">Urban Air FAQ (no same-day re-entry)</a> · <a href="https://www.chuckecheese.com/kid-check/">Chuck E. Cheese Kid Check</a> · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트(Bounce Empire)</a></p>
+</section>
+
+<section id="alt-c">
+  <span class="tag t-sky">Alt C</span>
+  <h2>Alt C · 혼합 운영</h2>
+  <p class="lead">시간권과 종일권을 함께 쓰는 안이다. 같은 날 둘 다 파는 C-1과, 요일로 나누는 C-2가 있다.</p>
+
+  <div class="cards two">
+    <div class="card">
+      <span class="tag t-sky">C-1</span> <span class="tag t-warning">검토</span>
+      <h4>2시간권 + 종일권 병행</h4>
+      <p>같은 날 두 권종을 판다. Lava Island(1시간 $18 / 종일 $24), Air City 360(90분 $20.99 / Unlimited $24.99)이 이 구조다.</p>
+      <div class="num">종일 = 2시간 × 1.2–1.33</div>
+      <p>시장 비율: Lava 1.33배, Air City 1.19배. 예) 2시간 $25 → 종일 $30–33</p>
+      <ol class="flow">
+        <li><span class="badge">1</span><span><b>입장</b>QR 스캔으로 권종과 입장 시각 기록</span></li>
+        <li><span class="badge">2</span><span><b>퇴장</b>2시간권 고객만 출구 QR 스캔. 초과 시 <b>종일권 차액으로 업그레이드</b>(초과요금 상한 = 차액, 제안)</span></li>
+      </ol>
+      <p class="cap">약점: 플로어에서 2시간권과 종일권 고객이 섞여 밴드 없이는 구분할 수 없다. 퇴장 스캔 장비와 인력이 A-2만큼 필요하다.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-sky">C-2</span> <span class="tag t-info">권고 검토</span>
+      <h4>평일 시간 무제한 · 주말 2시간 세션</h4>
+      <p>같은 가격으로 평일에는 시간 제한이 없고, 주말에는 2시간 세션으로 운영한다. Kids Wonder가 '평일 무제한 · 주말 2시간' 구조였고 Sky Zone 멤버십도 같은 조건이다.</p>
+      <div class="num">단일가 $24–28</div>
+      <ol class="flow">
+        <li><span class="badge">1</span><span><b>평일</b>Alt B처럼 운영. 시간 기록·퇴장 정산 없음</span></li>
+        <li><span class="badge">2</span><span><b>주말 · 공휴일</b>Alt A-1처럼 고정 세션 운영. 세션 일괄 퇴장</span></li>
+        <li><span class="badge o">+</span><span><b>연장</b>주말만 다음 세션 잔여석 연장권</span></li>
+      </ol>
+      <p class="cap">장점: 퇴장 키오스크 없이 운영 · 평일 '종일' 메시지로 경쟁 종일권 방어 · 주말 수요 피크는 세션으로 통제. 약점: 평일 장시간 체류, 주말 지각 고객 시간 손해. Kids Wonder는 현재 공식 도메인 접속 불가(시트 값 기준).</p>
+    </div>
+  </div>
+  <p class="cap">출처: <a href="https://lavaisland.com/englewood/pricing/">Lava Island Pricing</a> · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트(Air City 360 · Kids Wonder · Sky Zone 멤버십)</a></p>
+</section>
+
+<section id="addon">
+  <h2>공통 · 부가 과금 설계</h2>
+  <p class="lead">어느 안이든 들어가는 항목이다. 안에 따라 달라지는 부분만 표시했다.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>항목</th><th>시장 관행</th><th>Alt별 차이</th></tr></thead>
+    <tbody>
+      <tr><td>시간 연장</td><td>현장에서 미리 추가 구매(Sky Zone, Lava). 30분 $5 사례(Desert Bloom)</td><td>A·C-2 다음 세션 연장권 · C-1 종일 차액 · B 없음</td></tr>
+      <tr><td>보호자 입장</td><td>아동당 1–2명 무료 또는 $3–14.99</td><td>B는 체류가 길어 보호자 유료화 검토 여지</td></tr>
+      <tr><td>그립 양말</td><td>필수 착용, $3.50–4.99 현장 판매</td><td>공통. 필수 품목이면 총액 표시 대상인지 법무 확인</td></tr>
+      <tr><td>F&amp;B</td><td>대형 시설은 외부 음식 금지 + 자체 카페</td><td>B·C-2 평일은 체류가 길어 식음 정책이 더 중요 · 재입장 허용 여부와 연동</td></tr>
+      <tr><td>프리미엄 존</td><td>특정 어트랙션 별도 요금(Air City THE 360 $6.99)</td><td>공통</td></tr>
+      <tr><td>MD · 락커 · 온라인 수수료</td><td>멤버 리테일 10% 할인 · 유료 락커 · 주문당 $1.99</td><td>공통</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://skyzone.com/faq">Sky Zone FAQ</a> · <a href="https://lavaisland.com/englewood/policies/">Lava Island Policies</a> · <a href="https://www.desertbloomplaycafe.com/memberships">Desert Bloom</a> · <a href="https://www.urbanair.com/colorado-aurora/">Urban Air Aurora</a> · <a href="https://aircity360.com/faq/">Air City 360 FAQ</a> · <a href="https://www.bloomplaylab.com/pricing">Bloom Play Lab</a></p>
+</section>
+
+<section id="decide">
+  <h2>결정 필요 항목 · 다음 단계</h2>
+  <div class="cards two">
+    <div class="card">
+      <span class="tag t-warning">결정 필요</span>
+      <label class="check"><input type="checkbox"><span>영업시간 · 세션 시각<small>세션 수와 정리 시간(예시 30분) 확정</small></span></label>
+      <label class="check"><input type="checkbox"><span>세션당 · 동시 수용 인원<small>면적 30,512 SF 기준 산정 필요</small></span></label>
+      <label class="check"><input type="checkbox"><span>재입장 허용 여부<small>B · C-2 평일 F&amp;B 정책과 연동</small></span></label>
+      <label class="check"><input type="checkbox"><span>보호자 요금 · 외부 음식 정책</span></label>
+      <label class="check"><input type="checkbox"><span>출구 아동 확인 방식<small>스탬프 · 스티커 · QR 중 선택</small></span></label>
+    </div>
+    <div class="card">
+      <span class="tag t-info">다음 단계</span>
+      <label class="check"><input type="checkbox"><span>경쟁시설 전화 · 현장 확인<small>Lava Island · Kids Dig · Sky Zone CO: 만료 안내, 초과 처리, 연장 결제 위치</small></span></label>
+      <label class="check"><input type="checkbox"><span>티켓 시스템 기능 확인<small>ROLLER 등: 세션 판매, 퇴장 스캔 초과 계산, 종료 전 문자 발송</small></span></label>
+      <label class="check"><input type="checkbox"><span>법무 검토<small>HB25-1090: 초과요금 · 필수 양말 · 온라인 수수료 표시</small></span></label>
+      <label class="check"><input type="checkbox"><span>현지 부모 설문 · FGI<small>2시간권 vs 종일권 가치 인식, 후불 정산 수용도</small></span></label>
+    </div>
+  </div>
+  <p class="cap">체크 상태는 저장되지 않는다.</p>
+</section>
+
+<section id="r-ticket">
+  <span class="tag">근거 리서치</span>
+  <h2>권종 구조 · 가격</h2>
+  <p class="lead">놀이형 경쟁시설 18곳의 기본 권종. 소형 영유아 시설은 90분 세션, 대형 액티브 시설은 종일권이 많다. '오전권 · 오후권'이라는 이름의 상품은 없었다.</p>
+  <div class="dist" aria-label="권종 구조 분포">
+    <div style="flex:7;background:var(--c1);color:#fff">시간제 7</div>
+    <div style="flex:6;background:var(--c2);color:var(--ink)">종일제 6</div>
+    <div style="flex:3;background:var(--c3);color:#fff">혼합 3</div>
+    <div style="flex:2;background:var(--c4);color:var(--ink)">종량제 2</div>
+  </div>
+  <p class="cap">시간제: Kids Dig, Bloom Play Lab, tumble HAUS, Play Street Museum, Sky Zone, Activate, Immersive Gamebox · 종일제: Urban Air, Kids Empire, The Sand Place, Spark the Senses, SweetPlay, Bounce Empire · 혼합: Lava Island, Air City 360, Kids Wonder · 종량제: Main Event, Malibu Jack's</p>
+
+  <div class="chart">
+    <h3 style="margin-top:0">경쟁시설 기본권 가격과 Arte 2시간권 $24–30</h3>
+    <div class="legend"><span><i class="sw" style="background:var(--c1)"></i>시간제 권종</span><span><i class="sw" style="background:var(--c2)"></i>종일권</span><span><i class="sw" style="border:1px dashed var(--ink-sub)"></i>점선 = Arte $24 · $30</span></div>
+    <div id="bars"></div>
+    <div class="axis"><span></span><div><span>$15</span><span>$20</span><span>$25</span><span>$30</span><span>$35</span><span>$40</span></div><span></span></div>
+    <p class="cap">아동 1인, 세금·수수료 별도. '재확인' = 2026.12.10 공식 사이트 확인값, 나머지는 시트(2026.08). Kids Empire는 지점별 $17.90–24.90 중 상단.</p>
+  </div>
+
+  <h3>시간대 상품은 권종이 아니라 할인 창·이벤트로 운영</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>형태</th><th>사례</th></tr></thead>
+    <tbody>
+      <tr><td>오전 전용 운영</td><td>The Sand Place 화–금 9–13시 · Bloom Play Lab 9:30–14:30 · Kids Dig 오전 중심 운영</td></tr>
+      <tr><td>늦은 오후 할인</td><td>Kids Wonder 월–목 16–17시 50% · tumble HAUS 'Play and Pour Hour' 수·금 16–18시 · Main Event 17시 전후 요금 분리</td></tr>
+      <tr><td>토들러 타임</td><td>Sky Zone 'Little Leapers' · Air City 360 'Toddler Time'(7세 이하) · SweetPlay 화요일 토들러 $12</td></tr>
+      <tr><td>야간 이벤트</td><td>Sky Zone GLOW 금·토 20–22시 $33.99 · Air City Glow 금·토 19–22시 · Children's Museum 화요일 야간 $12</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://thesandplace.com/prices/">The Sand Place</a> · <a href="https://www.bloomplaylab.com/pricing">Bloom Play Lab</a> · <a href="https://www.tumblehaus.com/">tumble HAUS</a> · <a href="https://skyzone.com/faq">Sky Zone FAQ</a> · <a href="https://aircity360.com/faq/">Air City 360 FAQ</a> · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트</a></p>
+</section>
+
+<section id="r-ops">
+  <span class="tag">근거 리서치</span>
+  <h2>시간 관리 · 퇴장 처리</h2>
+  <p class="lead">미국 키즈시설에서 퇴장 정산 키오스크는 찾지 못했다. 시간 관리는 네 가지로 나뉘고, 대부분 퇴장할 때 결제 단계가 없다.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>방식</th><th>시간 확인</th><th>만료를 아는 방법</th><th>퇴장 처리</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag t-info">시간 무제한</span></td><td>안 함</td><td>해당 없음</td><td>자유 퇴장. 출구 확인은 아동 안전용(Chuck E. Cheese: 일행 같은 번호 UV 도장, "Staff verifies all stamps under a blacklight flashlight before anyone leaves.")</td></tr>
+      <tr><td><span class="tag t-yellow">고정 세션제</span></td><td>직원, 전체 일괄</td><td>종료 시각이 모두 같음</td><td>세션 단위 퇴장(Play Street 예약 90분 · 세션당 20명, Lattes and Littles 2시간)</td></tr>
+      <tr><td><span class="tag t-pink">색깔 종이 밴드</span></td><td>플로어 직원이 눈으로</td><td>직원이 알려줌: "Court Monitors and Soft Play Attendants will kindly let guests know when it's time to exit."</td><td>정산 없음. 직원 순찰</td></tr>
+      <tr><td><span class="tag t-teal">스마트 밴드</span></td><td>시스템</td><td>10분 전 LED 노랑 + 보호자 문자, 미연장 시 빨강</td><td>문 RFID 리더가 이탈 감지. 연장은 문자 속 웹앱 결제(Altitude 2024 시범)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://www.chuckecheese.com/kid-check/">Chuck E. Cheese Kid Check</a> · <a href="https://mommypoppins.com/new-york-city-kids/indoor-activities/play-street-museum-manhattan-play-space-open">Play Street Museum (Mommy Poppins)</a> · <a href="https://lattesandlittles.com/openplay">Lattes and Littles</a> · <a href="https://flyingsquirrelsports.ca/ottawa-ontario/?p=26">Flying Squirrel FAQ</a> · <a href="https://www.rfidjournal.com/?p=222013">RFID Journal</a> · <a href="https://www.franchising.com/news/20240925_altitude_trampoline_park_announces_partnership_with_intelliplay.html">Franchising.com</a></p>
+
+  <h3>초과 시간 정책 유형</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>유형</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td>시간 무제한</td><td>Urban Air "There are no time limits once admitted." · Kids Avenue "We do not run a timed clock on open play."</td></tr>
+      <tr><td>만료 시 퇴장 + 연장 선구매</td><td>Lava Island "Guests are required to leave at the end of the purchased time, when the wristband expires. Additional time may be purchased as capacity allows." · Sky Zone "add on time in park"</td></tr>
+      <tr><td>초과요금 명시 (파티·대관만)</td><td>Play Street 파티 30분 연장 $50/$75 · Enchanted 15분당 $50(5분 유예) · Kids Avenue 파티 초과 $200 · ACAC 30분 $75, 종료 시 잔액 결제</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://www.urbanair.com/faq/">Urban Air FAQ</a> · <a href="https://kidsavenueplayground.com/indoor-playground-timed-sessions/">Kids Avenue</a> · <a href="https://lavaisland.com/englewood/policies/">Lava Island Policies</a> · <a href="https://skyzone.com/faq">Sky Zone FAQ</a> · <a href="https://www.enchantedindoorplayground.com/partyfaq">Enchanted</a> · <a href="https://acac.com/?p=3762">ACAC</a></p>
+</section>
+
+<section id="r-addon">
+  <span class="tag">근거 리서치</span>
+  <h2>부가 과금 사례</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>항목</th><th>사례</th></tr></thead>
+    <tbody>
+      <tr><td>등급 업그레이드</td><td>Urban Air Unlimited Play $29.99 → Play+ $39.99(고카트 포함)</td></tr>
+      <tr><td>보호자</td><td>Urban Air Parent $14.99(최대 2명) · Lava 성인 $9/$12 · Kids Empire 성인 2명 무료, 추가 $5 · Kids Dig 2명 무료, 추가 $3 · Sand Place 2명 초과 $3 · Air City 관람객 무료</td></tr>
+      <tr><td>그립 양말</td><td>Urban Air $4.99 · Lava $3.50 · Sky Zone · Kids Empire · Air City 필수 · Bloom 체크인 시 판매</td></tr>
+      <tr><td>F&amp;B</td><td>Sky Zone Fuel Zone · Lava 카페(피자·윙·스무디) · Air City City Cafe · Main Event 레스토랑: 모두 외부 음식 금지 · Kids Empire 외부 음식 금지(밀폐 텀블러 허용), 재입장으로 외부 식사 가능 · tumble HAUS 커피·와인바 · Kids Dig 스낵룸 간식 허용</td></tr>
+      <tr><td>프리미엄 존</td><td>Air City 'THE 360' $6.99 · Sky Zone 레이저태그·SkyClimb 별도</td></tr>
+      <tr><td>아케이드 카드</td><td>Chuck E. Cheese Play Pass 카드 $2 · Malibu Jack's 카드 발급 $2</td></tr>
+      <tr><td>락커 · MD</td><td>Sky Zone 유료 락커 · Spark the Senses·Bloom 멤버 카페·리테일 10% 할인 · Meow Wolf 머치 샵</td></tr>
+      <tr><td>결제 방식</td><td>Sky Zone Arvada "Cashless Location. Card Payments Only." · Kids Empire 카드 전용 · Urban Air 온라인 주문당 $1.99</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://www.urbanair.com/colorado-aurora/">Urban Air Aurora</a> · <a href="https://lavaisland.com/englewood/faq/">Lava Island FAQ</a> · <a href="https://www.kidsempire.com/general-admission">Kids Empire</a> · <a href="https://thekidsdig.com/frequenty-asked-questions/">Kids Dig FAQ</a> · <a href="https://thesandplace.com/prices/">The Sand Place</a> · <a href="https://skyzone.com/faq">Sky Zone FAQ</a> · <a href="https://www.skyzone.com/arvada/">Sky Zone Arvada</a> · <a href="https://aircity360.com/faq/">Air City 360 FAQ</a> · <a href="https://www.mainevent.com/content/mainevent/us/en/our-story/faqs">Main Event FAQ</a> · <a href="https://www.chuckecheese.com/arcade">Chuck E. Cheese Arcade</a> · <a href="https://www.sparkthesenses.com/play-options">Spark the Senses</a> · <a href="https://www.bloomplaylab.com/pricing">Bloom Play Lab</a> · <a href="https://meowwolf.com/visit/denver">Meow Wolf</a></p>
+</section>
+
+<section id="limits">
+  <span class="tag t-danger">한계</span>
+  <h2>한계 · 확인하지 못한 것</h2>
+  <ul class="sm">
+    <li><b>모름</b>: Lava Island가 밴드 만료를 어떻게 알리고 확인하는지 공식 페이지에 없다. 30분 연장을 파는 Desert Bloom, Kids Dig도 결제 시점이 나와 있지 않다.</li>
+    <li><b>모름</b>: 퇴장 스캔 초과 자동 계산, 종료 전 문자 발송을 미국 티켓 시스템이 지원하는지 확인하지 못했다. ROLLER 문서에서는 세션 판매·수용 인원 관리·세션 조기 종료까지만 확인했다. Semnox의 시간 과금 사례는 태국 Mario Land다.</li>
+    <li><b>모름</b>: 미국 부모의 후불 정산 수용도, 2시간권과 종일권의 가치 인식. 설문·FGI가 필요하다.</li>
+    <li>Kids Wonder 공식 도메인 접속 불가. Play Street Lowry(404), Bounce Empire, SweetPlay, Children's Museum Denver는 공식 페이지 재확인 실패로 시트 값을 썼다.</li>
+    <li>Lava Island 가격이 시트(1시간 $16 / 종일 $22)보다 올랐다(1시간 $18 / 종일 $24). 다른 시설도 변동 가능.</li>
+    <li>기획안의 가격 범위, 세션 시각, 운영 흐름은 위 근거에서 도출한 제안이며 수요·면적 데이터 없이 작성했다.</li>
+  </ul>
+  <p class="cap">출처: <a href="https://mysupport.roller.software/docs/create-your-session-pass-products">ROLLER 세션 패스 문서</a> · <a href="https://blooloop.com/technology/news/semnox-provides-cashless-debit-card-system-3-mario-land-fecs-thailand/">Blooloop (Semnox · Mario Land)</a> · <a href="https://leg.colorado.gov/bills/HB25-1090">Colorado HB25-1090</a> · <a href="https://www.clarkhill.com/news-events/news/what-is-colorados-junk-fee-ban-compliance-checklist-for-hotels-restaurants-hospitality-businesses-hb-25-1090/">Clark Hill 해설</a></p>
+</section>
+
+<section id="sources">
+  <h2>출처 전체</h2>
+  <ul class="src">
+    <li>기존 리서치: <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">Arte Kids Park USA Facility research 시트</a></li>
+    <li>콜로라도 시설: <a href="https://thekidsdig.com/pricing/">Kids Dig</a> · <a href="https://lavaisland.com/englewood/pricing/">Lava Island Pricing</a> · <a href="https://lavaisland.com/englewood/faq/">FAQ</a> · <a href="https://lavaisland.com/englewood/policies/">Policies</a> · <a href="https://www.urbanair.com/colorado-aurora/">Urban Air Aurora</a> · <a href="https://www.urbanair.com/faq/">Urban Air FAQ</a> · <a href="https://www.skyzone.com/arvada/">Sky Zone Arvada</a> · <a href="https://aircity360.com/faq/">Air City 360</a> · <a href="https://thesandplace.com/prices/">The Sand Place</a> · <a href="https://www.sparkthesenses.com/play-options">Spark the Senses</a> · <a href="https://www.bloomplaylab.com/pricing">Bloom Play Lab</a> · <a href="https://www.tumblehaus.com/">tumble HAUS</a> · <a href="https://www.mainevent.com/content/mainevent/us/en/our-story/faqs">Main Event</a> · <a href="https://meowwolf.com/visit/denver">Meow Wolf Denver</a></li>
+    <li>전국 체인 · 기타: <a href="https://skyzone.com/faq">Sky Zone FAQ</a> · <a href="https://www.kidsempire.com/general-admission">Kids Empire</a> · <a href="https://www.chuckecheese.com/arcade">Chuck E. Cheese Arcade</a> · <a href="https://www.chuckecheese.com/kid-check/">Kid Check</a> · <a href="https://kidsavenueplayground.com/indoor-playground-timed-sessions/">Kids Avenue</a> · <a href="https://www.enchantedindoorplayground.com/partyfaq">Enchanted</a> · <a href="https://acac.com/?p=3762">ACAC</a> · <a href="https://www.desertbloomplaycafe.com/memberships">Desert Bloom</a> · <a href="https://lattesandlittles.com/openplay">Lattes and Littles</a> · <a href="https://mommypoppins.com/new-york-city-kids/indoor-activities/play-street-museum-manhattan-play-space-open">Play Street Museum (Mommy Poppins)</a> · <a href="https://wanderlog.com/place/details/4977698/kidtopia-indoor-play-center">KidTopia (Wanderlog)</a> · <a href="https://flyingsquirrelsports.ca/ottawa-ontario/?p=26">Flying Squirrel</a></li>
+    <li>기술 · 법규: <a href="https://www.rfidjournal.com/?p=222013">RFID Journal</a> · <a href="https://www.franchising.com/news/20240925_altitude_trampoline_park_announces_partnership_with_intelliplay.html">Franchising.com</a> · <a href="https://mysupport.roller.software/docs/create-your-session-pass-products">ROLLER</a> · <a href="https://blooloop.com/technology/news/semnox-provides-cashless-debit-card-system-3-mario-land-fecs-thailand/">Blooloop</a> · <a href="https://leg.colorado.gov/bills/HB25-1090">HB25-1090</a> · <a href="https://www.clarkhill.com/news-events/news/what-is-colorados-junk-fee-ban-compliance-checklist-for-hotels-restaurants-hospitality-businesses-hb-25-1090/">Clark Hill</a></li>
+  </ul>
+</section>
+
+<footer>아르떼 키즈파크 · Arte Kids Park USA 운영 기획 · 디자인시스템 #26 · LINE Seed Sans KR</footer>
+</main>
+</div>
+
+<script>
+{
+const D=[
+ {g:'시간제 권종',n:'Kids Dig',s:'2시간 · 재확인',p:30,t:1},
+ {g:'시간제 권종',n:'Sky Zone (CO)',s:'120분',p:26.99,t:1},
+ {g:'시간제 권종',n:'tumble HAUS',s:'90분 · 재확인',p:25,t:1},
+ {g:'시간제 권종',n:'Air City 360',s:'90분',p:20.99,t:1},
+ {g:'시간제 권종',n:'Play Street Lowry',s:'90분',p:18.5,t:1},
+ {g:'시간제 권종',n:'Lava Island',s:'1시간 · 재확인',p:18,t:1},
+ {g:'시간제 권종',n:'Kids Wonder',s:'주말 2시간',p:18,t:1},
+ {g:'시간제 권종',n:'Bloom Play Lab',s:'90분 · 재확인',p:16,t:1},
+ {g:'종일권',n:'Bounce Empire',s:'종일',p:36,t:2},
+ {g:'종일권',n:'Urban Air Aurora',s:'종일 · 재확인',p:29.99,t:2},
+ {g:'종일권',n:'Air City 360',s:'종일 Fun',p:29.99,t:2},
+ {g:'종일권',n:'SweetPlay',s:'종일',p:26,t:2},
+ {g:'종일권',n:'Kids Empire',s:'종일 · 재확인',p:24.9,t:2},
+ {g:'종일권',n:'Lava Island',s:'종일 · 재확인',p:24,t:2},
+ {g:'종일권',n:'The Sand Place',s:'종일 · 재확인',p:20,t:2},
+ {g:'종일권',n:'Spark the Senses',s:'종일 · 재확인',p:18,t:2}
+];
+const lo=15,hi=40,pct=x=>Math.max(0,Math.min(100,(x-lo)/(hi-lo)*100));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let last='',h='';
+for(const d of D){
+  if(d.g!==last){h+=`<div class="gh">${esc(d.g)}</div>`;last=d.g}
+  h+=`<div class="row"><div>${esc(d.n)}<small>${esc(d.s)}</small></div><div class="bt"><div class="bf" style="width:${pct(d.p)}%;background:${d.t===1?'var(--c1)':'var(--c2)'}"></div><div class="guide" style="left:${pct(24)}%"></div><div class="guide" style="left:${pct(30)}%"></div></div><div class="val">$${d.p.toFixed(2).replace('.00','')}</div></div>`;
+}
+document.getElementById('bars').innerHTML=h;
+const links=[...document.querySelectorAll('#toc a')];
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}},{rootMargin:'-15% 0px -75% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
+}
+</script>
+</body>
+</html>
