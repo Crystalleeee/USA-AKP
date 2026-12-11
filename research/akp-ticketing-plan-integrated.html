@@ -137,7 +137,7 @@ html{scroll-padding-top:64px}
   <a href="#addon">공통 부가 과금</a>
   <a href="#decide">결정 · 다음 단계</a>
   <div class="grp">근거 · 경쟁시설</div>
-  <a href="#r-ticket">권종 구조 · 가격</a>
+  <a href="#r-ticket">운영 유형 분포 · 면적</a>
   <a href="#r-ops">시간 관리 · 퇴장</a>
   <a href="#r-addon">부가 과금 사례</a>
   <div class="grp">근거 · 미국 시간제 · 퇴장 정산</div>
@@ -390,15 +390,64 @@ html{scroll-padding-top:64px}
 
 <section id="r-ticket">
   <span class="tag">근거 · 경쟁시설</span>
-  <h2>권종 구조 · 가격</h2>
-  <p class="lead">놀이형 경쟁시설 18곳의 기본 권종. 소형 영유아 시설은 90분 세션, 대형 액티브 시설은 종일권이 많다. 콜로라도 경쟁시설 중 오전 · 오후로 나눠 파는 곳은 없었다. 다른 주 소형 시설의 오전 · 오후 운영은 <a href="#us-halfday">오전 · 오후권 사례</a> 참고.</p>
-  <div class="dist" aria-label="권종 구조 분포">
-    <div style="flex:7;background:var(--c1);color:#fff">시간제 7</div>
-    <div style="flex:6;background:var(--c2);color:var(--ink)">종일제 6</div>
-    <div style="flex:3;background:var(--c3);color:#fff">혼합 3</div>
-    <div style="flex:2;background:var(--c4);color:var(--ink)">종량제 2</div>
+  <h2>콜로라도 운영 유형 분포 · 운영 면적 · 가격</h2>
+  <p class="lead">콜로라도 놀이형 어린이 시설 22곳(경쟁시설 18곳 + 이번에 확인한 4곳)의 기본 권종 운영 유형. <b>오전권 · 오후권으로 운영하는 곳은 0곳</b>이고, 시간제와 종일제가 2/3를 차지한다. 소형 영유아 시설은 90분 세션, 대형 액티브 시설은 종일권이 많다. 다른 주 소형 시설의 오전 · 오후 운영은 <a href="#us-halfday">오전 · 오후권 사례</a> 참고.</p>
+  <div class="dist" aria-label="운영 유형 분포">
+    <div style="flex:8;background:var(--c1);color:#fff">시간제 8 · 36.4%</div>
+    <div style="flex:7;background:var(--c2);color:var(--ink)">종일제 7 · 31.8%</div>
+    <div style="flex:4;background:var(--c3);color:#fff">혼합 4</div>
+    <div style="flex:2;background:var(--c4);color:#fff">2</div>
+    <div style="flex:1;background:#D6D6D6;color:var(--ink)">1</div>
   </div>
-  <p class="cap">시간제: Kids Dig, Bloom Play Lab, tumble HAUS, Play Street Museum, Sky Zone, Activate, Immersive Gamebox · 종일제: Urban Air, Kids Empire, The Sand Place, Spark the Senses, SweetPlay, Bounce Empire · 혼합: Lava Island, Air City 360, Kids Wonder · 종량제: Main Event, Malibu Jack's</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>운영 유형</th><th>시설 수</th><th>비율</th><th>시설</th></tr></thead>
+    <tbody>
+      <tr><th><span class="tag t-info">시간제</span></th><td class="n">8</td><td class="n">36.4%</td><td>Kids Dig · Bloom Play Lab · tumble HAUS · Play Street Museum · Sky Zone · Activate · Immersive Gamebox · Pikes Peak Children's Museum</td></tr>
+      <tr><th><span class="tag t-yellow">종일제</span></th><td class="n">7</td><td class="n">31.8%</td><td>Urban Air · Kids Empire · The Sand Place · Spark the Senses · SweetPlay · Bounce Empire · WOW! Children's Museum</td></tr>
+      <tr><th><span class="tag t-danger">혼합</span></th><td class="n">4</td><td class="n">18.2%</td><td>시간권 + 종일권 병행: Lava Island · Air City 360 · The Bounce Place / 요일별: Kids Wonder(평일 무제한 · 주말 2시간)</td></tr>
+      <tr><th><span class="tag t-success">종량제</span></th><td class="n">2</td><td class="n">9.1%</td><td>Main Event · Malibu Jack's</td></tr>
+      <tr><th><span class="tag">미확인</span></th><td class="n">1</td><td class="n">4.5%</td><td>Children's Museum of Denver</td></tr>
+      <tr><th><span class="tag">오전 · 오후권</span></th><td class="n">0</td><td class="n">0.0%</td><td>없음</td></tr>
+      <tr><th>합계</th><td class="n">22</td><td class="n">100%</td><td>새 Alt 기준: 오전 · 오후권(Alt A) 0곳 · 평일 종일 / 주말 시간권(Alt B) 1곳(Kids Wonder, 4.5%)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">유형은 각 시설의 기본 입장 상품 기준. 할인 창 · 이벤트(토들러 타임, 늦은 오후 할인)는 유형에서 제외. 비율은 소수 첫째 자리 반올림. 출처: 아래 시설별 표 · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트(2026.08)</a></p>
+
+  <h3>시설별 운영 유형 · 운영 공간 크기</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>시설</th><th>지역</th><th>유형</th><th>기본 권종</th><th>면적 (sf)</th><th>평</th><th>면적 근거</th></tr></thead>
+    <tbody>
+      <tr><th>Arte Kids Park (참고)</th><td>Centennial · SouthGlenn</td><td><span class="tag">검토 중</span></td><td>새 Alt A · B 검토</td><td class="n">30,512</td><td class="n">858</td><td>내부 자료</td></tr>
+      <tr><th>Kids Dig</th><td>Littleton</td><td><span class="tag t-info">시간제</span></td><td>30분–2시간</td><td class="n">미공개 · 모래놀이장 825</td><td class="n">23 (모래놀이장)</td><td><a href="https://kool1079.com/its-colorados-biggest-sandbox-for-kids/">KOOL 107.9</a></td></tr>
+      <tr><th>Bloom Play Lab</th><td>Loveland</td><td><span class="tag t-info">시간제</span></td><td>90분</td><td class="n">미공개</td><td class="n">—</td><td><a href="https://www.bloomplaylab.com/">공식 사이트</a> 기재 없음</td></tr>
+      <tr><th>tumble HAUS</th><td>Denver</td><td><span class="tag t-info">시간제</span></td><td>90분</td><td class="n">미공개</td><td class="n">—</td><td><a href="https://www.tumblehaus.com/">공식 사이트</a> 기재 없음</td></tr>
+      <tr><th>Play Street Museum</th><td>Colorado Springs</td><td><span class="tag t-info">시간제</span></td><td>90분 세션</td><td class="n">3,039</td><td class="n">85</td><td><a href="https://www.bisnow.com/news/denver/retail/play-time-play-street-museum-to-open-first-colorado-location-97842">Bisnow</a> (임차 면적)</td></tr>
+      <tr><th>Sky Zone</th><td>Arvada</td><td><span class="tag t-info">시간제</span></td><td>120분 등</td><td class="n">약 20,000</td><td class="n">562</td><td><a href="https://arvada.macaronikid.com/directory/644163e66dcbc033bf84ca88/sky-zone-arvada">Macaroni Kid</a> (디렉터리)</td></tr>
+      <tr><th>Activate</th><td>Aurora</td><td><span class="tag t-info">시간제</span></td><td>게임 세션</td><td class="n">12,985</td><td class="n">365</td><td><a href="https://playactivate.com/media/213/activate-unveils-exciting-new-gaming-experiences-in-aurora-and-westminster-this-winter">공식 보도자료</a></td></tr>
+      <tr><th>Immersive Gamebox</th><td>Denver</td><td><span class="tag t-info">시간제</span></td><td>30–60분 룸</td><td class="n">미공개 · 체인 매장 2,000–3,000</td><td class="n">—</td><td><a href="https://www.amny.com/entertainment/things-to-do/immersive-gamebox-to-open-new-location-in-lower-east-side/attachment/img_2281/">amNY</a> (체인 일반)</td></tr>
+      <tr><th>Pikes Peak Children's Museum</th><td>Colorado Springs</td><td><span class="tag t-info">시간제</span></td><td>시간 지정 입장</td><td class="n">미공개 · 방 1개 박물관</td><td class="n">—</td><td><a href="https://pikespeakchildrensmuseum.org/">공식 사이트</a></td></tr>
+      <tr><th>Urban Air</th><td>Aurora</td><td><span class="tag t-yellow">종일제</span></td><td>종일 $29.99</td><td class="n">미공개 · CO 다른 지점 37,000–43,793</td><td class="n">—</td><td><a href="https://www.urbanair.com/colorado-aurora">공식</a> · <a href="https://www.cbsnews.com/colorado/news/urban-air-stapleton-climbing-walls-obstacle-course">CBS(Stapleton)</a> · <a href="https://www.franchising.com/news/20230905_let_em_soar_urban_air_adventure_park_coming_to_park_meadows.html">Park Meadows</a></td></tr>
+      <tr><th>Kids Empire</th><td>Colorado Springs · Johnstown</td><td><span class="tag t-yellow">종일제</span></td><td>종일 $19.90–24.90</td><td class="n">미공개</td><td class="n">—</td><td><a href="https://www.kidsempire.com/park/co-springs">공식 사이트</a> 기재 없음</td></tr>
+      <tr><th>The Sand Place</th><td>Aurora</td><td><span class="tag t-yellow">종일제</span></td><td>종일 $20</td><td class="n">1,800</td><td class="n">51</td><td><a href="https://thesandplace.com/about-us/">공식 사이트</a></td></tr>
+      <tr><th>Spark the Senses</th><td>Centennial</td><td><span class="tag t-yellow">종일제</span></td><td>종일</td><td class="n">미공개 · 소프트플레이존 300</td><td class="n">8 (소프트플레이존)</td><td><a href="https://www.sparkthesenses.com/about-1">공식 사이트</a></td></tr>
+      <tr><th>SweetPlay</th><td>Greenwood Village</td><td><span class="tag t-yellow">종일제</span></td><td>종일 $26</td><td class="n">약 16,000</td><td class="n">450</td><td><a href="https://classcub.com/provider/sweetplay-indoor-playground-denver-co">Class Cub</a> (디렉터리)</td></tr>
+      <tr><th>Bounce Empire</th><td>Lafayette</td><td><span class="tag t-yellow">종일제</span></td><td>종일 $36</td><td class="n">50,000</td><td class="n">1,405</td><td><a href="https://303magazine.com/2023/05/bounce-empire-amusement-park/">303 Magazine</a></td></tr>
+      <tr><th>WOW! Children's Museum</th><td>Lafayette</td><td><span class="tag t-yellow">종일제</span></td><td>종일 $15 · 15시 후 $2 할인</td><td class="n">8,000 (전시 공간)</td><td class="n">225</td><td><a href="https://www.coloradogives.org/WOWMuseum">Colorado Gives</a></td></tr>
+      <tr><th>Lava Island</th><td>Englewood (Centennial 별도)</td><td><span class="tag t-danger">혼합</span></td><td>1시간 $18 / 종일 $24</td><td class="n">36,896 (Englewood)</td><td class="n">1,037</td><td><a href="https://whatnow.com/?p=157129">What Now Denver</a></td></tr>
+      <tr><th>Air City 360</th><td>Colorado Springs</td><td><span class="tag t-danger">혼합</span></td><td>90분 / Unlimited</td><td class="n">미공개</td><td class="n">—</td><td><a href="https://aircity360.com/">공식 사이트</a> 기재 없음</td></tr>
+      <tr><th>Kids Wonder</th><td>Centennial</td><td><span class="tag t-danger">혼합</span></td><td>평일 무제한 · 주말 2시간</td><td class="n">13,000</td><td class="n">365</td><td><a href="https://www.kidswonder.net/">공식 사이트</a></td></tr>
+      <tr><th>The Bounce Place</th><td>Lakewood</td><td><span class="tag t-danger">혼합</span></td><td>1시간 $15 / 종일 $20</td><td class="n">미공개</td><td class="n">—</td><td><a href="https://www.thebounceplace.com/">공식 사이트</a> 기재 없음</td></tr>
+      <tr><th>Main Event</th><td>Highlands Ranch</td><td><span class="tag t-success">종량제</span></td><td>게임 · 놀이별</td><td class="n">49,885</td><td class="n">1,402</td><td><a href="https://armays.com/main-event-highlands-ranch">A.R. Mays(시공사)</a></td></tr>
+      <tr><th>Malibu Jack's</th><td>Thornton</td><td><span class="tag t-success">종량제</span></td><td>놀이기구별</td><td class="n">120,000</td><td class="n">3,372</td><td><a href="https://www.malibujacksthornton.com/">공식 사이트</a></td></tr>
+      <tr><th>Children's Museum of Denver</th><td>Denver</td><td><span class="tag ">미확인</span></td><td>공식 페이지 응답 없음</td><td class="n">약 47,000 (실내)</td><td class="n">1,321</td><td><a href="https://5280.com/the-childrens-museum-unveils-its-largest-renovation/">5280</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">1평 = 35.58 sf로 환산. <b>미공개</b> = 공식 사이트 · 기사에서 시설 전체 면적을 찾지 못함(괄호 안은 일부 구역이나 다른 지점 값이라 시설 면적으로 쓰지 않음). "약"과 "(디렉터리)"는 공식 자료가 아닌 목록 사이트 값. 22곳 중 면적 확인 12곳 · 미공개 10곳. 2026.12.11 확인.</p>
+  <ul class="sm">
+    <li><b>규모 구간(면적 확인 12곳)</b>: 5,000 sf 미만 2곳(The Sand Place · Play Street Museum) · 5,000–20,000 sf 5곳(WOW! · Activate · Kids Wonder · SweetPlay · Sky Zone) · 20,000 sf 초과 5곳(Lava Island · Children's Museum of Denver · Main Event · Bounce Empire · Malibu Jack's).</li>
+    <li><b>AKP 30,512 sf와 비슷하거나 큰 곳</b>은 Lava Island(36,896, 혼합) · Children's Museum of Denver(약 47,000) · Main Event(49,885, 종량제) · Bounce Empire(50,000, 종일제) · Malibu Jack's(120,000, 종량제). 이 규모에서 시간제만 운영하는 곳은 확인되지 않았다.</li>
+    <li>영유아 중심 시설(Kids Wonder 13,000 · SweetPlay 약 16,000 · The Sand Place 1,800)은 AKP의 1/2 이하다.</li>
+  </ul>
 
   <div class="chart">
     <h3 style="margin-top:0">경쟁시설 기본권 가격과 Arte 2시간권 $24–30</h3>

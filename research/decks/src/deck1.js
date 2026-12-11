@@ -135,10 +135,10 @@ function timeline(s, { x, y, w, h0 = 10, h1 = 20, rowH = 0.42, labW = 1.9, rows,
 
 // ===== 4. Ticket formats =====
 {
-  const s = L.content(pres, "시장 근거", "콜로라도 놀이시설 18곳 — 시간제 7 · 종일제 6 · 혼합 3",
-    "소형 영유아 시설은 90분·2시간 세션, 대형 액티브 시설은 종일권이 많음. 콜로라도에는 오전·오후권 상품 없음(다른 주 소형 시설에는 있음)");
-  s.addChart(pres.charts.BAR, [{ name: "시설 수", labels: ["시간제", "종일제", "혼합", "종량제"], values: [7, 6, 3, 2] }], {
-    x: MX, y: 2.25, w: 5.6, h: 3.4, barDir: "bar", chartColors: [K.c1, K.c7, K.c8, K.c5], invertedColors: [K.c1],
+  const s = L.content(pres, "시장 근거", "콜로라도 놀이시설 22곳 — 오전·오후권 0곳",
+    "시간제 36.4% · 종일제 31.8% · 혼합 18.2% · 종량제 9.1% · 미확인 4.5%. 오전·오후권은 다른 주 소형 시설에만 있음");
+  s.addChart(pres.charts.BAR, [{ name: "시설 수", labels: ["시간제 36.4%", "종일제 31.8%", "혼합 18.2%", "종량제 9.1%", "미확인 4.5%", "오전·오후권 0%"], values: [8, 7, 4, 2, 1, 0] }], {
+    x: MX, y: 2.25, w: 5.6, h: 3.4, barDir: "bar", chartColors: [K.c1], invertedColors: [K.c1],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 13, dataLabelColor: K.ink, dataLabelFontFace: "+mn-lt",
     catAxisLabelFontSize: 13, catAxisLabelColor: K.ink, catAxisLabelFontFace: "+mn-lt", catAxisOrientation: "maxMin",
     valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false, barGapWidthPct: 60,
@@ -147,16 +147,17 @@ function timeline(s, { x, y, w, h0 = 10, h1 = 20, rowH = 0.42, labW = 1.9, rows,
   const x2 = MX + 6.0, w2 = CW - 6.0;
   const rows = [
     ["형태", "시설"],
-    ["시간제", "Kids Dig · Bloom Play Lab · tumble HAUS · Play Street · Sky Zone · Activate · Immersive Gamebox"],
-    ["종일제", "Urban Air · Kids Empire · The Sand Place · Spark the Senses · SweetPlay · Bounce Empire"],
-    ["혼합", "Lava Island (1h $18 / 종일 $24) · Air City 360 (90분 $20.99 / Unlimited $24.99) · Kids Wonder"],
+    ["시간제", "Kids Dig · Bloom Play Lab · tumble HAUS · Play Street · Sky Zone · Activate · Immersive Gamebox · Pikes Peak 어린이박물관"],
+    ["종일제", "Urban Air · Kids Empire · The Sand Place · Spark the Senses · SweetPlay · Bounce Empire · WOW! 어린이박물관"],
+    ["혼합", "Lava Island · Air City 360 · The Bounce Place (병행) · Kids Wonder (평일 무제한·주말 2시간)"],
     ["종량제", "Main Event · Malibu Jack's"],
+    ["미확인", "Children's Museum of Denver"],
   ];
   table(s, rows, { x: x2, y: 2.3, w: w2, colW: [1.0, w2 - 1.0], fontSize: 12 });
-  card(s, x2, 4.95, w2, 0.95, true);
+  card(s, x2, 5.05, w2, 0.95, true);
   t(s, [{ text: "시간대 상품은 권종이 아니라 할인 창·이벤트로 운영  ", options: { bold: true } }, { text: "토들러 타임(Sky Zone Little Leapers) · 늦은 오후 할인(Kids Wonder 16–17시 50%) · 야간 GLOW(Sky Zone 금·토 20–22시 $33.99)", options: { color: K.sub } }],
-    { x: x2 + 0.2, y: 5.05, w: w2 - 0.4, h: 0.8, fontSize: 12, lineSpacingMultiple: 1.15 });
-  source(s, [SHEET, U.lava, U.aircity, U.skyFaq, U.sand, U.bloom, U.tumble, U.kidsdig, ["Children's Museum at Saratoga", "https://cmssny.org/tickets/"], ["Luumi", "https://luumiplaycafe.com/booknow"]], 6.45);
+    { x: x2 + 0.2, y: 5.15, w: w2 - 0.4, h: 0.8, fontSize: 12, lineSpacingMultiple: 1.15 });
+  source(s, [SHEET, U.lava, U.aircity, U.skyFaq, U.sand, U.bloom, U.tumble, U.kidsdig, ["Kids Wonder", "https://www.kidswonder.net/"], ["WOW!", "https://wowchildrensmuseum.org/visit/hours-prices-directions.html"], ["The Bounce Place", "https://www.thebounceplace.com/"]], 6.45);
 }
 
 // ===== 5. Time tracking / exit =====
