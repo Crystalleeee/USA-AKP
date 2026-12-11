@@ -24,6 +24,7 @@ const U = {
   meow: ["Meow Wolf Denver", "https://meowwolf.com/visit/denver"],
   cec: ["Chuck E. Cheese Kid Check", "https://www.chuckecheese.com/kid-check/"],
   cecArc: ["Chuck E. Cheese Arcade", "https://www.chuckecheese.com/arcade"],
+  spaceclub: ["Space Club Single Pass", "https://spaceclub.com/pages/new-single-pass"],
   playstreet: ["Play Street Museum (Mommy Poppins)", "https://mommypoppins.com/new-york-city-kids/indoor-activities/play-street-museum-manhattan-play-space-open"],
   lattes: ["Lattes and Littles", "https://lattesandlittles.com/openplay"],
   squirrel: ["Flying Squirrel FAQ", "https://flyingsquirrelsports.ca/ottawa-ontario/?p=26"],
@@ -99,9 +100,9 @@ function timeline(s, { x, y, w, h0 = 10, h1 = 20, rowH = 0.42, labW = 1.9, rows,
   });
   card(s, MX, 5.35, CW, 1.0, true);
   tag(s, "리스크", MX + 0.25, 5.5, "danger", 0.8);
-  t(s, "미국 키즈시설에서 퇴장 때 초과분을 정산하는 일반 입장 사례와 퇴장 정산 키오스크는 찾지 못함. 한국식 후불 정산(A-2)은 게이트·결제 단말·출구 인력이 들고, 콜로라도 가격표시법(HB25-1090) 검토 필요",
+  t(s, "퇴장 때 쓴 시간만큼 정산하는 미국 사례는 소규모 시설(Space Club, 데스크 정산)뿐이고 퇴장 정산 키오스크는 찾지 못함. 520–560명 규모의 후불 정산(A-2)은 게이트·결제 단말·출구 인력이 들고, 콜로라도 가격표시법(HB25-1090) 검토 필요",
     { x: MX + 1.25, y: 5.47, w: CW - 1.5, h: 0.8, fontSize: 13, color: K.sub, lineSpacingMultiple: 1.15 });
-  source(s, [OPS("p.3·5·7"), SHEET, U.lavaPol, U.uaFaq, U.hb], 6.45);
+  source(s, [OPS("p.3·5·7"), SHEET, U.spaceclub, U.lavaPol, U.uaFaq, U.hb], 6.45);
 }
 
 // ===== 3. Premise (Operation PDF) =====
@@ -160,17 +161,18 @@ function timeline(s, { x, y, w, h0 = 10, h1 = 20, rowH = 0.42, labW = 1.9, rows,
 
 // ===== 5. Time tracking / exit =====
 {
-  const s = L.content(pres, "시장 근거", "시간 관리는 4가지 — 퇴장 정산 키오스크 사례는 없음",
-    "밴드 없이 운영할 수 있는 방식은 '시간 무제한'과 '고정 세션'뿐. 개인별 시간을 재려면 밴드나 시스템이 필요");
+  const s = L.content(pres, "시장 근거", "시간 관리는 5가지 — 퇴장 정산 키오스크 사례는 없음",
+    "밴드 없이 운영할 수 있는 방식은 '시간 무제한'·'고정 세션'·'데스크 체크아웃 정산'. 데스크 정산은 소규모 시설 사례만 확인");
   const rows = [
     ["방식", "시간 확인", "만료를 아는 방법", "퇴장 처리", "밴드 없이"],
     ["시간 무제한", "안 함", "해당 없음", "자유 퇴장. 출구 확인은 아동 안전용 (Chuck E. Cheese UV 도장)", "가능"],
     ["고정 세션", "직원, 전체 일괄", "종료 시각이 모두 같음 · 장내 방송", "세션 단위 일괄 퇴장 (Play Street 90분, Lattes and Littles 2시간)", "가능"],
     ["색깔 종이 밴드", "플로어 직원 육안", "직원이 알려 줌 (Flying Squirrel 'Court Monitors')", "정산 없음 · 직원 순찰", "불가"],
     ["스마트 밴드", "시스템", "10분 전 LED 노랑 + 보호자 문자", "문 RFID 리더가 이탈 감지 · 문자로 연장 결제 (Altitude 2024 시범)", "불가"],
+    ["데스크 체크아웃 정산", "데스크 체크인·아웃 시각", "보호자가 관리 · 시간 제한 없음", "일행 전원 데스크 체크아웃 후 등록 카드 결제 · 2시간 $39, 이후 시간당 $15 (Space Club)", "가능"],
   ];
-  table(s, rows, { x: MX, y: 2.3, w: CW, colW: [1.6, 1.7, 3.0, 4.9, CW - 11.2], fontSize: 12 });
-  const yy = 4.75, cw = (CW - 0.4) / 3;
+  table(s, rows, { x: MX, y: 2.2, w: CW, colW: [1.6, 1.7, 3.0, 4.9, CW - 11.2], fontSize: 12, rowH: 0.4 });
+  const yy = 5.0, cw = (CW - 0.4) / 3;
   const notes = [
     ["시간 무제한", "Urban Air \"There are no time limits once admitted.\""],
     ["만료 시 퇴장 + 연장 선구매", "Lava Island \"…leave at the end of the purchased time, when the wristband expires. Additional time may be purchased as capacity allows.\""],
@@ -178,11 +180,11 @@ function timeline(s, { x, y, w, h0 = 10, h1 = 20, rowH = 0.42, labW = 1.9, rows,
   ];
   notes.forEach((n, i) => {
     const x = MX + i * (cw + 0.2);
-    card(s, x, yy, cw, 1.45, true);
+    card(s, x, yy, cw, 1.3, true);
     t(s, n[0], { x: x + 0.2, y: yy + 0.15, w: cw - 0.4, h: 0.3, fontSize: 13, bold: true });
-    t(s, n[1], { x: x + 0.2, y: yy + 0.5, w: cw - 0.4, h: 0.9, fontSize: 12, color: K.sub, lineSpacingMultiple: 1.1 });
+    t(s, n[1], { x: x + 0.2, y: yy + 0.45, w: cw - 0.4, h: 0.8, fontSize: 12, color: K.sub, lineSpacingMultiple: 1.05 });
   });
-  source(s, [U.cec, U.playstreet, U.lattes, U.squirrel, U.rfid, U.franch, U.uaFaq, U.lavaPol, U.enchanted, U.acac], 6.45);
+  source(s, [U.cec, U.playstreet, U.spaceclub, U.lattes, U.squirrel, U.rfid, U.franch, U.uaFaq, U.lavaPol, U.enchanted, U.acac], 6.45);
 }
 
 // ===== Divider: Alt =====
@@ -235,14 +237,14 @@ function timeline(s, { x, y, w, h0 = 10, h1 = 20, rowH = 0.42, labW = 1.9, rows,
   card(s, x2, 4.3, w2, 1.95, false);
   t(s, "A-2 자유 입장 + 퇴장 QR 정산", { x: x2 + 0.2, y: 4.45, w: 4, h: 0.3, fontSize: 15, bold: true });
   tag(s, "검토", x2 + w2 - 0.9, 4.45, "line", 0.7);
-  t(s, "입장 시각 QR 기록 → 퇴장 때 재스캔해 30분 단위 초과 결제. 미국 선례 확인 안 됨. 퇴장 게이트·결제 단말·피크 출구 인력 필요. 티켓 시스템 지원 여부 미확인",
+  t(s, "입장 시각 QR 기록 → 퇴장 때 재스캔해 30분 단위 초과 결제. 미국 선례는 소규모 데스크 정산뿐(Space Club). 퇴장 게이트·결제 단말·피크 출구 인력 필요. 티켓 시스템 지원 여부 미확인",
     { x: x2 + 0.2, y: 4.85, w: w2 - 0.4, h: 1.3, fontSize: 12.5, color: K.sub, lineSpacingMultiple: 1.15 });
   card(s, MX, 4.75, 6.6, 1.5, true);
   t(s, [{ text: "장점  ", options: { bold: true, color: K.ink } }, { text: "회전율 높음 · 세션 정원 관리 쉬움 · 파티 2시간 상품과 시간 단위가 같음", options: { color: K.sub } }],
     { x: MX + 0.2, y: 4.88, w: 6.2, h: 0.55, fontSize: 12.5 });
   t(s, [{ text: "리스크  ", options: { bold: true, color: K.c3 } }, { text: "2시간 $24–30이 Urban Air 종일 $29.99 · Lava 종일 $24와 같은 가격대 · 지각 고객 시간 손해 (KidTopia 후기)", options: { color: K.sub } }],
     { x: MX + 0.2, y: 5.45, w: 6.2, h: 0.75, fontSize: 12.5 });
-  source(s, [SHEET, U.kidsdig, U.lava, U.uaAurora, U.kidtopia, OPS("p.5·15"), U.roller], 6.45);
+  source(s, [SHEET, U.kidsdig, U.lava, U.uaAurora, U.kidtopia, OPS("p.5·15"), U.roller, U.spaceclub], 6.45);
 }
 
 // ===== 8. Alt A-1 timeline =====
