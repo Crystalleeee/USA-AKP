@@ -136,7 +136,7 @@ function timeline(s, { x, y, w, h0 = 10, h1 = 20, rowH = 0.42, labW = 1.9, rows,
 // ===== 4. Ticket formats =====
 {
   const s = L.content(pres, "시장 근거", "콜로라도 놀이시설 18곳 — 시간제 7 · 종일제 6 · 혼합 3",
-    "소형 영유아 시설은 90분·2시간 세션, 대형 액티브 시설은 종일권이 많음. 콜로라도에는 오전·오후 분리 상품 없음(미국 소형 시설·일본 KidZania에는 있음)");
+    "소형 영유아 시설은 90분·2시간 세션, 대형 액티브 시설은 종일권이 많음. 콜로라도에는 오전·오후권 상품 없음(다른 주 소형 시설에는 있음)");
   s.addChart(pres.charts.BAR, [{ name: "시설 수", labels: ["시간제", "종일제", "혼합", "종량제"], values: [7, 6, 3, 2] }], {
     x: MX, y: 2.25, w: 5.6, h: 3.4, barDir: "bar", chartColors: [K.c1, K.c7, K.c8, K.c5], invertedColors: [K.c1],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 13, dataLabelColor: K.ink, dataLabelFontFace: "+mn-lt",
@@ -156,7 +156,7 @@ function timeline(s, { x, y, w, h0 = 10, h1 = 20, rowH = 0.42, labW = 1.9, rows,
   card(s, x2, 4.95, w2, 0.95, true);
   t(s, [{ text: "시간대 상품은 권종이 아니라 할인 창·이벤트로 운영  ", options: { bold: true } }, { text: "토들러 타임(Sky Zone Little Leapers) · 늦은 오후 할인(Kids Wonder 16–17시 50%) · 야간 GLOW(Sky Zone 금·토 20–22시 $33.99)", options: { color: K.sub } }],
     { x: x2 + 0.2, y: 5.05, w: w2 - 0.4, h: 0.8, fontSize: 12, lineSpacingMultiple: 1.15 });
-  source(s, [SHEET, U.lava, U.aircity, U.skyFaq, U.sand, U.bloom, U.tumble, U.kidsdig, ["KidZania 東京", "https://www.kidzania.jp/guide/flow/tokyo.html"], ["Luumi", "https://luumiplaycafe.com/booknow"]], 6.45);
+  source(s, [SHEET, U.lava, U.aircity, U.skyFaq, U.sand, U.bloom, U.tumble, U.kidsdig, ["Children's Museum at Saratoga", "https://cmssny.org/tickets/"], ["Luumi", "https://luumiplaycafe.com/booknow"]], 6.45);
 }
 
 // ===== 5. Time tracking / exit =====
