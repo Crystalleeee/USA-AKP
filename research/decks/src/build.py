@@ -29,6 +29,8 @@ class Slide:
             text = [(text, {})]
         out = []
         for t, o in text:
+            if t == '':
+                continue
             b = o.get('bold', bold)
             face = BOLD if b else REG
             col = o.get('color', color)
@@ -89,7 +91,8 @@ class Slide:
             col = WHITE if header else INK
             bold = header
             paras = content if (isinstance(content, list) and not (content and isinstance(content[0], tuple))) else [content]
-            ps = ''.join(f'<a:p><a:pPr algn="l"><a:buNone/></a:pPr>{self._runs(p, sz, col, bold)}</a:p>' for p in paras)
+            ps = ''.join(f'<a:p><a:pPr algn="l"><a:buNone/></a:pPr>{self._runs(p, sz, col, bold)}'
+                         f'<a:endParaRPr lang="ko-KR" sz="{int(sz*100)}"/></a:p>' for p in paras)
             bnone = '<a:ln{} w="0"><a:noFill/></a:ln{}>'
             bl = '<a:lnB w="12700"><a:solidFill><a:srgbClr val="' + LINE + '"/></a:solidFill></a:lnB>'
             return (f'<a:tc><a:txBody><a:bodyPr/><a:lstStyle/>{ps}</a:txBody>'
