@@ -121,13 +121,17 @@ footer{padding:var(--s6) 0 0;border-top:1px solid var(--line);font-size:13px;col
 .figs figcaption{padding:var(--s3) var(--s4);font-size:14px;line-height:21px}
 .figs figcaption b{display:block;font-size:15px;margin-bottom:2px}
 .figs figcaption .cap{margin:2px 0 0}
+#pricing td small{display:block;font-size:13px;line-height:19px;color:var(--ink-sub)}
+.figs.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.figs.sq img,.figs.sq .mock{aspect-ratio:1/1;object-fit:cover}
 .kpi{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:var(--s6);align-items:start;margin:var(--s4) 0}
 .kpi .big{background:var(--side);border-radius:var(--r-md);padding:var(--s4) var(--s6)}
 .kpi .big b{display:block;font-size:40px;line-height:48px;color:var(--c1)}
 .bar{display:inline-block;height:12px;border-radius:2px;background:var(--c7);vertical-align:middle;margin-right:var(--s2)}
 ul.in{margin:0;padding-left:18px}
 @media(max-width:960px){.cards{grid-template-columns:minmax(0,1fr)}.cards.two{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.figs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.figs.f4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.figs,.figs.f4{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
 .wrap{grid-template-columns:minmax(0,1fr)}
 nav.toc{position:sticky;top:0;z-index:5;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:var(--s2);display:flex;overflow-x:auto;gap:var(--s1)}
@@ -162,6 +166,7 @@ html{scroll-padding-top:64px}
   <a href="#compare">3안 비교표</a>
   <div class="grp">기획안</div>
   <a href="#plans">권종 구성 · 평일 흐름</a>
+  <a href="#pricing">가격 검토안 (가격 모음)</a>
   <a href="#weekend">주말 2시간권 운영 (공통)</a>
   <a href="#addon">공통 부가 과금</a>
   <a href="#decide">결정 · 다음 단계</a>
@@ -194,49 +199,49 @@ html{scroll-padding-top:64px}
 <section class="first" id="summary">
   <span class="tag pill t-info">Arte Kids Park USA</span> <span class="tag pill">운영 · 권종</span> <span class="tag t-warning">검토</span>
   <h1 class="display">권종 운영 기획안 — 기존안 · Alt A · Alt B</h1>
-  <p class="meta">2026.12.14 업데이트 · 면적 30,512 sf(858평) · 쾌적 수용 520–560명 · 근거: 콜로라도 22개 시설 공식 사이트 · 기사 · 미국 시간제 · 세션 · 퇴장 정산 사례 · 리서치 시트(2026.08) · 내부 261211 Operation</p>
+  <p class="meta">2026.12.15 업데이트 · 면적 30,512 sf(858평) · 쾌적 수용 520–560명 · 근거: 콜로라도 22개 시설 공식 사이트 · 기사 · 미국 시간제 · 세션 · 퇴장 정산 사례 · 리서치 시트(2026.08) · 내부 261211 Operation</p>
 
   <div class="cards">
     <div class="card">
       <span class="tag">기존안</span>
       <h4>평일 · 주말 2시간권 + 퇴장 정산</h4>
-      <div class="num">평일 $24–30</div>
+      <div class="num">퇴장 정산</div>
       <p>퇴장할 때 키오스크에서 띠지를 스캔해 초과 시간을 정산한다.</p>
     </div>
     <div class="card">
       <span class="tag t-info">Alt A</span>
       <h4>평일 1부 · 2부 세션 + 주말 2시간권</h4>
-      <div class="num">평일 $28–35</div>
+      <div class="num">평일 세션 2회</div>
       <p>1부 12:00–15:30 · 2부 16:30–20:00, 세션 사이 30–60분 정리. 세션마다 일괄 입장 · 퇴장.</p>
     </div>
     <div class="card">
       <span class="tag t-yellow">Alt B</span>
       <h4>평일 무제한 + 주말 2시간권</h4>
-      <div class="num">평일 $33–41</div>
+      <div class="num">평일 무제한</div>
       <p>평일은 마감까지 이용. Centennial의 Kids Wonder와 같은 구조.</p>
     </div>
   </div>
 
   <div class="note">
-    <p><span class="tag t-info">결론</span> 세 안은 <b>주말이 같고 평일만 다르다.</b> 주말 · 공휴일은 모두 입장 시각부터 개인별 2시간권($24–30)이다. 세 안은 비교 중이며 확정안이 아니다.</p>
+    <p><span class="tag t-info">결론</span> 세 안은 <b>주말이 같고 평일만 다르다.</b> 주말 · 공휴일은 모두 입장 시각부터 개인별 2시간권이다. 세 안은 비교 중이며 확정안이 아니다.</p>
     <p><span class="tag t-info">결론</span> <b>퇴장 정산(기존안)은 미국 대형 시설 선례가 없다.</b> 소규모 데스크 정산(Space Club)뿐이고, 대형 시설은 입장 시간대 + 색 표시 · 방송 · LED 밴드로 퇴장을 유도한다 → <a href="#us-selfexit">관리 방식</a></p>
     <p><span class="tag t-info">결론</span> <b>AKP 규모(20,000 sf 초과)의 콜로라도 시설 6곳 중 시간제만 운영하는 곳은 없다</b>(종일 · 혼합 · 종량). Alt B는 혼합형과 같은 범주이고, Alt A 세션은 다른 주 소형 시설에만 있다 → <a href="#us-akp">AKP 적용</a></p>
-    <p><span class="tag">가격</span> 업계 종일권은 시간권보다 <b>평균 +38%</b>. 2시간권 $24–30에 적용하면 평일 무제한 $33–41, 세션(3시간 30분)은 2시간권과 종일권의 평균 $28–35(계산 · 추정) → <a href="#r-gap">가격 차이</a></p>
+    <p><span class="tag">가격</span> 가격은 <b>한 섹션에만 모았다</b> — 평일 기본권 · 할인 상품 · 멤버십 · 부가 과금 → <a href="#pricing">가격 검토안</a></p>
     <p><span class="tag">권종</span> 파티(12곳 중 12) · 기프트카드(10)는 거의 모두 운영, 단체 · 월 멤버십(각 7) · 다회권(6)은 절반이 운영. 형제 할인은 3곳뿐 → <a href="#r-products">권종 6가지</a></p>
-    <p><span class="tag t-danger">리스크</span> 주말 2시간권의 개인별 시간 관리 방식이 세 안 모두 정해지지 않았다. 30분마다 130–140명(계산)이 나가는 출구 처리 속도도 검증되지 않았다 → <a href="#weekend">주말 2시간권 운영</a></p>
+    <p><span class="tag">시간 표시</span> 주말 2시간권의 시간 표시는 <b>인쇄 밴드 · 시간 스티커</b>(운영이 쉽고 소모품 부담이 적음)를 검토안으로 둔다. LED · 스마트 밴드는 참고만 → <a href="#us-vendors">밴드 · 스티커 이미지</a></p>
+    <p><span class="tag t-danger">리스크</span> 30분마다 130–140명(계산)이 나가는 출구 처리 속도는 검증되지 않았다 → <a href="#weekend">주말 2시간권 운영</a></p>
     <p><span class="tag">판단 기준</span> ① 평일 예상 방문객이 쾌적 수용(520–560명)을 넘는지 ② 평일 체류 시간 ③ 출구 처리 속도 ④ 고객 안내의 단순함</p>
   </div>
 </section>
 
 <section id="compare">
   <h2>3안 비교표 — 기존안 · Alt A · Alt B</h2>
-  <p class="lead">주말은 세 안이 같다. 가격은 시장 평균에서 계산한 범위이며 확정안이 아니다.</p>
+  <p class="lead">주말은 세 안이 같다. 가격은 <a href="#pricing">가격 검토안</a>에 따로 모았다.</p>
   <div class="scroll"><table class="cmp c3 stack">
     <thead><tr><th>항목</th><th>기존안</th><th>Alt A</th><th>Alt B</th></tr></thead>
     <tbody>
       <tr><th>평일 권종</th><td>2시간권 — 입장 시각부터 개인별 2시간</td><td>1부 12:00–15:30 / 2부 16:30–20:00 · 세션 사이 30–60분 정리</td><td>무제한 — 입장 후 마감까지</td></tr>
-      <tr><th>주말 · 공휴일</th><td colspan="3">2시간권 — 입장 시각부터 개인별 2시간 · $24–30 (세 안 같음)</td></tr>
-      <tr><th>평일 가격 (제안)</th><td><b>$24–30</b><br>기존 값</td><td><b>$28–35</b><br>2시간권과 종일권의 평균 (추정)</td><td><b>$33–41</b><br>2시간권 × 1.38 (업계 종일권 평균, 계산)</td></tr>
+      <tr><th>주말 · 공휴일</th><td colspan="3">2시간권 — 입장 시각부터 개인별 2시간 (세 안 같음)</td></tr>
       <tr><th>평일 퇴장</th><td>키오스크에서 띠지 스캔 · 초과 시간 정산</td><td>세션 종료 시 일괄 퇴장 · 개인별 확인 없음</td><td>자유 퇴장 · 시간 확인 없음</td></tr>
       <tr><th>평일 정원 관리</th><td>동시 인원 관리 장치 없음</td><td>세션 정원 520–560명 · 하루 상한 1,040–1,120명(계산)</td><td>동시 체류 인원 기준 · 입 · 퇴장 집계 필요</td></tr>
       <tr><th>선례</th><td>퇴장 정산은 미국 소규모 데스크 사례(Space Club)뿐 · 무인 키오스크 사례 없음</td><td>콜로라도 0곳 · 다른 주 소형 시설 8곳(Saratoga · Luumi 등)</td><td>Kids Wonder(Centennial) 같은 구조 · 대형 시설의 종일 · 혼합 운영과 같은 방향</td></tr>
@@ -246,7 +251,7 @@ html{scroll-padding-top:64px}
         <td><ul class="in"><li>평일 장시간 체류로 혼잡 · 회전율 저하</li><li>평일 동시 인원 관리 장치 필요 (입 · 퇴장 집계)</li><li>평일 체류 시간 데이터 없음</li></ul></td></tr>
     </tbody>
   </table></div>
-  <p class="cap">출처: 내부 기존 운영안 · Alt A 세션 시각(2026.12) · 261211 Operation(수용 인원) · <a href="#r-gap">종일권 vs 시간권</a> · <a href="https://www.kidswonder.net/">Kids Wonder</a> · <a href="#us-halfday">오전 · 오후 세션 사례</a> · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트</a>. 하루 상한 = 세션 정원 × 2.</p>
+  <p class="cap">출처: 내부 기존 운영안 · Alt A 세션 시각(2026.12) · 261211 Operation(수용 인원) · <a href="https://www.kidswonder.net/">Kids Wonder</a> · <a href="#us-halfday">오전 · 오후 세션 사례</a> · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트</a>. 하루 상한 = 세션 정원 × 2.</p>
 
   <div class="tl" aria-label="하루 운영 예시 타임라인">
     <h3 style="margin-top:0">하루 운영 예시 (영업시간 10–20시 가정)</h3>
@@ -264,17 +269,17 @@ html{scroll-padding-top:64px}
 
 <section id="plans">
   <h2>권종 구성 · 평일 운영 흐름</h2>
-  <p class="lead">세 안에서 달라지는 것은 평일 기본권과 연장 방식뿐이다. 나머지 권종은 세 안이 같다.</p>
+  <p class="lead">세 안에서 달라지는 것은 평일 기본권과 연장 방식뿐이다. 나머지 권종은 세 안이 같다. 가격은 <a href="#pricing">가격 검토안</a>.</p>
   <div class="scroll"><table class="cmp plan stack">
     <thead><tr><th>권종</th><th>기존안</th><th>Alt A</th><th>Alt B</th><th>근거</th></tr></thead>
     <tbody>
-      <tr><th>평일 기본권</th><td>2시간 $24–30</td><td>세션 $28–35</td><td>무제한 $33–41</td><td>종일권 = 시간권 +38%(미국 6곳 평균) → <a href="#r-gap">가격 차이</a>. 반대 사례: Kids Wonder는 평일 무제한과 주말 2시간이 같은 $18</td></tr>
-      <tr><th>평일 시간 추가</th><td>초과 시간 퇴장 정산 (단가 미정)</td><td>1부 + 2부 연결권 (선택) = 세션가 × 1.4–1.5</td><td>해당 없음</td><td>Luumi 종일 $35 = 반일 $24의 1.46배</td></tr>
-      <tr><th>주말 2시간</th><td colspan="3">$24–30 · 연장 30분 $5–6 사전 구매</td><td>Kids Dig 2시간 $30 · Sky Zone 120분 $26.99–29.99 · 시장 구간 차액 $4–6</td></tr>
-      <tr><th>형제 · 회차권</th><td colspan="3">둘째 −15% · 회차권 −20% (리서치 시트)</td><td>업계 형제 −10–60%(3곳) · 다회권 −10–25%(6곳)</td></tr>
-      <tr><th>월 멤버십</th><td colspan="3">$60–70 (Operation)</td><td>콜로라도 놀이시설 $60–69. 2시간권 기준 월 2–3회에 손익분기 → 주말 예약 조건 등 피크 제한 필요</td></tr>
-      <tr><th>단체 · 기프트카드</th><td colspan="3">단체 −30–55% · 기프트카드(할인 없음)</td><td>12곳 중 단체 7곳 · 기프트카드 10곳 운영</td></tr>
-      <tr><th>보호자</th><td colspan="3">정책 결정</td><td>아동당 2명 무료(Kids Empire) ~ 유료 $3–14.99(Kids Wonder $3 · Urban Air $14.99)</td></tr>
+      <tr><th>평일 기본권</th><td>2시간권</td><td>세션 (1부 · 2부)</td><td>무제한</td><td>Kids Wonder(Centennial)가 Alt B와 같은 구조 · 세션은 다른 주 소형 시설 8곳 → <a href="#us-halfday">세션 사례</a></td></tr>
+      <tr><th>평일 시간 추가</th><td>초과 시간 퇴장 정산</td><td>1부 + 2부 연결권 (선택)</td><td>해당 없음</td><td>Luumi는 반일권과 종일권을 함께 판매</td></tr>
+      <tr><th>주말 2시간</th><td colspan="3">2시간권 · 30분 연장 사전 구매</td><td>Kids Dig 2시간 · Sky Zone 120분 · Sky Zone · Lava 연장 사전 구매</td></tr>
+      <tr><th>형제 · 회차권</th><td colspan="3">형제 할인 여부 검토 · 회차권 또는 월 회원권 중 택1</td><td>12곳 중 형제 할인 3곳 · 다회권 6곳 → <a href="#r-products">권종 6가지</a></td></tr>
+      <tr><th>월 멤버십</th><td colspan="3">주말 예약 · 피크 시간 제한 조건</td><td>콜로라도 7곳 운영. 회원이 유리한 시설일수록 피크를 막는다(PlayWell 주말 오전만 · M&amp;EM's 평일만 · Terra 하루 1회) → <a href="#r-member">멤버십</a></td></tr>
+      <tr><th>단체 · 기프트카드</th><td colspan="3">단체(평일 낮 · 10명 이상) · 기프트카드(액면 금액권 · eGift)</td><td>12곳 중 단체 7곳 · 기프트카드 10곳 운영</td></tr>
+      <tr><th>보호자</th><td colspan="3">무료 인원 · 유료 여부 정책 결정</td><td>아동당 2명 무료(Kids Empire) ~ 유료(Kids Wonder · Urban Air)</td></tr>
     </tbody>
   </table></div>
   <p class="cap">출처: 내부 261211 Operation p.6 · <a href="https://luumiplaycafe.com/booknow">Luumi</a> · <a href="https://www.kidswonder.net/">Kids Wonder</a> · <a href="https://www.kidsempire.com/general-admission">Kids Empire</a> · <a href="https://www.urbanair.com/colorado-aurora/">Urban Air Aurora</a> · <a href="https://thekidsdig.com/pricing/">Kids Dig</a> · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트</a> · <a href="#r-products">권종 6가지</a> · <a href="#r-member">멤버십 할인율</a></p>
@@ -310,23 +315,51 @@ html{scroll-padding-top:64px}
   <p class="cap">기존안 흐름은 내부 기존 운영안 기준. 수요 없는 세션은 닫는 사례가 있다(Main Street PM 예약 없으면 16시 마감). 출처: <a href="https://www.kidsempire.com/general-admission">Kids Empire (all-day reentry)</a> · <a href="https://www.urbanair.com/faq/">Urban Air FAQ (no same-day re-entry)</a> · <a href="https://mainstreetplaycafe.com/register/">Main Street</a></p>
 </section>
 
+<section id="pricing">
+  <span class="tag t-warning">검토</span> <span class="tag">가격 모음</span>
+  <h2>가격 검토안 — 권종 · 할인 · 멤버십 · 부가 과금</h2>
+  <p class="lead">기획안의 가격은 이 섹션에만 적는다. 2시간권 $24–30(기존안 값)을 기준으로 업계 평균을 적용해 계산한 범위이며 <b>확정 가격이 아니다.</b></p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>구분</th><th>권종</th><th>가격 (검토안)</th><th>계산 · 근거</th></tr></thead>
+    <tbody>
+      <tr><th>입장권</th><td>2시간권<br><small>기존안 평일 · 세 안 주말</small></td><td><b>$24–30</b></td><td>기존안 값. Kids Dig 2시간 $30 · Sky Zone 120분 $26.99(시트) · $29.99(Arvada 공식) · Kids Wonder 주말 2시간 $18(소형)</td></tr>
+      <tr><th>입장권</th><td>평일 세션권<br><small>Alt A · 3시간 30분</small></td><td><b>$28–35</b></td><td>2시간권과 종일권의 평균 (추정)</td></tr>
+      <tr><th>입장권</th><td>평일 무제한<br><small>Alt B</small></td><td><b>$33–41</b></td><td>2시간권 × 1.38(업계 종일권 평균, 계산). 2시간권 대비로 보면 +13–25%(Big Air 2곳) → $27–38. 반대 사례: Kids Wonder 평일 무제한 = 주말 2시간 $18</td></tr>
+      <tr><th>입장권</th><td>1부 + 2부 연결권<br><small>Alt A 선택</small></td><td><b>세션가 × 1.4–1.5</b></td><td>Luumi 종일 $35 = 반일 $24의 1.46배</td></tr>
+      <tr><th>할인</th><td>단체권<br><small>평일 낮 · 10명 이상</small></td><td><b>−30–55%</b></td><td>콜로라도 7곳 운영 · Kids Empire $14 · Lava $15 · Bounce Place $9–12</td></tr>
+      <tr><th>할인</th><td>회차권</td><td><b>−20%</b><br><small>리서치 시트</small></td><td>업계 −10–25%(6곳) · Bloom 10회 −25% · Bounce Place 5회 −10% · 10회 −15%</td></tr>
+      <tr><th>할인</th><td>형제 할인 (검토)</td><td><b>둘째 −15%</b><br><small>리서치 시트</small></td><td>업계 −10–60%, 12곳 중 3곳만 운영 · tumble HAUS 둘째 −60% · Bloom −19% · Sand Place −10–20%</td></tr>
+      <tr><th>멤버십</th><td>월 회원권</td><td><b>$60–70</b><br><small>Operation</small></td><td>콜로라도 놀이시설 $60–69와 같은 수준. 2시간권 $24–30 기준 월 2–3회(1회권 $30이면 2–2.3회)에 손익분기</td></tr>
+      <tr><th>멤버십</th><td>연간회원권</td><td><b>$150–450</b><br><small>계산</small></td><td>1회권 $30 × 5–15회 · Sky Zone 5.3회 · WOW 11.3회 · Kids Empire 14.6회</td></tr>
+      <tr><th>멤버십</th><td>회원 파티 할인</td><td><b>10–20%</b></td><td>Sky Zone 20% · Bloom 10% · Sand Place $25–50</td></tr>
+      <tr><th>부가</th><td>주말 시간 연장</td><td><b>30분 $5–6</b></td><td>시장 구간 차액 $4–6(Kids Dig 1.5→2시간 +$5 · Lava 1시간→종일 +$6 · Air City 90분→Unlimited +$4) · Desert Bloom 30분 $5</td></tr>
+      <tr><th>부가</th><td>보호자</td><td><b>정책 결정</b></td><td>아동당 1–2명 무료(Kids Empire 2명) ~ 유료 $3–14.99(Kids Wonder $3 · Urban Air $14.99)</td></tr>
+      <tr><th>부가</th><td>양말 · 프리미엄 존 · 수수료</td><td><b>시장가 참고</b></td><td>그립 양말 $3.50–4.99 · Air City THE 360 $6.99 · 온라인 수수료 주문당 $1.99 · 멤버 리테일 10% 할인</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: 내부 261211 Operation p.6 · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트</a> · <a href="https://thekidsdig.com/pricing/">Kids Dig</a> · <a href="https://www.skyzone.com/arvada/tickets/">Sky Zone Arvada</a> · <a href="https://www.kidswonder.net/">Kids Wonder</a> · <a href="https://www.bigairusa.com/admission/knoxville">Big Air Knoxville</a> · <a href="https://www.bigairusa.com/auburn/prices">Big Air Auburn</a> · <a href="https://luumiplaycafe.com/booknow">Luumi</a> · <a href="https://www.kidsempire.com/field-trips">Kids Empire 단체</a> · <a href="https://lavaisland.com/centennial/pricing/">Lava Centennial</a> · <a href="https://thebounceplace.com/field-trips-group-events-lakewood/">Bounce Place 단체</a> · <a href="https://www.bloomplaylab.com/pricing">Bloom Play Lab</a> · <a href="https://www.tumblehaus.com/">tumble HAUS</a> · <a href="https://thesandplace.com/prices/">The Sand Place</a> · <a href="https://aircity360.com/faq/">Air City 360 FAQ</a> · <a href="https://www.desertbloomplaycafe.com/memberships">Desert Bloom</a> · <a href="https://www.urbanair.com/colorado-aurora/">Urban Air Aurora</a> · 세부 근거: <a href="#r-gap">종일권 vs 시간권</a> · <a href="#r-products">권종 6가지</a> · <a href="#r-member">멤버십 할인율</a> · <a href="#r-addon">부가 과금 사례</a>. 확인일 2026.12.14.</p>
+  <div class="note">
+    <p><span class="tag t-info">결론</span> 평일 기본권은 운영 방식에 따라 <b>$24–30 / $28–35 / $33–41</b>(기존안 / Alt A / Alt B). Kids Wonder처럼 평일 · 주말을 같은 가격으로 두는 것도 선택지다.</p>
+    <p><span class="tag t-danger">리스크</span> +38%는 1시간 · 90분권 대비 평균이다. 2시간권 대비로는 +13–25%(Big Air 2곳)라서 $33–41은 높게 잡힌 값일 수 있다.</p>
+  </div>
+</section>
+
 <section id="weekend">
   <span class="tag t-sky">세 안 공통</span>
   <h2>주말 · 공휴일 2시간권 운영</h2>
-  <p class="lead">세션이 아니므로 입장 시각이 사람마다 다르고 종료 시각도 다르다. 손목밴드를 쓰지 않으므로 <b>입장 분산</b>, <b>개인별 시간 확인</b>, <b>초과 처리</b> 세 가지를 정해야 한다.</p>
+  <p class="lead">세션이 아니므로 입장 시각이 사람마다 다르고 종료 시각도 다르다. <b>입장 분산</b>, <b>개인별 시간 확인</b>, <b>초과 처리</b> 세 가지를 정해야 하고, 시간 표시는 <b>인쇄 밴드 · 시간 스티커</b>를 검토안으로 둔다.</p>
 
   <div class="scroll"><table class="stack">
     <thead><tr><th>항목</th><th>운영안 (제안)</th><th>근거</th></tr></thead>
     <tbody>
-      <tr><th>가격</th><td>$24–30 (기존안 2시간권 값)</td><td>대규모 액티브군 기본가 $22–36 · Sky Zone 120분 $26.99(시트) · $29.99(Arvada 공식) · Kids Dig 2시간 $30 · Kids Wonder 주말 2시간 $18(소형)</td></tr>
       <tr><th>입장 분산</th><td>30분 단위 입장 시간대 예매. 시간대 정원 약 130–140명</td><td>계산: 2시간 체류 · 30분 간격이면 동시에 4개 시간대가 겹침 → 520–560명 ÷ 4. Bounce Empire는 종일권도 시간대 지정 예매</td></tr>
-      <tr><th>시간 관리</th><td>4가지 중 선택(결정 필요)<br>A. 시간대 입장 + 2시간 권장, 혼잡 시에만 퇴장 안내<br>B. 입장 시간대별 색(종이 밴드 · 스티커) + 30분마다 자동 방송 + 출구 색 확인<br>C. LED 스마트 밴드(초록 → 노랑 → 빨강) + 보호자 문자<br>D. 퇴장 스캔 정산 (기존안 키오스크 방식)</td><td>미국 대형 시설은 A · B · C. D는 소규모 데스크 사례(Space Club)뿐 → <a href="#us-selfexit">관리 방식</a> · <a href="#us-vendors">밴드 · 스티커 이미지</a>. Kids Wonder 방식은 미공개</td></tr>
-      <tr><th>초과 처리</th><td>연장은 사전 · 현장 구매(30분 $5–6). D를 택할 때만 퇴장 시 초과 정산(유예 10분)</td><td>시장 구간 차액 $4–6(Kids Dig 1.5→2시간 +$5 · Lava 1시간→종일 +$6 · Air City 90분→Unlimited +$4)</td></tr>
+      <tr><th>시간 관리</th><td><span class="tag t-info">검토안</span> B — 입장 · 종료 시각을 인쇄한 밴드 또는 옷에 붙이는 시간 스티커 + 30분마다 자동 방송 + 출구 확인<br>그 밖의 선택지: A. 시간대 입장 + 2시간 권장, 혼잡 시에만 퇴장 안내 · C. LED · 스마트 밴드(참고) · D. 퇴장 스캔 정산(기존안 키오스크)</td><td>인쇄 밴드 · 스티커는 별도 장비 없이 직원이 눈으로 확인한다. 사진 사례: Sky Zone · Bounce! Trampoline Sports의 종료 시각 스티커 → <a href="#us-vendors">밴드 · 스티커 이미지</a>. C는 출입문 리더 · 시스템 연동이 필요. D는 소규모 데스크 사례(Space Club)뿐 → <a href="#us-selfexit">관리 방식</a></td></tr>
+      <tr><th>초과 처리</th><td>연장은 사전 · 현장 구매(30분 단위). D를 택할 때만 퇴장 시 초과 정산(유예 10분)</td><td>Sky Zone · Lava는 연장을 미리 추가 구매. 금액은 <a href="#pricing">가격 검토안</a></td></tr>
       <tr><th>퇴장 혼잡</th><td>입장이 30분 간격으로 나뉘므로 퇴장도 30분마다 약 130–140명씩 분산</td><td>계산값. 세션 일괄 퇴장(520–560명 동시)보다 출구 부담이 작음</td></tr>
       <tr><th>고지</th><td>초과요금 · 필수 양말 · 온라인 수수료를 예매 단계 총액에 표시</td><td>콜로라도 HB25-1090 법무 검토</td></tr>
     </tbody>
   </table></div>
-  <p class="cap">출처: <a href="https://spaceclub.com/pages/new-single-pass">Space Club</a> · <a href="https://thekidsdig.com/pricing/">Kids Dig Pricing</a> · <a href="https://lavaisland.com/englewood/pricing/">Lava Island Pricing</a> · <a href="https://www.franchising.com/news/20240925_altitude_trampoline_park_announces_partnership_with_intelliplay.html">Altitude · Intelliplay</a> · <a href="https://leg.colorado.gov/bills/HB25-1090">Colorado HB25-1090</a> · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트(Sky Zone · Air City · Bounce Empire)</a></p>
+  <p class="cap">출처: <a href="https://spaceclub.com/pages/new-single-pass">Space Club</a> · <a href="https://lavaisland.com/englewood/pricing/">Lava Island Pricing</a> · <a href="https://www.outandaboutmom.com/">outandaboutmom.com (Bounce! 사진)</a> · <a href="https://www.franchising.com/news/20240925_altitude_trampoline_park_announces_partnership_with_intelliplay.html">Altitude · Intelliplay</a> · <a href="https://leg.colorado.gov/bills/HB25-1090">Colorado HB25-1090</a> · <a href="https://docs.google.com/spreadsheets/d/1S6wb0m6wcdxxZuyLiR8cEs4vURpU_Ukw-qAse_EzQHc/edit?usp=sharing">리서치 시트(Sky Zone · Air City · Bounce Empire)</a></p>
 
   <div class="note">
     <p><span class="tag t-danger">리스크</span> 퇴장 정산(D)은 미국 대형 시설 사례가 없고, 30분마다 130–140명이 나가는 AKP 규모에서 출구 처리 속도도 확인되지 않았다. 반대로 A처럼 느슨하게 두면 2시간 제한이 사실상 종일권이 된다. B · C는 그 중간이다.</p>
@@ -335,16 +368,16 @@ html{scroll-padding-top:64px}
 
 <section id="addon">
   <h2>공통 · 부가 과금 설계</h2>
-  <p class="lead">세 안 모두 들어가는 항목이다. 안에 따라 달라지는 부분만 표시했다.</p>
+  <p class="lead">세 안 모두 들어가는 항목이다. 안에 따라 달라지는 부분만 표시했다. 금액은 <a href="#pricing">가격 검토안</a>.</p>
   <div class="scroll"><table class="stack">
     <thead><tr><th>항목</th><th>시장 관행</th><th>안별 차이</th></tr></thead>
     <tbody>
-      <tr><td>시간 연장</td><td>현장에서 미리 추가 구매(Sky Zone, Lava). 30분 $5 사례(Desert Bloom)</td><td>주말은 세 안 공통 · 기존안 평일은 퇴장 정산 · Alt A 평일은 세션제라 연장 없음 · Alt B 평일은 무제한</td></tr>
-      <tr><td>보호자 입장</td><td>아동당 1–2명 무료 또는 $3–14.99</td><td>Alt B 평일은 체류가 길어 보호자 유료화 검토 여지</td></tr>
-      <tr><td>그립 양말</td><td>필수 착용, $3.50–4.99 현장 판매</td><td>공통. 필수 품목이면 총액 표시 대상인지 법무 확인</td></tr>
+      <tr><td>시간 연장</td><td>현장에서 미리 추가 구매(Sky Zone, Lava) · 30분 단위 사례(Desert Bloom)</td><td>주말은 세 안 공통 · 기존안 평일은 퇴장 정산 · Alt A 평일은 세션제라 연장 없음 · Alt B 평일은 무제한</td></tr>
+      <tr><td>보호자 입장</td><td>아동당 1–2명 무료 또는 유료</td><td>Alt B 평일은 체류가 길어 보호자 유료화 검토 여지</td></tr>
+      <tr><td>그립 양말</td><td>필수 착용 · 현장 판매</td><td>공통. 필수 품목이면 총액 표시 대상인지 법무 확인</td></tr>
       <tr><td>F&amp;B</td><td>대형 시설은 외부 음식 금지 + 자체 카페</td><td>Alt A 평일은 세션 3시간 30분이라 식사 시간대 포함 · Alt B 평일은 체류가 길어 식음 정책과 재입장 허용 여부가 연동</td></tr>
-      <tr><td>프리미엄 존</td><td>특정 어트랙션 별도 요금(Air City THE 360 $6.99)</td><td>공통</td></tr>
-      <tr><td>MD · 락커 · 온라인 수수료</td><td>멤버 리테일 10% 할인 · 유료 락커 · 주문당 $1.99</td><td>공통</td></tr>
+      <tr><td>프리미엄 존</td><td>특정 어트랙션 별도 요금(Air City THE 360)</td><td>공통</td></tr>
+      <tr><td>MD · 락커 · 온라인 수수료</td><td>멤버 리테일 할인 · 유료 락커 · 주문당 온라인 수수료</td><td>공통</td></tr>
     </tbody>
   </table></div>
   <p class="cap">출처: <a href="https://skyzone.com/faq">Sky Zone FAQ</a> · <a href="https://lavaisland.com/englewood/policies/">Lava Island Policies</a> · <a href="https://www.desertbloomplaycafe.com/memberships">Desert Bloom</a> · <a href="https://www.urbanair.com/colorado-aurora/">Urban Air Aurora</a> · <a href="https://aircity360.com/faq/">Air City 360 FAQ</a> · <a href="https://www.bloomplaylab.com/pricing">Bloom Play Lab</a></p>
@@ -356,10 +389,10 @@ html{scroll-padding-top:64px}
     <div class="card">
       <span class="tag t-warning">결정 필요</span>
       <label class="check"><input type="checkbox"><span>기존안 / Alt A / Alt B 선택<small>평일 예상 방문객 수와 평일 체류 시간 가정이 기준</small></span></label>
-      <label class="check"><input type="checkbox"><span>주말 개인별 시간 관리 방식<small>A 시간대 입장 · B 색 표시 + 방송 · C LED 밴드 · D 퇴장 정산 중 선택</small></span></label>
-      <label class="check"><input type="checkbox"><span>평일 가격<small>기존안 $24–30 · Alt A $28–35 · Alt B $33–41(계산) 또는 Kids Wonder처럼 평일 · 주말 같은 가격</small></span></label>
+      <label class="check"><input type="checkbox"><span>주말 개인별 시간 관리 방식<small>검토안: 인쇄 밴드 · 시간 스티커 + 방송(B). 그 밖에 A 시간대 입장 · C LED 밴드 · D 퇴장 정산</small></span></label>
+      <label class="check"><input type="checkbox"><span>평일 가격<small>업계 평균 적용 또는 Kids Wonder처럼 평일 · 주말 같은 가격 → <a href="#pricing">가격 검토안</a></small></span></label>
       <label class="check"><input type="checkbox"><span>Alt A 1부 + 2부 연결권 여부</span></label>
-      <label class="check"><input type="checkbox"><span>형제 · 회차권 할인율 · 멤버십 이용 조건<small>월 $60–70은 월 2–3회에 손익분기 → 피크 제한</small></span></label>
+      <label class="check"><input type="checkbox"><span>형제 · 회차권 할인율 · 멤버십 이용 조건<small>회원이 유리할수록 주말 · 피크 제한 필요</small></span></label>
       <label class="check"><input type="checkbox"><span>재입장 · 보호자 요금 · 외부 음식 정책</span></label>
     </div>
     <div class="card">
@@ -714,15 +747,19 @@ html{scroll-padding-top:64px}
     </tbody>
   </table></div>
 
-  <h3>이미지 레퍼런스 — 시간대별 밴드 · 스티커</h3>
-  <p class="sm">종이 밴드(색 · 시각 인쇄) → LED → 스마트 밴드 순으로 자동화된다. 옷에 붙이는 시간 스티커는 미국 놀이시설 사례를 찾지 못했다. 스티커는 입장 확인용(<a href="https://untappedcities.com/so-long-metropolitan-museum-buttons-hello-paper-tickets">The Met</a>)이나 재입장 표시(<a href="https://www.crayolaexperience.com/easton/plan-your-visit/faqs">Crayola</a>, 핸드 스탬프 · 밴드)로만 확인해, 제품(자동 만료 스티커)과 AKP 적용 예시로 대신한다.</p>
-  <div class="figs">
-    <figure><img src="img/akp_band_tyvek.jpg" alt="색이 다른 Tyvek 종이 손목밴드 여러 개" loading="lazy"><figcaption><b>색 종이 밴드 (Tyvek)</b>입장 시간대마다 색 지정 · 개당 약 $0.07<br>사례: Peppa Pig Chicago 세션별 색 밴드<p class="cap">이미지: <a href="https://www.wristbands.com/">wristbands.com (PDC)</a></p></figcaption></figure>
-    <figure><img src="img/akp_band_thermal.jpg" alt="열전사 밴드 프린터와 인쇄된 밴드" loading="lazy"><figcaption><b>시각 인쇄 밴드 (열전사)</b>입장 · 종료 시각을 밴드에 인쇄 · 개당 약 $0.16<br>POS · 키오스크 프린터로 출력 (Boca · PDC)<p class="cap">이미지: <a href="https://www.wristbands.com/">wristbands.com (PDC)</a></p></figcaption></figure>
-    <figure><img src="img/akp_band_led.jpg" alt="Sacoa Time Tracker LED 밴드와 관리 기기" loading="lazy"><figcaption><b>LED 타이머 밴드</b>밴드 안 타이머 · 남은 시간에 따라 초록 → 노랑 → 빨강<br>사례: Sacoa Time Tracker · Altitude Trampoline<p class="cap">이미지: <a href="https://sacoacard.com/access-control">sacoacard.com</a></p></figcaption></figure>
-    <figure><img src="img/akp_band_smart.jpg" alt="아이 손목에 스마트 밴드를 채우는 모습" loading="lazy"><figcaption><b>스마트 밴드 (BLE · RFID)</b>예약에 배정하면 시간 시작 · 문자로 연장 · 출입문 경보<br>사례: Intelliplay (Altitude · Slick City 등)<p class="cap">이미지: <a href="https://intelliplay.io/">intelliplay.io</a></p></figcaption></figure>
-    <figure><img src="img/akp_sticker_expire.jpg" alt="C-Line Time's Up 자동 만료 방문자 스티커 팩" loading="lazy"><figcaption><b>자동 만료 스티커 (옷 부착)</b>시간이 지나면 VOID 표시 · 옷에 붙이는 방문자 스티커<br>24시간 만료 제품 · 2시간용 · 놀이시설 사례 미확인<p class="cap">이미지: <a href="https://www.webstaurantstore.com/c-line-products-97004-3-x-2-white-red-self-expiring-adhesive-visitor-badge-pack/35597004.html">C-Line Time's Up (webstaurantstore.com)</a></p></figcaption></figure>
-    <figure><div class="mock" role="img" aria-label="AKP 입장 시간대 색 스티커 예시: 12시, 12시 30분, 13시 입장"><span style="background:var(--c7)">12:00<small>~14:00</small></span><span style="background:var(--c2)">12:30<small>~14:30</small></span><span style="background:var(--c6)">13:00<small>~15:00</small></span></div><figcaption><b>AKP 적용 예시 (목업)</b>입장 시간대 색 + 종료 시각 스티커를 보호자 · 아동 옷에 부착<br>색만 보고 퇴장 안내 · 아이가 떼거나 잃어버릴 수 있음 (추정)<p class="cap">이미지: 자체 목업</p></figcaption></figure>
+  <h3>이미지 레퍼런스 — AKP 검토안: 인쇄 밴드 · 시간 스티커</h3>
+  <p class="sm"><span class="tag t-info">검토안</span> 운영이 쉽고 소모품 부담이 적은 <b>인쇄 밴드 · 시간 스티커</b>로 입장 시간대를 표시한다. 미국 트램펄린 파크는 종료 시각을 적은 스티커를 옷(가슴 · 등)에 붙여 직원이 눈으로 확인한다(아래 사진). 운영 방식을 설명한 공식 페이지는 찾지 못했다.</p>
+  <div class="figs f4 sq">
+    <figure><img src="img/akp_band_tyvek.jpg" alt="색이 다른 Tyvek 종이 손목밴드 여러 개" loading="lazy"><figcaption><b>색 종이 밴드</b>입장 시간대마다 색 지정<br>사례: Peppa Pig Chicago 세션별 색 밴드<p class="cap">이미지: <a href="https://www.wristbands.com/">wristbands.com (PDC)</a></p></figcaption></figure>
+    <figure><img src="img/akp_band_thermal.jpg" alt="열전사 밴드 프린터와 인쇄된 밴드" loading="lazy"><figcaption><b>시각 인쇄 밴드</b>입장 · 종료 시각을 밴드에 인쇄<br>POS · 키오스크 프린터로 현장 출력<p class="cap">이미지: <a href="https://www.wristbands.com/">wristbands.com (PDC)</a></p></figcaption></figure>
+    <figure><img src="img/akp_sticker_skyzone.jpg" alt="Sky Zone에서 종료 시각 12:30 PM이 적힌 주황색 스티커를 셔츠에 붙인 아이" loading="lazy" style="object-position:center 30%"><figcaption><b>시간 스티커 — Sky Zone</b>종료 시각(12:30 PM)을 적은 스티커를 셔츠 앞에 부착<p class="cap">이미지: 제공 자료 (원본 링크 미확인)</p></figcaption></figure>
+    <figure><img src="img/akp_sticker_bounce.jpg" alt="Bounce! Trampoline Sports의 JUNIOR 6:30 Time End 스티커를 등에 붙인 아이" loading="lazy"><figcaption><b>시간 스티커 — Bounce!</b>Bounce! Trampoline Sports · "JUNIOR 6:30 Time End" 스티커를 등에 부착<p class="cap">이미지: <a href="https://www.outandaboutmom.com/">outandaboutmom.com</a></p></figcaption></figure>
+  </div>
+  <h3>AKP 적용 예시 · 자동화 밴드 (참고)</h3>
+  <div class="figs f4 sq">
+    <figure><div class="mock" role="img" aria-label="AKP 입장 시간대 색 스티커 예시: 12시, 12시 30분, 13시 입장"><span style="background:var(--c7)">12:00<small>~14:00</small></span><span style="background:var(--c2)">12:30<small>~14:30</small></span><span style="background:var(--c6)">13:00<small>~15:00</small></span></div><figcaption><b>AKP 적용 예시 (목업)</b>입장 시간대 색 + 종료 시각 스티커<br>아이가 떼거나 잃어버릴 수 있음 (추정)<p class="cap">이미지: 자체 목업</p></figcaption></figure>
+    <figure><img src="img/akp_band_led.jpg" alt="Sacoa Time Tracker LED 밴드와 관리 기기" loading="lazy"><figcaption><b>LED 타이머 밴드 · 참고</b>남은 시간에 따라 초록 → 노랑 → 빨강<p class="cap">이미지: <a href="https://sacoacard.com/access-control">sacoacard.com</a></p></figcaption></figure>
+    <figure><img src="img/akp_band_smart.jpg" alt="아이 손목에 스마트 밴드를 채우는 모습" loading="lazy"><figcaption><b>스마트 밴드 · 참고</b>자동 시작 · 문자 연장 · 출입문 리더 연동 필요<p class="cap">이미지: <a href="https://intelliplay.io/">intelliplay.io</a></p></figcaption></figure>
   </div>
 
   <h3>③ 안내 · 방송</h3>
@@ -984,7 +1021,8 @@ html{scroll-padding-top:64px}
     <li>기획안의 가격 범위, 세션 시각, 운영 흐름은 위 근거에서 도출한 제안이며 평일 · 주말 수요 데이터 없이 작성했다.</li>
     <li>면적: Kids Empire(15,000) · Air City 360(30,000–31,000) · The Bounce Place(약 10,000) · Bloom Play Lab · tumble HAUS(소규모)는 내부 확인 값이다. 공식 사이트 · 기사에서 같은 수치를 찾지 못했다. Sky Zone · SweetPlay는 디렉터리 값, Lava Island는 개장 전 보도 값이다.</li>
     <li>공급사: 가격은 공식 페이지 공개분만 적었다(ROLLER · Semnox · Sacoa · accesso · Boca는 비공개). Intelliplay 가격은 "일반적인 설치" 기준이며 실제 견적은 면적에 따라 달라진다. Candeeland · Fun In 등 스티커 사례는 원문 링크가 없어 확인하지 못했다.</li>
-    <li>자율 입퇴장 관리: 입장 시각 스티커로 체류 시간을 관리하는 미국 시설은 찾지 못했다. Chuck E. Cheese 공식 FAQ에서 일시정지 · 자정 만료는 확인했지만 "시간 종료 시 카드 작동 중지" 문구는 확인하지 못했다. Sacoa(Dezerland)는 2023년 시험 단계 보도다. LED 밴드 · 방송 자동화 비용은 공개 자료가 없다. Tacoma 시립 실내 놀이터의 혼잡 시 60분 제한 안내는 페이지 접근 차단(403)으로 확인하지 못했다.</li>
+    <li>시간 스티커: Sky Zone · Bounce! Trampoline Sports의 종료 시각 스티커는 사진(제공 자료 · outandaboutmom.com)으로만 확인했고, 운영 방식을 설명한 공식 페이지는 찾지 못했다. Sky Zone 사진은 원본 링크를 확인하지 못했다. 제공 자료에 적힌 Jump Off Indoor Trampoline Park &amp; Fun Zone은 사진 속 스티커 로고(Bounce!)와 달라 확인이 필요하다.</li>
+    <li>자율 입퇴장 관리: Chuck E. Cheese 공식 FAQ에서 일시정지 · 자정 만료는 확인했지만 "시간 종료 시 카드 작동 중지" 문구는 확인하지 못했다. Sacoa(Dezerland)는 2023년 시험 단계 보도다. LED 밴드 · 방송 자동화 비용은 공개 자료가 없다. Tacoma 시립 실내 놀이터의 혼잡 시 60분 제한 안내는 페이지 접근 차단(403)으로 확인하지 못했다.</li>
     <li>면적과 운영 유형의 관계는 22곳 표본의 구간별 집계로 본 경향이다. 통계 검정은 하지 않았고, 면적 출처가 섞여 있다(공식 · 기사 · 디렉터리 · 내부).</li>
   </ul>
   <p class="cap">출처: <a href="https://mysupport.roller.software/docs/create-your-session-pass-products">ROLLER 세션 패스 문서</a> · <a href="https://blooloop.com/technology/news/semnox-provides-cashless-debit-card-system-3-mario-land-fecs-thailand/">Blooloop (Semnox · Mario Land)</a> · <a href="https://leg.colorado.gov/bills/HB25-1090">Colorado HB25-1090</a> · <a href="https://www.clarkhill.com/news-events/news/what-is-colorados-junk-fee-ban-compliance-checklist-for-hotels-restaurants-hospitality-businesses-hb-25-1090/">Clark Hill 해설</a></p>
@@ -1005,7 +1043,7 @@ html{scroll-padding-top:64px}
       <li>운영 시스템 공급사: <a href="https://roller.software/features/capacity-management">ROLLER capacity</a> · <a href="https://www.roller.software/pricing/">ROLLER pricing</a> · <a href="https://www.roller.software/products/rfid">ROLLER RFID</a> · <a href="https://centeredgesoftware.com/products/advantage-sales-2/admissions-attractions-management/">CenterEdge Admissions</a> · <a href="https://centeredgesoftware.com/pricing/">CenterEdge pricing</a> · <a href="https://www.parafait.com/play-area-management-software/">Semnox Parafait</a> · <a href="https://semnox.com/">Semnox</a> · <a href="https://clubspeed.com/pricing/">Clubspeed pricing</a> · <a href="https://accesso.com/">accesso</a> · <a href="https://intelliplay.io/pricing/">Intelliplay pricing</a> · <a href="https://sacoacard.com/access-control">Sacoa Access Control</a> · <a href="https://www.wristbands.com/">Wristbands.com</a> · <a href="https://www.bocasystems.com/">Boca Systems</a> · <a href="https://www.controlplay.com/">Control Play</a></li>
       <li>3안 리스크 · 가격 차이 · 권종 · 멤버십(2026.12.14): <a href="https://lavaisland.com/centennial/pricing/">Lava Centennial</a> · <a href="https://lavaisland.com/tucson/pricing/">Lava Tucson</a> · <a href="https://lavaisland.com/centennial/group/">Lava 단체</a> · <a href="https://www.thebounceplace.com/">The Bounce Place</a> · <a href="https://thebounceplace.com/field-trips-group-events-lakewood/">Bounce Place 단체</a> · <a href="https://aircity360.com/">Air City 360</a> · <a href="https://www.bigairusa.com/admission/knoxville">Big Air Knoxville</a> · <a href="https://www.bigairusa.com/auburn/prices">Big Air Auburn</a> · <a href="https://www.kidswonder.net/">Kids Wonder</a> · <a href="https://tumblehaus.com/faq">tumble HAUS</a> · <a href="https://www.bloomplaylab.com/pricing">Bloom Play Lab</a> · <a href="https://thekidsdig.com/pricing/">Kids Dig</a> · <a href="https://thesandplace.com/prices/">The Sand Place</a> · <a href="https://www.skyzone.com/arvada/tickets/">Sky Zone Arvada</a> · <a href="https://www.urbanair.com/colorado-aurora/">Urban Air Aurora</a> · <a href="https://wowchildrensmuseum.org/visit-wow/membership/">WOW! 멤버십</a> · <a href="https://www.kidsempire.com/park/co-springs">Kids Empire</a> · <a href="https://www.kidsempire.com/field-trips">Kids Empire 필드트립</a></li>
       <li>형제 할인 확인(2026.12.14): <a href="https://www.tumblehaus.com/">tumble HAUS</a> · <a href="https://www.bloomplaylab.com/pricing">Bloom Play Lab</a> · <a href="https://thesandplace.com/prices/">The Sand Place</a> · <a href="https://thebounceplace.com/faq/">The Bounce Place FAQ</a> · <a href="https://www.kidsempire.com/general-admission">Kids Empire</a> · <a href="https://familydaysout.com/attractions-usa/kids-wonder">Kids Wonder (제3자 목록)</a></li>
-      <li>밴드 · 스티커 이미지: <a href="https://www.wristbands.com/">wristbands.com (PDC)</a> · <a href="https://sacoacard.com/access-control">Sacoa</a> · <a href="https://intelliplay.io/">Intelliplay</a> · <a href="https://www.webstaurantstore.com/c-line-products-97004-3-x-2-white-red-self-expiring-adhesive-visitor-badge-pack/35597004.html">C-Line Time's Up (webstaurantstore)</a></li>
+      <li>밴드 · 스티커 이미지: <a href="https://www.wristbands.com/">wristbands.com (PDC)</a> · <a href="https://sacoacard.com/access-control">Sacoa</a> · <a href="https://intelliplay.io/">Intelliplay</a> · 시간 스티커 사진: <a href="https://www.outandaboutmom.com/">outandaboutmom.com (Bounce! Trampoline Sports)</a> · Sky Zone(제공 자료, 원본 링크 미확인)</li>
   </ul>
 </section>
 
