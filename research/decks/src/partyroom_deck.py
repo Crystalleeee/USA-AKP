@@ -151,73 +151,85 @@ def hm(t):
     return f'{t // 60}:{t % 60:02d}'
 
 
-def p_timeline():
-    s = Slide()
-    header(s, 'Weekend Timeline',
-           '방마다 30분씩 늦게 시작 → 각 방은 120분 보유 + 정리 30분 후 다음 팀 · 주말 하루 14건 (S1 4 · S2 4 · S3 3 · L 3)',
-           '파사드 이벤트는 시작 +60분, 30분 이상 간격으로 하루 14회 · 겹침 0건 — 파티 담당 A · B 2명으로 소화')
-    section(s, XL, TOP, 'WEEKEND · 30분 간격', '파티룸 · 파사드 · 담당자', w=XR - XL)
+def gantt(s, top, rows, staff, facade):
     gx0, gx1 = XL + 1050000, XR
     X = lambda t: gx0 + (t - T0) * (gx1 - gx0) / (T1 - T0)
-    ay = TOP + 330000
     for hh in range(10, 21):
-        x = X(hh * 60)
-        s.text(x - 300000, ay, 600000, 220000, f'{hh}:00', sz=10, color=SUB, align='ctr', name='Hour')
-    top = ay + 260000
-    rows = [('소형 S1', [600, 750, 900, 1050]), ('소형 S2', [630, 780, 930, 1080]),
-            ('소형 S3', [660, 810, 960]), ('대형 L', [690, 840, 990])]
-    rh = 330000
-    nrows = len(rows) + 3
-    for hh in range(10, 21):                     # light hour grid
+        s.text(X(hh * 60) - 300000, top, 600000, 220000, f'{hh}:00', sz=10, color=SUB, align='ctr', name='Hour')
+    top += 260000
+    rh, bh = 330000, 230000
+    nrows = len(rows) + 1 + len(staff)
+    for hh in range(10, 21):
         s.shape(X(hh * 60), top, 6350, rh * nrows + 60000, fill='E6E6E6', name='Grid')
     y = top
-    bh = 230000
-    starts = []
     for name, st in rows:
         s.text(XL, y + 50000, 1000000, 240000, name, sz=11, bold=True, name='Room')
         for t in st:
-            starts.append(t)
             s.shape(X(t), y + 50000, X(t + 60) - X(t) - 12000, bh, fill=C1, text=hm(t), sz=10, color=WHITE, bold=True,
                     align='ctr', anchor='ctr', name='Party room')
             s.shape(X(t + 60), y + 50000, X(t + 120) - X(t + 60) - 12000, bh, fill='CFE6F7', text='플레이', sz=10,
                     color=INK, align='ctr', anchor='ctr', name='Play')
             s.shape(X(t + 120), y + 50000, X(t + 150) - X(t + 120) - 12000, bh, fill='BFBFBF', name='Cleanup')
         y += rh
-    # facade
     s.text(XL, y + 50000, 1000000, 240000, '파사드', sz=11, bold=True, name='Room')
-    for t in sorted(starts):
-        f = t + 60
+    for f in facade:
         s.shape(X(f) - 60000, y + 80000, 120000, 170000, fill=C5, geom='ellipse', name='Facade')
     y += rh
-    # staff
-    staff = [('담당 A', 600, 1140, 840, 870), ('담당 B', 690, 1230, 905, 935)]
     for name, a, b, m0, m1 in staff:
         s.text(XL, y + 50000, 1000000, 240000, name, sz=11, bold=True, name='Staff')
         s.shape(X(a), y + 50000, X(b) - X(a), bh, fill='F2F2F2', line=LINE,
                 text=f'{hm(a)}–{hm(b)}', sz=10, color=INK, align='l', anchor='ctr', inset=(60000, 0, 0, 0), name='Shift')
         s.shape(X(m0), y + 50000, X(m1) - X(m0), bh, fill=C6, name='Meal')
         y += rh
-    # legend
-    ly = y + 70000
-    lx = gx0
+    ly, lx = y + 90000, gx0
     for fill, lab, geom in [(C1, '파티룸 60분', 'rect'), ('CFE6F7', '플레이 60분 (방 보유)', 'rect'), ('BFBFBF', '정리 30분', 'rect'),
                             (C5, '파사드 (시작 +60분)', 'ellipse'), (C6, '식사 30분', 'rect')]:
         s.shape(lx, ly + 50000, 150000, 130000, fill=fill, geom=geom, name='Legend key')
         s.text(lx + 210000, ly, 1700000, 220000, lab, sz=10, color=SUB, name='Legend', wrap=False)
         lx += 1900000
-    # options strip
-    oy = 5420000
-    rule(s, XL, oy, XR - XL)
-    opts = [('불가', '15분 간격 · 주말', '15건 · 4팀이 45분 안에 몰려 쇼 · 인솔 겹침'),
-            ('권장', '30분 간격 · 주말', '14건 · 2명 · 파사드 30분 간격'),
-            ('권장', '90분 간격 · 주중', '5건 · 1명 · S1 11:00 · 17:00 / S2 12:30 · S3 14:00 · L 15:30')]
+
+
+def kpi3(s, y, items):
     cw = (XR - XL) // 3
-    for k, (kind, t, d) in enumerate(opts):
+    rule(s, XL, y, XR - XL)
+    for k, (lab, val, unit, note) in enumerate(items):
         x = XL + k * cw
-        tag2(s, x, oy + 150000, kind, w=560000)
-        s.text(x + 650000, oy + 120000, cw - 750000, 260000, t, sz=12, bold=True, name='Opt title')
-        s.text(x, oy + 440000, cw - 150000, 300000, d, sz=10, color=SUB, name='Opt desc')
-    source(s, 'Source: ' + SRC_PARTY + ' · 타임라인 계산 tools/akp_party_timeline.py(방 120분 보유 + 정리 30분, assert 검증) · 이전 안(방 60분 사용 후 정리)은 하루 17건')
+        s.text(x, y + 110000, cw - 200000, 220000, lab, sz=10, color=SUB, name='KPI label')
+        s.text(x, y + 330000, 1700000, 480000, [(val, {}), (' ' + unit, {'sz': 13, 'color': INK})], sz=26, bold=True,
+               color=C1, name='KPI', wrap=False)
+        s.text(x + 1750000, y + 400000, cw - 1950000, 420000, note, sz=10, color=SUB, name='KPI note', line_spc=105000)
+    rule(s, XL, y + 880000, XR - XL)
+
+
+def p_timeline():
+    s = Slide()
+    header(s, 'Weekend Timeline',
+           '주말은 방마다 30분씩 늦게 시작 → 각 방은 120분 보유 + 정리 30분 후 다음 팀 (방당 150분 주기)',
+           '파사드는 시작 +60분, 30분 이상 간격으로 14회 · 겹침 0건 — 15분 간격(15건)은 쇼 · 인솔이 겹쳐 2명으로 불가')
+    kpi3(s, TOP - 60000, [('하루 회전 (방당)', '3–4', '회', ['S1 · S2 4회', 'S3 · L 3회']),
+                          ('최대 예약', '14', '건', ['4실 × 30분 간격', '10:00–18:00 시작']),
+                          ('운영자', '2', '명', ['A 10:00–19:00', 'B 11:30–20:30 · PT 없음'])])
+    rows = [('소형 S1', [600, 750, 900, 1050]), ('소형 S2', [630, 780, 930, 1080]),
+            ('소형 S3', [660, 810, 960]), ('대형 L', [690, 840, 990])]
+    starts = sorted(t for _, st in rows for t in st)
+    gantt(s, TOP + 900000, rows, [('담당 A', 600, 1140, 840, 870), ('담당 B', 690, 1230, 905, 935)],
+          [t + 60 for t in starts])
+    source(s, 'Source: ' + SRC_PARTY + ' · 타임라인 계산 tools/akp_party_timeline.py(방 120분 보유 + 정리 30분, assert 검증) · 파사드 시각 = 시작 +60분(계산) · 파티 업무 A 390분 · B 380분')
+    return s
+
+
+def p_weekday():
+    s = Slide()
+    header(s, 'Weekday Timeline',
+           '주중은 90분 간격으로 시작 → 하루 최대 5건을 파티 담당 1명(B조)이 운영',
+           '방이 남으므로 정리는 다음 사용 전까지 여유 · 오전 단체 · Field Trip이 있는 날은 파티 시작을 11:00 이후로')
+    kpi3(s, TOP - 60000, [('하루 회전 (방당)', '1–2', '회', ['S1 2회', 'S2 · S3 · L 1회']),
+                          ('최대 예약', '5', '건', ['90분 간격', '11:00–17:00 시작']),
+                          ('운영자', '1', '명', ['B조 11:00–20:30', '파티 업무 275분'])])
+    rows = [('소형 S1', [660, 1020]), ('소형 S2', [750]), ('소형 S3', [840]), ('대형 L', [930])]
+    starts = sorted(t for _, st in rows for t in st)
+    gantt(s, TOP + 900000, rows, [('담당 1명', 660, 1230, 840, 870)], [t + 60 for t in starts])
+    source(s, 'Source: ' + SRC_PARTY + ' · 파사드 시각 = 시작 +60분(계산) · 근무 510분 중 파티 업무 275분')
     return s
 
 
@@ -359,7 +371,7 @@ def p_equip():
     return s
 
 
-SLIDES = {7: p_summary, 9: p_timeline, 10: p_wait, 12: p_staff, 13: p_equip}
+SLIDES = {7: p_summary, 9: p_timeline, 14: p_weekday, 10: p_wait, 12: p_staff, 13: p_equip}
 
 if __name__ == '__main__':
     for n, fn in SLIDES.items():
