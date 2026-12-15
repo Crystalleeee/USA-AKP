@@ -71,48 +71,76 @@ def pic(s, rid, x, y, w, h, descr, crop=25000):
         f'<p:spPr><a:xfrm><a:off x="{int(x)}" y="{int(y)}"/><a:ext cx="{int(w)}" cy="{int(h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>')
 
 
-# ---------------------------------------------------------------- p8  시간 표시 수단 이미지
-IMGS = [  # rid, name, line1, line2, source
-    ('rIdImg1', '색 종이 밴드', '입장 시간대별 색 · 개당 약 $0.07', '사례: Peppa Pig Chicago', 'wristbands.com'),
-    ('rIdImg2', '시각 인쇄 밴드', '입장 · 종료 시각 인쇄 · 약 $0.16', 'POS · 키오스크 프린터 출력', 'wristbands.com'),
-    ('rIdImg3', 'LED 타이머 밴드', '초록 → 노랑 → 빨강 색 변화', '사례: Sacoa · Altitude', 'sacoacard.com'),
-    ('rIdImg4', '스마트 밴드', '시간 자동 시작 · 문자 연장', '사례: Intelliplay', 'intelliplay.io'),
-    ('rIdImg5', '자동 만료 스티커', '시간 경과 시 VOID 표시 · 옷 부착', '24시간 제품 · 놀이시설 사례 미확인', 'webstaurantstore.com'),
+# ---------------------------------------------------------------- p8  시간 표시: 인쇄 밴드 · 시간 스티커 (자동화 밴드는 참고)
+def picx(s, rid, x, y, w, h, descr, l=0, r=0, t=0, b=0):
+    sid = s._id()
+    s.parts.append(
+        f'<p:pic><p:nvPicPr><p:cNvPr id="{sid}" name="Picture {sid}" descr="{escape(descr)}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr>'
+        f'<p:blipFill><a:blip r:embed="{rid}"/><a:srcRect l="{l}" t="{t}" r="{r}" b="{b}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>'
+        f'<p:spPr><a:xfrm><a:off x="{int(x)}" y="{int(y)}"/><a:ext cx="{int(w)}" cy="{int(h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>'
+        f'<a:ln w="9525"><a:solidFill><a:srgbClr val="{LINE}"/></a:solidFill></a:ln></p:spPr></p:pic>')
+
+
+BAND_SQ = dict(l=33500, r=33500)                 # 1824x600 canvas -> centre square
+CARDS = [
+    ('01', '인쇄 밴드', 'Printed Wristband', [
+        ('rIdImg1', '색 종이 밴드', 'wristbands.com', BAND_SQ),
+        ('rIdImg2', '시각 인쇄 밴드', 'wristbands.com', BAND_SQ),
+    ], ['입장 시간대별 색 구분 · 종료 시각 인쇄', 'POS · 키오스크 프린터로 현장 출력', '사례: Peppa Pig World of Play Chicago (색 밴드)']),
+    ('02', '시간 스티커', 'Time Sticker', [
+        ('rIdImg5', 'Sky Zone', '제공 자료', dict(t=10400, b=22900)),
+        ('rIdImg6', 'Bounce! Trampoline', 'outandaboutmom.com', dict(t=14000, b=11000)),
+    ], ['종료 시각을 적어 옷(가슴 · 등)에 부착', '직원이 멀리서 눈으로 확인 · 별도 장비 없음', '사례: 미국 트램펄린 파크 (Sky Zone · Bounce!)']),
 ]
 
 
 def slide8():
     s = Slide()
     header(s, 'Time Band References',
-           '입장 시간대 표시 수단 — 종이 밴드(색 · 시각 인쇄) → LED → 스마트 밴드 순으로 자동화되고 비용도 커진다',
-           '옷에 붙이는 시간 스티커는 미국 놀이시설 사례를 찾지 못해, 자동 만료 스티커 제품을 참고로 넣었다')
-    section(s, XL, TOP, 'REFERENCES', '시간대 밴드 · 스티커', w=XR - XL)
-    gap = 150000
-    tw = (XR - XL - gap * 4) // 5
-    ih = int(tw / 1.52)
-    y0 = TOP + 330000
-    for k, (rid, name, l1, l2, src) in enumerate(IMGS):
-        x = XL + k * (tw + gap)
-        pic(s, rid, x, y0, tw, ih, name)
-        ty = y0 + ih + 110000
-        s.text(x, ty, tw, 260000, name, sz=12, bold=True, name='Name')
-        s.text(x, ty + 290000, tw, 500000, [l1, l2], sz=10, color=SUB, name='Desc', line_spc=105000)
-        s.text(x, ty + 760000, tw, 220000, '이미지: ' + src, sz=10, color=C1, name='Image source')
+           'AKP 입장 시간 표시는 운영이 쉽고 소모품 부담이 적은 인쇄 밴드 · 시간 스티커로 운영 (검토안)',
+           '미국 트램펄린 파크는 종료 시각을 적은 스티커를 옷에 붙여 관리 — LED · 스마트 밴드는 장비 · 시스템이 필요해 참고만')
+    mx = 8650000                                   # main area right edge
+    section(s, XL, TOP, 'ARTE KIDS PARK PROPOSAL', '입장 시간 표시 (검토안)', w=mx - XL)
+    rule(s, XL, TOP + 300000, mx - XL)
+    cgap = 300000
+    cw = (mx - XL - cgap) // 2
+    tile, tgap = 1650000, 150000
+    for k, (n, name, en, imgs, pts) in enumerate(CARDS):
+        x = XL + k * (cw + cgap)
+        y = TOP + 400000
+        s.text(x, y, cw, 300000, [(n + '  ', {'color': C1}), (name, {})], sz=15, bold=True, name='Card title')
+        s.text(x, y + 320000, cw, 220000, en, sz=10, color=SUB, name='English')
+        iy = y + 640000
+        for j, (rid, cap, src, crop) in enumerate(imgs):
+            ix = x + j * (tile + tgap)
+            picx(s, rid, ix, iy, tile, tile, cap, **crop)
+            s.text(ix, iy + tile + 70000, tile, 230000, cap, sz=10.5, bold=True, name='Caption')
+            s.text(ix, iy + tile + 300000, tile, 220000, src, sz=10, color=C1, name='Image source')
+        by = iy + tile + 600000
+        bullets(s, x, by, cw, pts, sz=10.5, gap=pt(16))
 
-    y = 5120000
-    section(s, XL, y, 'COST LEVEL', 'AKP 조합 예시', w=XR - XL)
-    rule(s, XL, y + 300000, XR - XL)
-    cols = [
-        ('01', '저비용', ['시간대 색 밴드 · 스티커 + 30분 자동 방송', '밴드 개당 약 $0.07 · Peppa Pig Chicago 방식']),
-        ('02', '시각 인쇄', ['종료 시각 인쇄 밴드 · 스티커 (Boca 프린터)', '개당 약 $0.16 + 프린터(가격 비공개)']),
-        ('03', '자동화', ['LED · 스마트 밴드 + 출입문 리더 + 보호자 문자', '초기 $32,425+ · 월 $378+ (Intelliplay 기준)']),
-    ]
-    cw = (XR - XL) // 3
-    for k, (n, t, d) in enumerate(cols):
-        x = XL + k * cw
-        s.text(x, y + 400000, cw - 200000, 260000, [(n + '  ', {'color': C1}), (t, {})], sz=12, bold=True, name='Col title')
-        s.text(x, y + 680000, cw - 200000, 480000, d, sz=10, color=SUB, name='Col desc', line_spc=105000)
-    source(s, 'Source: wristbands.com · sacoacard.com/access-control · intelliplay.io · webstaurantstore.com (C-Line Time\'s Up) · Peppa Pig World of Play Chicago FAQ (2026.12.14 확인)')
+    # reference panel (small)
+    rx = mx + 250000
+    rw = XR - rx
+    py = TOP - 80000
+    s.shape(rx, py, rw, BOT - py, fill=PANEL_FILL, line=LINE, name='Panel')
+    s.text(rx + 200000, py + 200000, rw - 400000, 220000, 'REFERENCE ONLY', sz=10, bold=True, color=C1, name='Panel title')
+    s.text(rx + 200000, py + 420000, rw - 400000, 220000, '자동화 밴드 · 참고용', sz=10, color=SUB, name='Panel sub')
+    rule(s, rx + 200000, py + 690000, rw - 400000, color='BFBFBF')
+    refs = [('rIdImg3', 'LED 타이머 밴드', ['초록 → 노랑 → 빨강', 'sacoacard.com']),
+            ('rIdImg4', '스마트 밴드', ['자동 시작 · 문자 연장', 'intelliplay.io'])]
+    ty = py + 820000
+    small = 720000
+    for rid, name, d in refs:
+        picx(s, rid, rx + 200000, ty, small, small, name, **BAND_SQ)
+        s.text(rx + 200000 + small + 120000, ty + 40000, rw - 520000 - small, 260000, name, sz=10.5, bold=True, name='Ref name')
+        s.text(rx + 200000 + small + 120000, ty + 330000, rw - 520000 - small, 520000, d, sz=10, color=SUB,
+               name='Ref desc', line_spc=105000)
+        ty += small + 260000
+    rule(s, rx + 200000, ty, rw - 400000, color='BFBFBF')
+    s.text(rx + 200000, ty + 120000, rw - 400000, 700000,
+           ['출입문 리더 · 운영 시스템 연동이', '필요해 초기 구축 부담이 크다'], sz=10, color=SUB, name='Ref note', line_spc=105000)
+    source(s, 'Source: wristbands.com · Peppa Pig World of Play Chicago FAQ · outandaboutmom.com(Bounce! 사진) · Sky Zone 사진: 제공 자료(원본 링크 미확인) · 자동화 밴드 이미지: sacoacard.com/access-control · intelliplay.io')
     return s
 
 
