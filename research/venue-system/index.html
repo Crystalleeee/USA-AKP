@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AKP USA · 시설 통합 운영 시스템 리서치</title>
-<meta name="claude:search" content="아르떼 키즈파크 USA(콜로라도 센테니얼, 30,512sf)의 시설 통합 운영 시스템(Venue Management System) 리서치. ROLLER · Semnox · CenterEdge · Aluvii · Fever · POSBANK의 키오스크 · 예약 연동 · 웨이버 · 체크인 · 시간 관리 · 멤버십 · 파티 기능 비교, 업체별 미국 대표 어린이 시설, 콜로라도 14개 시설 예약 플랫폼 실사용 현황, 미국 FEC 운영 플로우와 티켓사 역할, 2시간 이용 종료 알림(SMS · Wallet) 비용 계산, 관리 비용 구조, 구축안 3가지, 운영 필요 항목 체크리스트와 RFP 질의를 출처와 함께 정리한 기획 보고서.">
+<meta name="claude:search" content="아르떼 키즈파크 USA의 시설 통합 운영 시스템(VMS) 검토 본문. 결론, AKP 요구 기능별 확인 결과, 미국 FEC 운영 플로우와 시스템 레이어, 티켓사(Fever) 역할과 판매 채널 구조, 구축안 3가지(Fever 통합 · 티켓사+운영 시스템 · 자체 BMS) 비교, 관리 비용 구조, 운영팀 화면 요구, 운영 필요 항목 체크리스트, 업체 RFP 질의와 미팅 순서를 출처와 함께 정리. 업체별 상세는 업체 리서치 페이지로 분리.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kfonts/line-seed-sans-kr@0.1.0/index.css">
 <style>
 /*
@@ -192,6 +192,8 @@ html{scroll-padding-top:64px}
 @media(max-width:960px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2,.calc{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.layer{grid-template-columns:minmax(0,1fr)}.vend dl{grid-template-columns:minmax(0,1fr)}.kpis .k b{font-size:26px;line-height:34px}}
 
+
+nav.toc a.ext{color:var(--c1);font-weight:700}
 </style>
 </head>
 <body>
@@ -200,40 +202,28 @@ html{scroll-padding-top:64px}
   <div class="ttl">목차</div>
   <a href="#summary">결론 · 요약</a>
   <a href="#needs">AKP 요구 기능 · 답</a>
-  <div class="grp">미국 운영 구조</div>
+  <div class="grp">운영 시스템 · 플로우</div>
   <a href="#flow">운영 플로우 · 시스템 레이어</a>
   <a href="#ticketco">티켓사 역할 · 판매 채널</a>
-  <a href="#colorado">콜로라도 실사용 현황</a>
-  <div class="grp">업체</div>
-  <a href="#vendors">주요 업체 6곳</a>
-  <a href="#refs">대표 어린이 시설</a>
-  <a href="#matrix">기능 비교표</a>
-  <div class="grp">AKP 적용</div>
-  <a href="#push">퇴장 알림 · 비용</a>
-  <a href="#cost">관리 비용 구조</a>
+  <div class="grp">구축안</div>
   <a href="#options">구축안 3가지</a>
+  <a href="#cost">관리 비용 구조</a>
   <a href="#dashboard">운영팀 화면</a>
   <a href="#checklist">운영 필요 항목 전체</a>
   <a href="#rfp">RFP 질의 · 미팅 순서</a>
   <div class="grp">참고</div>
   <a href="#limits">한계 · 미확인</a>
   <a href="#sources">출처</a>
+  <div class="grp">다른 페이지</div>
+  <a class="ext" href="vendors.html">업체 리서치 →</a>
 </nav>
 <main>
-
 <section class="first" id="summary">
   <span class="tag pill t-info">Arte Kids Park USA</span> <span class="tag pill">운영 시스템</span> <span class="tag t-warning">검토</span>
   <p class="meta" style="margin-top:var(--s4)">VENUE MANAGEMENT SYSTEM</p>
   <h1 class="display">시설 통합 운영 시스템 리서치</h1>
   <p class="lead">미국 어린이 체험시설 및 FEC의 운영 시스템 구축 사례를 바탕으로,<br>티켓 판매·예약 연동·입장 키오스크·현장 운영 관리의 통합 구축 방향 검토</p>
   <p class="meta">2026.12.17 · 면적 30,512 sf · 쾌적 수용 520–560명 · 체험 2시간 기준 · 근거: 업체 공식 페이지 · 지원 문서 · 기사 · 콜로라도 14개 시설 예약 링크 확인</p>
-
-  <div class="kpis">
-    <div class="k"><span>ROLLER</span><b>3,500+</b><small>시설 · 본사 Austin, TX</small></div>
-    <div class="k"><span>Semnox</span><b>500+</b><small>Chuck E. Cheese 미국 직영점 도입</small></div>
-    <div class="k"><span>CenterEdge</span><b>~1,000</b><small>시설 · 자사 가이드 (발행일 없음)</small></div>
-    <div class="k"><span>콜로라도 14곳</span><b>7종</b><small>외부 예약 · 웨이버 시스템 + 자체 구축</small></div>
-  </div>
 
   <div class="cards two">
     <div class="card">
@@ -249,7 +239,7 @@ html{scroll-padding-top:64px}
       <span class="tag t-success">추천</span>
       <h4>우선 미팅: ROLLER · Semnox · Fever</h4>
       <ul class="in">
-        <li><b>ROLLER</b> — 키즈 시설 사례가 가장 많이 확인됨(We Rock the Spectrum 약 200지점), 콜로라도에서도 사용, 세션별 밴드 색 자동 지정</li>
+        <li><b>ROLLER</b> — 키즈 시설 사례가 가장 많이 확인됨, 세션별 밴드 색 자동 지정</li>
         <li><b>Semnox</b> — 입장 시각부터 시간 측정, 초과 요금 자동 부과 (2시간권에 가장 가까움)</li>
         <li><b>Fever</b> — 티켓 판매 + 현장 운영을 함께 맡길 수 있는 범위 확인</li>
       </ul>
@@ -257,12 +247,11 @@ html{scroll-padding-top:64px}
   </div>
 
   <div class="note">
-    <span class="tag t-warning">핵심 확인</span>
-    <p><b>"입장 시각 + 120분" 종료 알림을 고객 휴대폰으로 보내는 기본 기능은 어느 업체에서도 공개 자료로 확인되지 않았습니다.</b> SMS 발송 수단은 있습니다. 직접 연결하면 1건당 약 $0.012–0.013(Twilio), ROLLER 자체 SMS는 $0.05입니다. 남은 확인은 체크인 시각을 외부로 넘겨주는 연동 지점(API · 웹훅)이 있는지이며, RFP 필수 질의입니다.</p>
+    <span class="tag">시간 관리</span>
+    <p>2시간 이용 관리는 <b>QR 체크인으로 입장 시각을 기록</b>하고, 종료 시각 스티커 · 세션 색 밴드 + 장내 방송으로 안내하는 것이 기본입니다. 휴대폰 알림은 필요 시 추가하는 선택 옵션입니다.</p>
   </div>
-  <p class="cap">출처: <a href="https://www.roller.software/company-facts">ROLLER Company Facts</a> · <a href="https://www.replaymag.com/?p=13272">RePlay — CEC · Semnox (2020.01)</a> · <a href="https://centeredgesoftware.com/wp-content/uploads/CenterEdge-Product-Guide.pdf">CenterEdge Product Guide</a> · <a href="https://www.twilio.com/en-us/sms/pricing/us">Twilio US SMS 가격</a> · <a href="https://mysupport.roller.software/docs/text-sms-fees">ROLLER Text/SMS fees</a></p>
+  <p class="cap">업체별 상세 리서치(업체 6곳 · 대표 시설 · 기능 비교 · 콜로라도 실사용)는 <a href="vendors.html">업체 리서치 페이지</a>에 따로 정리했습니다. 출처: <a href="https://www.roller.software/company-facts">ROLLER Company Facts</a> · <a href="https://www.replaymag.com/?p=13272">RePlay — CEC · Semnox (2020.01)</a> · <a href="https://centeredgesoftware.com/wp-content/uploads/CenterEdge-Product-Guide.pdf">CenterEdge Product Guide</a></p>
 </section>
-
 <section id="needs">
   <h2>AKP 요구 기능 — 확인된 답</h2>
   <p class="lead">요청 항목별로 공개 자료에서 확인된 것과 업체에 물어야 할 것을 나눴습니다.</p>
@@ -272,13 +261,12 @@ html{scroll-padding-top:64px}
       <tr><th data-l="요구">입장 키오스크</th><td data-l="확인">ROLLER · CenterEdge · Semnox · Aluvii · Fever 모두 셀프 키오스크 제공. CenterEdge는 체크인 · 구매 · 본인 확인 · 결제, Aluvii는 온라인 구매 티켓 바코드 스캔 후 출력 문서 공개</td><td data-l="판단"><span class="tag t-success">가능</span><small style="display:block;font-size:13px;color:var(--ink-sub);margin-top:4px">하드웨어는 별도 구매 (ROLLER "Hardware not included")</small></td></tr>
       <tr><th data-l="요구">예약 관리 연동</th><td data-l="확인">ROLLER: Viator · GetYourGuide · Klook · Tiqets · Groupon · Google Things to do 연동 (OTA는 Advanced Channel Management 추가 상품). Fever: OTA · 리셀러 판매를 한 재고로 통합한다고 공개</td><td data-l="판단"><span class="tag t-warning">확인 필요</span><small style="display:block;font-size:13px;color:var(--ink-sub);margin-top:4px">Fever ↔ ROLLER 직접 연동은 목록에 없음</small></td></tr>
       <tr><th data-l="요구">운영팀 확인 · 컨트롤</th><td data-l="확인">ROLLER 출석 지표 = 체크인(티켓 사용 처리) 누적. Fever는 실시간 입장 · 재입장 · 구역 점유 대시보드 공개. Semnox는 턴스타일 통과부터 타이머 시작</td><td data-l="판단"><span class="tag t-warning">부분 확인</span><small style="display:block;font-size:13px;color:var(--ink-sub);margin-top:4px">현재 체류 인원은 퇴장 기록이 있어야 정확</small></td></tr>
-      <tr><th data-l="요구">퇴장 시간 푸시 (저비용)</th><td data-l="확인">Semnox: 밴드 색 변화 · 진동, 직원 알림. ROLLER: SMS는 API로 외부 업체 연결 안내. Google Wallet: 티켓당 24시간 3회 푸시</td><td data-l="판단"><span class="tag t-warning">연동 개발</span><small style="display:block;font-size:13px;color:var(--ink-sub);margin-top:4px">SMS 직접 발송 시 건당 약 $0.012–0.013</small></td></tr>
-      <tr><th data-l="요구">효율적 관리 비용</th><td data-l="확인">구독료는 전 업체 비공개(견적). ROLLER는 기기 수 한도(Lite 2 · Pro 6 · Premium 10), 추가 기기 과금. 결제 수수료 · SMS는 사용량 별도</td><td data-l="판단"><span class="tag">견적 필요</span></td></tr>
+      <tr><th data-l="요구">퇴장 시간 안내</th><td data-l="확인">기본은 종료 시각 스티커 · 세션 색 밴드 + 방송. Semnox는 밴드 색 변화 · 진동, ROLLER는 세션별 밴드 색 자동 지정</td><td data-l="판단"><span class="tag t-success">가능</span><small style="display:block;font-size:13px;color:var(--ink-sub);margin-top:4px">휴대폰 알림은 선택 옵션 (외부 연동)</small></td></tr>
+      <tr><th data-l="요구">효율적 관리 비용</th><td data-l="확인">구독료는 전 업체 비공개(견적). ROLLER는 기기 수 한도(Lite 2 · Pro 6 · Premium 10), 추가 기기 과금. 결제 수수료는 사용량 별도</td><td data-l="판단"><span class="tag">견적 필요</span></td></tr>
     </tbody>
   </table></div>
-  <p class="cap">출처: <a href="https://centeredgesoftware.com/products/hardware-add-ons/kiosk/">CenterEdge Advantage Kiosk</a> · <a href="https://support.aluvii.com/hc/en-us/articles/5903687853197-Print-Previously-Purchased-Tickets-from-Kiosk">Aluvii 키오스크 사전 구매 티켓 출력</a> · <a href="https://www.roller.software/pricing/">ROLLER Pricing</a> · <a href="https://www.roller.software/features/channel-management">ROLLER Channel Management</a> · <a href="https://business.feverup.com/industries/amusement-theme-parks-software">Fever — 테마·어뮤즈먼트 파크</a> · <a href="https://mysupport.roller.software/docs/attendance-report">ROLLER Attendance report</a> · <a href="https://parafait.com/the-only-soft-play-center-software-with-inbuilt-automated-time-tracking-and-overdue-billing/">Semnox 시간 측정 · 초과 과금</a> · <a href="https://www.roller.software/blog/should-you-be-texting-your-guests">ROLLER SMS 안내</a> · <a href="https://developers.google.com/wallet/tickets/events/use-cases/trigger-push-notifications">Google Wallet 푸시 규칙</a></p>
+  <p class="cap">출처: <a href="https://centeredgesoftware.com/products/hardware-add-ons/kiosk/">CenterEdge Advantage Kiosk</a> · <a href="https://support.aluvii.com/hc/en-us/articles/5903687853197-Print-Previously-Purchased-Tickets-from-Kiosk">Aluvii 키오스크 사전 구매 티켓 출력</a> · <a href="https://www.roller.software/pricing/">ROLLER Pricing</a> · <a href="https://www.roller.software/features/channel-management">ROLLER Channel Management</a> · <a href="https://business.feverup.com/industries/amusement-theme-parks-software">Fever — 테마·어뮤즈먼트 파크</a> · <a href="https://mysupport.roller.software/docs/attendance-report">ROLLER Attendance report</a> · <a href="https://parafait.com/the-only-soft-play-center-software-with-inbuilt-automated-time-tracking-and-overdue-billing/">Semnox 시간 측정 · 초과 과금</a> · <a href="https://roller.software/blog/wristbands">ROLLER 세션별 밴드 색</a></p>
 </section>
-
 <section id="flow">
   <h2>미국 FEC 운영 플로우</h2>
   <p class="lead">상용 시스템의 기술 문서와 구축 사례를 종합해 재구성한 일반 흐름입니다. 모든 시설이 같은 절차를 쓰지는 않습니다.</p>
@@ -296,11 +284,10 @@ html{scroll-padding-top:64px}
   <div class="layer"><div class="lb">판매 채널<span>고객 접점</span></div><div class="bx"><span class="chip on">자사 예약 페이지</span><span class="chip">Fever</span><span class="chip">Viator · GetYourGuide</span><span class="chip">Klook · Tiqets</span><span class="chip">Groupon</span><span class="chip">Google Things to do</span></div></div>
   <div class="layer"><div class="lb">운영 시스템 (VMS)<span>기준 데이터</span></div><div class="bx"><span class="chip on">예약 · 재고</span><span class="chip on">웨이버</span><span class="chip on">체크인</span><span class="chip">멤버십</span><span class="chip">파티룸</span><span class="chip">POS · F&amp;B</span><span class="chip">리포트</span></div></div>
   <div class="layer"><div class="lb">현장 장비<span>하드웨어</span></div><div class="bx"><span class="chip">키오스크</span><span class="chip">QR 스캐너</span><span class="chip">스티커 · 밴드 프린터</span><span class="chip">POS 단말</span><span class="chip">카드 결제기</span><span class="chip">(선택) 게이트</span></div></div>
-  <div class="layer"><div class="lb">고객 메시지<span>알림</span></div><div class="bx"><span class="chip">이메일 확인서</span><span class="chip">SMS (외부 연결)</span><span class="chip">Wallet 패스</span><span class="chip">장내 방송</span></div></div>
+  <div class="layer"><div class="lb">고객 메시지<span>알림</span></div><div class="bx"><span class="chip">이메일 확인서</span><span class="chip">장내 방송</span><span class="chip">(선택) 문자 알림</span></div></div>
   <div class="layer"><div class="lb">결제 · 회계<span>정산</span></div><div class="bx"><span class="chip">결제 대행 (VMS 통합 결제)</span><span class="chip">회계 연동</span><span class="chip">OTA 정산</span></div></div>
   <p class="cap">파란색 칩 = AKP가 데이터 권한을 반드시 가져야 하는 영역 (작성자 판단).</p>
 </section>
-
 <section id="ticketco">
   <h2>티켓사 역할 — 미국에서는 어떻게 나누나</h2>
   <p class="lead">확인된 공개 자료 기준으로 세 가지 방식이 보입니다.</p>
@@ -318,218 +305,6 @@ html{scroll-padding-top:64px}
   </div>
   <p class="cap">출처: <a href="https://www.roller.software/features/channel-management">ROLLER Channel Management</a> · <a href="https://getyourguide.supply/join/how-much-does-getyourguide-charge">GetYourGuide — 공급사 수수료</a> · <a href="https://business.feverup.com/industries/amusement-theme-parks-software">Fever — 테마·어뮤즈먼트 파크</a> · <a href="https://business.feverup.com/industries/museum-ticketing-software/">Fever — 박물관 티켓팅</a> · <a href="https://feverup.com/m/271881">Fever — Bounce Empire</a> · <a href="https://feverup.com/m/397289">Fever — Bounce Empire 이벤트</a></p>
 </section>
-
-<section id="colorado">
-  <h2>콜로라도 실사용 현황 — 14곳 예약 링크 확인</h2>
-  <p class="lead">각 시설 홈페이지의 예약 · 웨이버 버튼이 연결되는 도메인으로 확인했습니다 (2026.12.17). 한 플랫폼이 우세하지 않고 7종으로 나뉩니다.</p>
-  <div class="scroll"><table class="stack">
-    <thead><tr><th>시설</th><th>예약 · 티켓</th><th>웨이버</th><th>근거 링크</th></tr></thead>
-    <tbody>
-      <tr><th data-l="시설">Air City 360 (Colorado Springs)</th><td data-l="예약"><b>ROLLER</b></td><td data-l="웨이버">ROLLER</td><td data-l="근거"><a href="https://ecom.roller.app/aircity360/coloradosprings/en-us/home">ecom.roller.app</a></td></tr>
-      <tr><th data-l="시설">Sky Zone Arvada</th><td data-l="예약">자체 (skyzone.com)</td><td data-l="웨이버"><b>ROLLER</b></td><td data-l="근거"><a href="https://waiver.haveablast.roller.app/skyzonearvadaco/waiver/">waiver.roller.app</a></td></tr>
-      <tr><th data-l="시설">The Bounce Place (Lakewood)</th><td data-l="예약"><b>Aluvii</b></td><td data-l="웨이버">자체 페이지</td><td data-l="근거"><a href="https://tbpmills.aluvii.com/event?category-id=1">aluvii.com</a></td></tr>
-      <tr><th data-l="시설">The Kids Dig (Littleton)</th><td data-l="예약"><b>Party Center Software</b></td><td data-l="웨이버">Party Center Software</td><td data-l="근거"><a href="https://thekidsdig.pcsparty.com/sign/">pcsparty.com</a></td></tr>
-      <tr><th data-l="시설">tumble HAUS (Denver)</th><td data-l="예약"><b>WellnessLiving</b></td><td data-l="웨이버">—</td><td data-l="근거"><a href="https://www.wellnessliving.com/schedule/tumblehaus">wellnessliving.com</a></td></tr>
-      <tr><th data-l="시설">Lava Island Centennial</th><td data-l="예약">미확인</td><td data-l="웨이버"><b>WaiverFile</b></td><td data-l="근거"><a href="https://lavaisland.com/centennial/pricing/">가격 페이지</a></td></tr>
-      <tr><th data-l="시설">The Sand Place (Aurora)</th><td data-l="예약"><b>Omni-Play</b> (POS)</td><td data-l="웨이버">—</td><td data-l="근거"><a href="https://thesandplace.com/prices/">가격 페이지 하단 표기</a></td></tr>
-      <tr><th data-l="시설">Pikes Peak Children's Museum</th><td data-l="예약"><b>Zeffy</b></td><td data-l="웨이버">—</td><td data-l="근거"><a href="https://www.zeffy.com/en-US/ticketing/in-school-field-trips">zeffy.com</a></td></tr>
-      <tr><th data-l="시설">Meow Wolf Denver</th><td data-l="예약">자체 (tickets.meowwolf.com)</td><td data-l="웨이버">—</td><td data-l="근거"><a href="https://meowwolf.com/visit/denver/tickets">티켓 페이지</a></td></tr>
-      <tr><th data-l="시설">Main Event Highlands Ranch</th><td data-l="예약">자체 (mainevent.com)</td><td data-l="웨이버">—</td><td data-l="근거"><a href="https://www.mainevent.com/book/activities">예약 페이지</a></td></tr>
-      <tr><th data-l="시설">Activate (Aurora)</th><td data-l="예약">미확인</td><td data-l="웨이버">자체 페이지</td><td data-l="근거"><a href="https://playactivate.com/waiver">웨이버 페이지</a></td></tr>
-      <tr><th data-l="시설">Bounce Empire · Children's Museum of Denver · Urban Air</th><td data-l="예약">미확인</td><td data-l="웨이버">—</td><td data-l="근거">사이트 응답 없음 · 404</td></tr>
-    </tbody>
-  </table></div>
-  <div class="cards two">
-    <div class="card"><span class="tag t-info">해석</span><h4>고객이 아는 것은 시설 브랜드</h4><p>예약 화면은 대부분 시설 이름으로 표시되고, 체인(Sky Zone · Main Event · Meow Wolf)은 자체 예약 페이지를 씁니다. "고객에게 익숙한 플랫폼"은 특정 업체보다 <b>모바일 QR · 이메일 확인서 · 온라인 웨이버라는 경험</b>에 가깝습니다.</p></div>
-    <div class="card"><span class="tag t-success">시사점</span><h4>ROLLER가 가장 자주 보임 (2/14)</h4><p>확인된 곳 중 ROLLER만 두 시설에서 쓰입니다(Air City 360 예약 · 웨이버, Sky Zone Arvada 웨이버). 표본이 작아 시장 점유율로 읽으면 안 됩니다.</p></div>
-  </div>
-</section>
-
-<section id="vendors">
-  <h2>주요 업체 6곳</h2>
-  <p class="lead">공식 페이지 · 지원 문서에서 확인한 내용만 적었습니다. 수치는 업체 발표입니다.</p>
-  <div class="grid2">
-    <div class="card vend">
-      <span class="tag t-success">1순위</span>
-      <h4>ROLLER <span class="tag pill">클라우드 VMS</span></h4>
-      <dl>
-        <dt>규모</dt><dd>3,500+ 시설, 직원 300+, 본사 Austin, TX</dd>
-        <dt>키즈 기능</dt><dd>세션 시간대별 밴드 색 자동 지정(Pro 이상), 파티 예약, 예약 중 웨이버, 모바일 체크인</dd>
-        <dt>키오스크</dt><dd>티켓 · 추가 상품 구매, 웨이버 서명. 하드웨어 미포함</dd>
-        <dt>요금제</dt><dd>Lite · Pro · Premium · Enterprise, 금액 비공개. 기기 한도 2 · 6 · 10 · 무제한</dd>
-        <dt>SMS</dt><dd>미국 $0.05/건 (결제 링크 · 웨이버 요청 · 로그인 코드). 마케팅 SMS는 API로 외부 업체 연결 안내</dd>
-        <dt>확인 필요</dt><dd>Fever 연동, 입장 시각 기준 종료 알림, 퇴장 집계</dd>
-      </dl>
-      <p class="cap"><a href="https://www.roller.software/company-facts">Company Facts</a> · <a href="https://roller.software/blog/wristbands">Wristbands</a> · <a href="https://www.roller.software/features/self-serve-kiosk/">Kiosk</a> · <a href="https://www.roller.software/pricing/">Pricing</a> · <a href="https://mysupport.roller.software/docs/text-sms-fees">SMS fees</a></p>
-    </div>
-    <div class="card vend">
-      <span class="tag t-success">2순위</span>
-      <h4>Semnox (Parafait) <span class="tag pill">VMS + RFID · 키오스크</span></h4>
-      <dl>
-        <dt>규모</dt><dd>3,000+ 사이트 · 65+개국, 플레이 시설 300+. 미국 사무소 Farmers Branch, TX</dd>
-        <dt>키즈 기능</dt><dd>턴스타일 통과 시 타이머 시작, 초과 시 자동 과금, 밴드 색 변화 · 진동으로 종료 예고, 같은 밴드로 재입장</dd>
-        <dt>운영</dt><dd>직원용 앱에 초과 세션 즉시 알림, 24/7 지원</dd>
-        <dt>부모 알림</dt><dd>SMS · 앱 알림은 공개 자료에 없음</dd>
-        <dt>확인 필요</dt><dd>게이트 없이 스티커 방식 운영 가능 여부, 미국 내 설치 · A/S</dd>
-      </dl>
-      <p class="cap"><a href="https://parafait.com/the-only-soft-play-center-software-with-inbuilt-automated-time-tracking-and-overdue-billing/">시간 측정 · 초과 과금</a> · <a href="https://parafait.com/industry/indoor-playground-software.html">Indoor Playground</a> · <a href="https://www.semnox.com/contact-us">Contact</a></p>
-    </div>
-    <div class="card vend">
-      <span class="tag t-info">3순위</span>
-      <h4>CenterEdge <span class="tag pill">미국 FEC 전문</span></h4>
-      <dl>
-        <dt>규모</dt><dd>약 1,000개 시설 (자사 가이드, 발행일 없음). 우편 주소 Roxboro, NC</dd>
-        <dt>키오스크</dt><dd>체크인 · 구매 · 본인 확인(얼굴 인식으로 웨이버 확인, 운전면허 스캔) · 결제</dd>
-        <dt>입장 관리</dt><dd>수용 인원 설정, 시간 · 기간을 정한 시간제 입장, 키오스크 · 온라인 · 모바일 웨이버</dd>
-        <dt>메시지</dt><dd>텍스트 · 이메일 알림은 직원용. 고객 SMS는 파트너(Gleantap) 연동</dd>
-      </dl>
-      <p class="cap"><a href="https://centeredgesoftware.com/products/hardware-add-ons/kiosk/">Kiosk</a> · <a href="https://centeredgesoftware.com/products/advantage-sales-2/admissions-attractions-management/">Admissions</a> · <a href="https://centeredgesoftware.com/products/advantage-console/messaging-notifications/">Notifications</a> · <a href="https://gleantap.com/industries/family-entertainment/">Gleantap</a></p>
-    </div>
-    <div class="card vend">
-      <span class="tag t-info">비교</span>
-      <h4>Fever <span class="tag pill">티켓 유통 + 현장 운영</span></h4>
-      <dl>
-        <dt>현장</dt><dd>박스오피스 · F&amp;B · 리테일 POS, 셀프 키오스크(출력 · 결제 · 검표)</dd>
-        <dt>입장</dt><dd>QR · NFC 밴드 · 턴스타일 검표, 권종 · 구역 · 세션별 입장 규칙</dd>
-        <dt>현황</dt><dd>실시간 입장 · 재입장 · 구역 점유 대시보드</dd>
-        <dt>상품</dt><dd>시즌패스 · 일일권 · 시간대 티켓, 멤버십 · 기프트카드</dd>
-        <dt>비용</dt><dd>수수료 비공개 (3자 추정 15–30%, 근거 미확인)</dd>
-      </dl>
-      <p class="cap"><a href="https://business.feverup.com/industries/amusement-theme-parks-software">Theme Parks</a> · <a href="https://business.feverup.com/industries/museum-ticketing-software/">Museums</a> · <a href="https://www.sharetribe.com/create/how-to-build-website-like-fever/">3자 추정</a></p>
-    </div>
-    <div class="card vend">
-      <span class="tag">참고</span>
-      <h4>Aluvii <span class="tag pill">웹 기반 VMS</span></h4>
-      <dl>
-        <dt>키오스크</dt><dd>온라인 구매 PDF 티켓의 바코드를 스캔하면 실물 티켓 출력 (공식 지원 문서)</dd>
-        <dt>기능</dt><dd>웨이버, 수용 인원 · 방문 기록, 멤버십, 파티 예약, POS, 직원 근태</dd>
-        <dt>SMS</dt><dd>페이지 안에서 "자동 SMS 마케팅"과 "SMS 곧 제공"이 함께 적혀 불일치</dd>
-        <dt>콜로라도</dt><dd>The Bounce Place(Lakewood) 사용</dd>
-      </dl>
-      <p class="cap"><a href="https://support.aluvii.com/hc/en-us/articles/5903687853197-Print-Previously-Purchased-Tickets-from-Kiosk">Kiosk 지원 문서</a> · <a href="https://aluvii.com/industry-solutions/indoor-playground-software">Indoor Playground</a></p>
-    </div>
-    <div class="card vend">
-      <span class="tag">하드웨어</span>
-      <h4>POSBANK <span class="tag pill">키오스크 · POS 제조</span></h4>
-      <dl>
-        <dt>성격</dt><dd>운영 시스템사가 아닌 하드웨어 제조사. 본사 서울, 80개국 200+ 고객사</dd>
-        <dt>미국 지원</dt><dd>미국 사이트 FAQ와 기술 문의 접수 운영. 미국 사무소 위치 · 콜로라도 방문 A/S는 미확인</dd>
-        <dt>역할</dt><dd>AKP 디자인 키오스크 제작 시 하드웨어 파트너 후보. 운영 소프트웨어는 별도</dd>
-      </dl>
-      <p class="cap"><a href="https://posbank.com/usa/support/faq.php">POSBANK USA FAQ</a> · <a href="https://posbank.com/company/overview.php">Company Overview</a></p>
-    </div>
-  </div>
-  <div class="note">
-    <span class="tag">제외</span>
-    <p><b>Sacoa · Embed · Intercard</b>는 아케이드 게임 카드 결제(캐시리스)가 중심입니다. AKP에 아케이드가 없으면 우선순위가 낮습니다. Sacoa는 트램펄린 · 소프트플레이용 출입 관리와 온라인 웨이버도 제공한다고 밝히고 있습니다.</p>
-    <p class="cap"><a href="https://www.sacoacard.com/">Sacoa</a> · <a href="https://bmileisure.com/sacoa-vs-embed-vs-semnox-vs-intercard/">bmi leisure — 캐시리스 비교</a></p>
-  </div>
-</section>
-
-<section id="refs">
-  <h2>업체별 대표 어린이 · 가족 시설 (미국)</h2>
-  <div class="scroll"><table class="stack">
-    <thead><tr><th>업체</th><th>시설</th><th>규모 · 내용</th><th>출처</th></tr></thead>
-    <tbody>
-      <tr><th data-l="업체">ROLLER</th><td data-l="시설"><b>We Rock the Spectrum</b><br>인클루시브 키즈짐</td><td data-l="내용">미국 34개 주 약 200개 지점, 120+ 지점 6개월 내 전환. 온라인 예약 3% → 40%+, 예약 중 웨이버 · 모바일 체크인</td><td data-l="출처"><a href="https://www.roller.software/blog/we-rock-the-spectrum">ROLLER 사례</a></td></tr>
-      <tr><th data-l="업체">ROLLER</th><td data-l="시설"><b>Slick City Action Park</b><br>실내 슬라이드 파크</td><td data-l="내용">미국 40+ 지점 프랜차이즈. 창업자 "기술 없이는 실패" 발언</td><td data-l="출처"><a href="https://www.roller.software/blog/scaling-success-slick-city-webinar">ROLLER 웨비나</a></td></tr>
-      <tr><th data-l="업체">ROLLER</th><td data-l="시설"><b>Amp Up Action Park</b><br>St. Louis, MO</td><td data-l="내용">50,000 sf. 온라인 파티 예약 30% → 75%, 수용 인원 관리 · 웨이버 · Intercard 카드 연동</td><td data-l="출처"><a href="https://www.roller.software/blog/case-study-amp-up-action-park">ROLLER 사례</a></td></tr>
-      <tr><th data-l="업체">ROLLER</th><td data-l="시설"><b>Airborne Trampoline Park</b><br>Utah</td><td data-l="내용">지점당 40,000 sf 이상, F&amp;B가 매출의 20–25%</td><td data-l="출처"><a href="https://roller.software/blog/airborne-trampoline-park">ROLLER 사례</a></td></tr>
-      <tr><th data-l="업체">Semnox</th><td data-l="시설"><b>Chuck E. Cheese</b></td><td data-l="내용">RFID Play Pass, 미국 직영 500+ 매장 (2014 테스트 → 2020 전 매장)</td><td data-l="출처"><a href="https://www.replaymag.com/?p=13272">RePlay</a></td></tr>
-      <tr><th data-l="업체">Semnox</th><td data-l="시설"><b>Splash Shack</b><br>Texas</td><td data-l="내용">Parafait POS · RFID 밴드 · 수용 인원 관리 모듈로 체크인 · 체크아웃</td><td data-l="출처"><a href="https://www.inparkmagazine.com/semnox-splash-shack/">InPark</a></td></tr>
-      <tr><th data-l="업체">Semnox</th><td data-l="시설"><b>Funrise</b><br>Utah</td><td data-l="내용">Semnox 플레이그라운드 페이지에 미국 고객으로 표시. 사례 페이지 본문은 다른 시설(GameTime) 내용 → <b>확인 필요</b></td><td data-l="출처"><a href="https://parafait.com/industry/indoor-playground-software.html">Semnox</a></td></tr>
-      <tr><th data-l="업체">CenterEdge</th><td data-l="시설"><b>Sky Zone</b></td><td data-l="내용">위키백과 고객 목록에 기재 (2차 출처). Sky Zone Arvada 웨이버는 현재 ROLLER</td><td data-l="출처"><a href="https://en.wikipedia.org/wiki/CenterEdge_Software">Wikipedia</a></td></tr>
-      <tr><th data-l="업체">Fever</th><td data-l="시설"><b>Bounce Empire</b><br>Lafayette, CO</td><td data-l="내용">50,000 sf · 50+ 어트랙션. Fever 판매 페이지는 테마 · 이벤트 나이트 위주</td><td data-l="출처"><a href="https://feverup.com/m/271881">Fever</a></td></tr>
-      <tr><th data-l="업체">Appetize</th><td data-l="시설"><b>Urban Air Adventure Park</b></td><td data-l="내용">북미 100+ 지점 주문 · 결제 POS, 하드웨어 · 소프트웨어 월 구독 (2020 발표)</td><td data-l="출처"><a href="https://www.vendingtimes.com/news/urban-air-picks-appetize-for-ordering-and-payment-in-north-america/">Vending Times</a></td></tr>
-      <tr><th data-l="업체">Blackbaud Altru</th><td data-l="시설"><b>Qubein Children's Museum</b><br>North Carolina</td><td data-l="내용">개관 때 도입. 다른 어린이 박물관 추천으로 선택, 티켓 · 멤버십 · 기부 통합</td><td data-l="출처"><a href="https://www.blackbaud.com/customer-stories/qubein-children-s-museum">Blackbaud</a></td></tr>
-    </tbody>
-  </table></div>
-  <p class="cap">어린이 박물관은 Altru · Doubleknot · ACME · Tessitura 같은 박물관 전용 시스템(기부 · 회원 중심)을 주로 씁니다. AKP처럼 시간제 · 파티룸 · F&amp;B가 있는 시설은 FEC용 VMS가 더 맞습니다. <a href="https://www.doubleknot.com/childrens-museum-software">Doubleknot</a> · <a href="https://www.acmeticketing.com/?p=3009">ACME</a></p>
-</section>
-
-<section id="matrix">
-  <h2>기능 비교표</h2>
-  <p class="lead">공개 자료 기준입니다. ○ 공식 확인 · △ 일부 확인 또는 연동 필요 · — 자료 없음</p>
-  <div class="scroll"><table class="mx">
-    <thead><tr><th>기능</th><th>ROLLER</th><th>Semnox</th><th>CenterEdge</th><th>Aluvii</th><th>Fever</th></tr></thead>
-    <tbody>
-      <tr><th>셀프 키오스크 (현장 구매)</th><td><span class="mk o">○</span></td><td><span class="mk o">○</span></td><td><span class="mk o">○</span></td><td><span class="mk o">○</span></td><td><span class="mk o">○</span></td></tr>
-      <tr><th>사전 예약 키오스크 체크인 · 발권</th><td><span class="mk t">△</span></td><td><span class="mk o">○</span><small>태블릿</small></td><td><span class="mk o">○</span></td><td><span class="mk o">○</span></td><td><span class="mk o">○</span></td></tr>
-      <tr><th>전자 웨이버</th><td><span class="mk o">○</span></td><td><span class="mk o">○</span></td><td><span class="mk o">○</span></td><td><span class="mk o">○</span></td><td><span class="mk x">—</span></td></tr>
-      <tr><th>시간대 · 수용 인원 관리</th><td><span class="mk o">○</span></td><td><span class="mk o">○</span></td><td><span class="mk o">○</span></td><td><span class="mk o">○</span></td><td><span class="mk o">○</span></td></tr>
-      <tr><th>세션별 밴드 · 스티커 구분</th><td><span class="mk o">○</span><small>밴드 색 자동</small></td><td><span class="mk o">○</span><small>RFID 밴드</small></td><td><span class="mk t">△</span></td><td><span class="mk t">△</span></td><td><span class="mk t">△</span></td></tr>
-      <tr><th>입장 시각 기준 시간 측정 · 초과 과금</th><td><span class="mk x">—</span></td><td><span class="mk o">○</span></td><td><span class="mk t">△</span><small>시간제 입장</small></td><td><span class="mk x">—</span></td><td><span class="mk x">—</span></td></tr>
-      <tr><th>고객 종료 알림</th><td><span class="mk t">△</span><small>API · 외부 SMS</small></td><td><span class="mk t">△</span><small>밴드 진동</small></td><td><span class="mk t">△</span><small>파트너</small></td><td><span class="mk t">△</span></td><td><span class="mk x">—</span></td></tr>
-      <tr><th>OTA · 채널 연동</th><td><span class="mk o">○</span><small>추가 상품</small></td><td><span class="mk t">△</span></td><td><span class="mk t">△</span></td><td><span class="mk t">△</span></td><td><span class="mk o">○</span></td></tr>
-      <tr><th>Fever 연동</th><td><span class="mk x">—</span></td><td><span class="mk x">—</span></td><td><span class="mk x">—</span></td><td><span class="mk x">—</span></td><td>자체</td></tr>
-      <tr><th>멤버십 · 패스</th><td><span class="mk o">○</span></td><td><span class="mk o">○</span></td><td><span class="mk t">△</span></td><td><span class="mk o">○</span></td><td><span class="mk o">○</span></td></tr>
-      <tr><th>파티 예약</th><td><span class="mk o">○</span></td><td><span class="mk o">○</span></td><td><span class="mk t">△</span></td><td><span class="mk o">○</span></td><td><span class="mk x">—</span></td></tr>
-      <tr><th>현재 체류 인원 (퇴장 반영)</th><td><span class="mk t">△</span><small>체크인 누적</small></td><td><span class="mk o">○</span><small>게이트</small></td><td><span class="mk x">—</span></td><td><span class="mk x">—</span></td><td><span class="mk o">○</span><small>재입장 · 점유</small></td></tr>
-      <tr><th>요금 공개</th><td>비공개</td><td>비공개</td><td>비공개</td><td>비공개</td><td>비공개</td></tr>
-    </tbody>
-  </table></div>
-  <p class="cap">"—"는 기능이 없다는 뜻이 아니라 이번 조사에서 공개 자료를 찾지 못했다는 뜻입니다. 근거 링크는 각 업체 카드와 출처 목록에 있습니다.</p>
-</section>
-
-<section id="push">
-  <h2>퇴장 알림 — 방법별 비용</h2>
-  <p class="lead">2시간 이용 종료 15분 전 1건을 보내는 기준입니다. 시각 표시(스티커 · 밴드)와 방송이 기본이고, 휴대폰 알림은 보조 수단입니다.</p>
-  <div class="scroll"><table class="stack">
-    <thead><tr><th>방법</th><th>건당 비용</th><th>조건 · 한계</th><th>판단</th></tr></thead>
-    <tbody>
-      <tr><th data-l="방법">시각 인쇄 스티커 · 세션 색 밴드</th><td data-l="비용">소모품만</td><td data-l="조건">ROLLER는 세션별 밴드 색 자동 지정. 종료 시각 직접 인쇄는 업체 확인</td><td data-l="판단"><span class="tag t-success">기본</span></td></tr>
-      <tr><th data-l="방법">장내 방송 (15분 전 · 종료)</th><td data-l="비용">$0</td><td data-l="조건">세션제에 적합. 개별 입장 시각과는 맞지 않음</td><td data-l="판단"><span class="tag t-success">기본</span></td></tr>
-      <tr><th data-l="방법">SMS 직접 발송 (Twilio)</th><td data-l="비용"><b>약 $0.012–0.013</b></td><td data-l="조건">기본 $0.0083 + 통신사 $0.0035–0.005. 10DLC 등록비 별도. 160자 초과 시 분할 과금</td><td data-l="판단"><span class="tag t-info">권장 보조</span></td></tr>
-      <tr><th data-l="방법">VMS 자체 SMS (ROLLER)</th><td data-l="비용">$0.05</td><td data-l="조건">결제 링크 · 웨이버 · 로그인 코드용. 종료 알림 자동 발송은 미확인</td><td data-l="판단"><span class="tag t-warning">확인 필요</span></td></tr>
-      <tr><th data-l="방법">Google Wallet 패스 메시지</th><td data-l="비용">미확인</td><td data-l="조건">패스당 24시간 3회까지 푸시. 기본 자동 알림은 시작 3시간 전이라 종료 알림엔 직접 메시지 필요</td><td data-l="판단"><span class="tag">검토</span></td></tr>
-      <tr><th data-l="방법">Apple Wallet 패스 업데이트</th><td data-l="비용">미확인</td><td data-l="조건">패스 갱신 푸시 방식 공식 문서 확인 실패 (본문 로딩 불가)</td><td data-l="판단"><span class="tag">미확인</span></td></tr>
-      <tr><th data-l="방법">스마트 밴드 진동 (Semnox Radian)</th><td data-l="비용">밴드 · 리더 장비비</td><td data-l="조건">아이에게 색 변화 · 진동. 부모 휴대폰 알림 아님</td><td data-l="판단"><span class="tag">참고</span></td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>월 SMS 비용 계산</h3>
-  <div class="calc">
-    <div>
-      <label for="grp">월 발송 건수 (보호자 1명당 1건)</label>
-      <input id="grp" type="number" min="0" step="500" value="8000" inputmode="numeric">
-      <p class="cap">8,000건은 계산 예시입니다. 하루 평균 약 270 그룹을 가정했으며, 실제 방문 예측이 아닙니다.</p>
-    </div>
-    <div class="out" aria-live="polite">
-      <div><span>Twilio 직접 (중간값 $0.0125)<small>기본 $0.0083 + 통신사 평균 약 $0.0042</small></span><b id="o1">$100</b></div>
-      <div><span>ROLLER 자체 SMS 단가 ($0.05)<small>종료 알림 지원 여부는 별도 확인</small></span><b id="o2">$400</b></div>
-      <div><span>차이<small>등록비 · 개발비 제외</small></span><b id="o3">$300</b></div>
-    </div>
-  </div>
-
-  <div class="note">
-    <span class="tag t-danger">리스크</span>
-    <p><b>SMS 동의:</b> 미국은 TCPA에 따라 정보성 문자도 사전 동의가 필요하고, 마케팅 문구가 섞이면 서면 동의 대상이 됩니다. 체크인 때 "종료 알림 수신" 체크(미선택이 기본)를 받고, 종료 알림 문자에는 할인 · 홍보 문구를 넣지 않는 것을 권장합니다. 통신사 규정(CTIA)과 10DLC 등록도 필요합니다.</p>
-  </div>
-  <p class="cap">출처: <a href="https://www.twilio.com/en-us/sms/pricing/us">Twilio US SMS 가격 (2026.11 기준)</a> · <a href="https://mysupport.roller.software/docs/text-sms-fees">ROLLER Text/SMS fees</a> · <a href="https://developers.google.com/wallet/tickets/events/use-cases/trigger-push-notifications">Google Wallet 푸시</a> · <a href="https://developer.apple.com/documentation/walletpasses/adding-a-web-service-to-update-passes">Apple Wallet 패스 업데이트</a> · <a href="https://parafait.com/the-only-soft-play-center-software-with-inbuilt-automated-time-tracking-and-overdue-billing/">Semnox Radian</a> · <a href="https://www.bloomreach.com/en/blog/understanding-tcpa-and-ctia-compliance-for-sms-marketing-in-the-us">TCPA · CTIA 정리 (Bloomreach)</a> · <a href="https://www.hklaw.com/en/insights/publications/2026/05/beyond-tcpa-compliance-why-ctia-messaging-principles">Holland &amp; Knight — CTIA</a> · <a href="https://zapier.com/templates/details/send-reservation-end-reminder-via-sms-to-attendees">Zapier 종료 15분 전 SMS 템플릿</a></p>
-</section>
-
-<section id="cost">
-  <h2>관리 비용 구조</h2>
-  <p class="lead">공개 단가가 있는 항목만 숫자로 적었습니다. 나머지는 견적으로 받아야 합니다.</p>
-  <div class="scroll"><table class="stack">
-    <thead><tr><th>항목</th><th>과금 방식</th><th>공개 수치</th><th>출처</th></tr></thead>
-    <tbody>
-      <tr><th data-l="항목">VMS 구독</th><td data-l="방식">월 구독, 시설 규모 · 상품 구성에 따라 견적</td><td data-l="수치">ROLLER 비공개. 참고: G2 Lite $395 · Pro $725/월 (2024.10 갱신)</td><td data-l="출처"><a href="https://www.roller.software/pricing/">ROLLER</a> · <a href="https://g2.com/products/roller-software/pricing">G2</a></td></tr>
-      <tr><th data-l="항목">기기 추가</th><td data-l="방식">요금제별 기기 한도 초과 시 대당 추가</td><td data-l="수치">ROLLER Lite 2 · Pro 6 · Premium 10대</td><td data-l="출처"><a href="https://www.roller.software/pricing/">ROLLER</a></td></tr>
-      <tr><th data-l="항목">하드웨어</th><td data-l="방식">별도 구매 (키오스크 · 스캐너 · 프린터 · 단말)</td><td data-l="수치">견적 필요</td><td data-l="출처"><a href="https://www.roller.software/pricing/">ROLLER "Hardware not included"</a></td></tr>
-      <tr><th data-l="항목">결제 수수료</th><td data-l="방식">결제 건별, 구독료와 별도</td><td data-l="수치">비공개</td><td data-l="출처"><a href="https://www.roller.software/pricing/">ROLLER FAQ</a></td></tr>
-      <tr><th data-l="항목">OTA 수수료</th><td data-l="방식">판매 건별</td><td data-l="수치">GetYourGuide 20–30% (공식). Viator 공식 수치 없음</td><td data-l="출처"><a href="https://getyourguide.supply/join/how-much-does-getyourguide-charge">GetYourGuide</a></td></tr>
-      <tr><th data-l="항목">티켓사 수수료 (Fever)</th><td data-l="방식">판매 건별 추정</td><td data-l="수치">비공개 (3자 추정 15–30%, 근거 미확인)</td><td data-l="출처"><a href="https://www.ticketfairy.com/compare/ticketing/fever-alternatives">Ticket Fairy 비교</a></td></tr>
-      <tr><th data-l="항목">SMS</th><td data-l="방식">건별</td><td data-l="수치">Twilio $0.0083 + 통신사 $0.0035–0.005 · ROLLER $0.05</td><td data-l="출처"><a href="https://www.twilio.com/en-us/sms/pricing/us">Twilio</a></td></tr>
-      <tr><th data-l="항목">단독 웨이버 (VMS에 없을 때)</th><td data-l="방식">월 서명 수 구간</td><td data-l="수치">Smartwaiver $19(100건) · $55(300건) · $199(2,500건)/월</td><td data-l="출처"><a href="https://smartwaiver.com/pricing">Smartwaiver</a></td></tr>
-    </tbody>
-  </table></div>
-  <div class="note">
-    <span class="tag t-info">결론</span>
-    <p>VMS에 웨이버 · 멤버십 · 파티 · POS가 함께 들어 있으면 단독 솔루션을 여러 개 쓰는 것보다 관리 비용과 데이터 정합성 면에서 유리합니다. 견적은 <b>같은 조건(기기 수 · 예상 거래 건수 · SMS 건수)</b>으로 받아야 비교할 수 있습니다.</p>
-  </div>
-</section>
-
 <section id="options">
   <h2>AKP 구축안 3가지</h2>
   <div class="cards">
@@ -564,7 +339,7 @@ html{scroll-padding-top:64px}
   <div class="scroll"><table class="cmp c3 stack">
     <thead><tr><th>비교</th><th>01 Fever 통합</th><th>02 FEC 운영 시스템</th><th>03 자체 BMS</th></tr></thead>
     <tbody>
-      <tr><th data-l="비교">맞춤 개발</th><td data-l="01">낮음</td><td data-l="02">중간 (Fever · SMS 연동)</td><td data-l="03">높음</td></tr>
+      <tr><th data-l="비교">맞춤 개발</th><td data-l="01">낮음</td><td data-l="02">중간 (Fever 연동)</td><td data-l="03">높음</td></tr>
       <tr><th data-l="비교">키즈 기능 검증</th><td data-l="01">추가 확인</td><td data-l="02">사례 다수</td><td data-l="03">국내 경험</td></tr>
       <tr><th data-l="비교">티켓사 변경</th><td data-l="01">전체 영향</td><td data-l="02">채널만 교체</td><td data-l="03">채널만 교체</td></tr>
       <tr><th data-l="비교">키오스크 디자인 자율성</th><td data-l="01">협의</td><td data-l="02">하드웨어에 따라</td><td data-l="03">높음</td></tr>
@@ -573,7 +348,27 @@ html{scroll-padding-top:64px}
   </table></div>
   <p class="cap">정성 비교입니다. 견적 · 개발 일정은 반영하지 않았습니다.</p>
 </section>
-
+<section id="cost">
+  <h2>관리 비용 구조</h2>
+  <p class="lead">공개 단가가 있는 항목만 숫자로 적었습니다. 나머지는 견적으로 받아야 합니다.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>항목</th><th>과금 방식</th><th>공개 수치</th><th>출처</th></tr></thead>
+    <tbody>
+      <tr><th data-l="항목">VMS 구독</th><td data-l="방식">월 구독, 시설 규모 · 상품 구성에 따라 견적</td><td data-l="수치">ROLLER 비공개. 참고: G2 Lite $395 · Pro $725/월 (2024.10 갱신)</td><td data-l="출처"><a href="https://www.roller.software/pricing/">ROLLER</a> · <a href="https://g2.com/products/roller-software/pricing">G2</a></td></tr>
+      <tr><th data-l="항목">기기 추가</th><td data-l="방식">요금제별 기기 한도 초과 시 대당 추가</td><td data-l="수치">ROLLER Lite 2 · Pro 6 · Premium 10대</td><td data-l="출처"><a href="https://www.roller.software/pricing/">ROLLER</a></td></tr>
+      <tr><th data-l="항목">하드웨어</th><td data-l="방식">별도 구매 (키오스크 · 스캐너 · 프린터 · 단말)</td><td data-l="수치">견적 필요</td><td data-l="출처"><a href="https://www.roller.software/pricing/">ROLLER "Hardware not included"</a></td></tr>
+      <tr><th data-l="항목">결제 수수료</th><td data-l="방식">결제 건별, 구독료와 별도</td><td data-l="수치">비공개</td><td data-l="출처"><a href="https://www.roller.software/pricing/">ROLLER FAQ</a></td></tr>
+      <tr><th data-l="항목">OTA 수수료</th><td data-l="방식">판매 건별</td><td data-l="수치">GetYourGuide 20–30% (공식). Viator 공식 수치 없음</td><td data-l="출처"><a href="https://getyourguide.supply/join/how-much-does-getyourguide-charge">GetYourGuide</a></td></tr>
+      <tr><th data-l="항목">티켓사 수수료 (Fever)</th><td data-l="방식">판매 건별 추정</td><td data-l="수치">비공개 (3자 추정 15–30%, 근거 미확인)</td><td data-l="출처"><a href="https://www.ticketfairy.com/compare/ticketing/fever-alternatives">Ticket Fairy 비교</a></td></tr>
+      <tr><th data-l="항목">(선택) 문자 알림</th><td data-l="방식">건별</td><td data-l="수치">Twilio $0.0083 + 통신사 $0.0035–0.005 · ROLLER $0.05</td><td data-l="출처"><a href="https://www.twilio.com/en-us/sms/pricing/us">Twilio</a></td></tr>
+      <tr><th data-l="항목">단독 웨이버 (VMS에 없을 때)</th><td data-l="방식">월 서명 수 구간</td><td data-l="수치">Smartwaiver $19(100건) · $55(300건) · $199(2,500건)/월</td><td data-l="출처"><a href="https://smartwaiver.com/pricing">Smartwaiver</a></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">
+    <span class="tag t-info">결론</span>
+    <p>VMS에 웨이버 · 멤버십 · 파티 · POS가 함께 들어 있으면 단독 솔루션을 여러 개 쓰는 것보다 관리 비용과 데이터 정합성 면에서 유리합니다. 견적은 <b>같은 조건(기기 수 · 예상 거래 건수)</b>으로 받아야 비교할 수 있습니다.</p>
+  </div>
+</section>
 <section id="dashboard">
   <h2>운영팀 화면 — 요구 예시</h2>
   <p class="lead">예약 인원 · 누적 입장 · 현재 체류 인원을 나눠 보여줘야 합니다. 퇴장 기록이 없으면 현재 체류 인원은 추정치입니다.</p>
@@ -582,7 +377,7 @@ html{scroll-padding-top:64px}
     <div class="kpis">
       <div class="k"><span>현재 체류 (추정)</span><b>428</b><small>/ 560명 · 76%</small></div>
       <div class="k"><span>오늘 누적 입장</span><b>716</b><small>어린이 418 · 성인 298</small></div>
-      <div class="k"><span>15분 내 종료</span><b>42</b><small>SMS 발송 대상</small></div>
+      <div class="k"><span>15분 내 종료</span><b>42</b><small>방송 · 현장 안내 대상</small></div>
       <div class="k"><span>시간 초과 · 미퇴장</span><b>12</b><small>퇴장 기록 있을 때만</small></div>
     </div>
     <div class="scroll"><table>
@@ -593,11 +388,10 @@ html{scroll-padding-top:64px}
         <tr><td>13:00–13:30</td><td class="n">108</td><td class="n">0</td><td class="n">108</td></tr>
       </tbody>
     </table></div>
-    <div class="ctl"><span class="chip">현장 판매 제한</span><span class="chip">시간 연장 승인</span><span class="chip">예약 변경 · 취소</span><span class="chip">스티커 · 밴드 재발급</span><span class="chip">예외 입장 승인</span><span class="chip">키오스크 상태</span><span class="chip">SMS 발송 내역</span></div>
+    <div class="ctl"><span class="chip">현장 판매 제한</span><span class="chip">시간 연장 승인</span><span class="chip">예약 변경 · 취소</span><span class="chip">스티커 · 밴드 재발급</span><span class="chip">예외 입장 승인</span><span class="chip">키오스크 상태</span></div>
   </div>
   <p class="cap">ROLLER 출석 지표는 체크인 처리된 티켓 수이며, 직원이 체크인 없이 입장시키면 집계되지 않습니다. <a href="https://mysupport.roller.software/docs/attendance-report">ROLLER Attendance report</a></p>
 </section>
-
 <section id="checklist">
   <h2>운영에 필요한 항목 전체</h2>
   <p class="lead">업체 미팅 · 견적 요청 때 확인할 항목입니다. 체크하며 쓰세요 (저장되지 않음).</p>
@@ -620,7 +414,7 @@ html{scroll-padding-top:64px}
       <span class="tag t-info">식별 · 시간 관리</span>
       <label class="check"><input type="checkbox"><span>종료 시각 인쇄 스티커 · 세션 색 밴드</span></label>
       <label class="check"><input type="checkbox"><span>입장 시각 + 120분 계산</span></label>
-      <label class="check"><input type="checkbox"><span>종료 15분 전 SMS (동의 고객)</span></label>
+      <label class="check"><input type="checkbox"><span>종료 안내 방송 (15분 전 · 종료)</span></label>
       <label class="check"><input type="checkbox"><span>연장 · 초과 정산 처리</span></label>
     </div>
     <div class="card">
@@ -640,7 +434,7 @@ html{scroll-padding-top:64px}
     <div class="card">
       <span class="tag t-info">고객 관리 · 메시지</span>
       <label class="check"><input type="checkbox"><span>예약 확인 이메일 · 리마인더</span></label>
-      <label class="check"><input type="checkbox"><span>SMS 동의 수집 (TCPA · 10DLC)</span></label>
+      <label class="check"><input type="checkbox"><span>(선택) 종료 알림 문자 · 수신 동의</span></label>
       <label class="check"><input type="checkbox"><span>방문 후 리뷰 · 재방문 메시지</span></label>
       <label class="check"><input type="checkbox"><span>고객 데이터 내보내기 · CRM 연동</span></label>
     </div>
@@ -659,34 +453,33 @@ html{scroll-padding-top:64px}
       <label class="check"><input type="checkbox"><span>소모품(스티커 · 밴드) 공급</span></label>
     </div>
   </div>
+  <div class="note"><span class="tag">선택 옵션</span><p>휴대폰 종료 알림이 필요하면 체크인 시각을 받아 문자를 보내는 외부 연동으로 추가할 수 있습니다. 문자 1건 약 $0.012–0.013(Twilio 직접) 또는 $0.05(ROLLER 자체 단가)이며, 미국은 수신 동의(TCPA)가 필요합니다.</p><p class="cap"><a href="https://www.twilio.com/en-us/sms/pricing/us">Twilio US SMS</a> · <a href="https://mysupport.roller.software/docs/text-sms-fees">ROLLER Text/SMS fees</a> · <a href="https://www.bloomreach.com/en/blog/understanding-tcpa-and-ctia-compliance-for-sms-marketing-in-the-us">TCPA · CTIA 정리</a></p></div>
   <p class="cap">웨이버 법 조항: <a href="https://colorado.public.law/statutes/crs_13-22-107">C.R.S. 13-22-107</a> · <a href="https://recreation-law.com/2013/07/19/colorado-revised-statutes-13-22-107-parents-right-to-sign-away-a-minors-right-to-sue/">Recreation Law 해설</a>. 법률 검토는 현지 자문으로 확인 필요.</p>
 </section>
-
 <section id="rfp">
   <h2>업체 공통 RFP 질의 · 미팅 순서</h2>
   <div class="scroll"><table class="stack">
     <thead><tr><th>구분</th><th>질의</th></tr></thead>
     <tbody>
-      <tr><th data-l="구분">체크인 시각 연동</th><td data-l="질의"><b>체크인 시각을 API · 웹훅으로 실시간 전달할 수 있는가</b> (종료 알림 · 대시보드의 전제)</td></tr>
-      <tr><th data-l="구분">종료 알림</th><td data-l="질의">입장 시각 + 120분 기준 SMS 자동 발송 가능 여부, 건당 단가, 동의 관리 기능</td></tr>
+      <tr><th data-l="구분">입장 시각 기록</th><td data-l="질의"><b>QR 체크인 시각을 기록 · 조회 · 외부로 전달(API)할 수 있는가</b> (스티커 출력 · 현재 인원 화면의 전제)</td></tr>
       <tr><th data-l="구분">Fever 연동</th><td data-l="질의">Fever 예약 · 변경 · 취소 · 검표를 실시간 반영한 고객사 사례 (미국 어린이 시설)</td></tr>
       <tr><th data-l="구분">발권</th><td data-l="질의">키오스크에서 종료 시각 인쇄 스티커 · 밴드 출력, 지원 프린터 모델</td></tr>
       <tr><th data-l="구분">인원 관리</th><td data-l="질의">예약 · 입장 · 현재 체류 구분, 게이트 없이 퇴장 반영하는 방법</td></tr>
-      <tr><th data-l="구분">비용</th><td data-l="질의">구독료 · 기기 추가 · 결제 수수료 · SMS · 설치 · 교육비를 같은 조건으로 분리 견적</td></tr>
+      <tr><th data-l="구분">비용</th><td data-l="질의">구독료 · 기기 추가 · 결제 수수료 · 설치 · 교육비를 같은 조건으로 분리 견적</td></tr>
       <tr><th data-l="구분">데이터</th><td data-l="질의">원본 데이터 내보내기, 계약 종료 시 이전 범위</td></tr>
+      <tr><th data-l="구분">(선택) 종료 알림</th><td data-l="질의">체크인 시각 기준 문자 발송 연동 가능 여부 · 건당 단가</td></tr>
       <tr><th data-l="구분">지원</th><td data-l="질의">미국 지원 시간대(주말 포함), 콜로라도 현장 대응, 장애 시 오프라인 운영</td></tr>
     </tbody>
   </table></div>
   <h3>미팅 순서 (제안)</h3>
   <ul class="flow">
     <li><span class="badge">1</span><div><b>Fever</b>현장 운영까지 맡는 범위, 시간제 키즈 시설 사례, 타 VMS 연동 방식, 수수료</div></li>
-    <li><span class="badge">2</span><div><b>ROLLER</b>Fever 연동 가능 여부, 체크인 웹훅 · 외부 SMS, 스티커 출력, 콜로라도 고객사(Air City 360) 레퍼런스</div></li>
+    <li><span class="badge">2</span><div><b>ROLLER</b>Fever 연동 가능 여부, 체크인 시각 전달, 스티커 출력, 콜로라도 고객사(Air City 360) 레퍼런스</div></li>
     <li><span class="badge">3</span><div><b>Semnox</b>게이트 없이 시간 측정 · 초과 과금, 부모 알림, 미국 설치 · A/S</div></li>
     <li><span class="badge">4</span><div><b>CenterEdge</b>키오스크 체크인 · 수용 인원, 고객 SMS 파트너 비용</div></li>
     <li><span class="badge o">5</span><div><b>POSBANK</b>자체 BMS안 검토 시 하드웨어 · 미국 납기 · A/S</div></li>
   </ul>
 </section>
-
 <section id="limits">
   <h2>한계 · 미확인</h2>
   <ul>
@@ -695,12 +488,10 @@ html{scroll-padding-top:64px}
     <li>모든 업체의 구독료 · 결제 수수료 · Fever 수수료는 비공개입니다.</li>
     <li>Fever와 ROLLER · Semnox · CenterEdge 간 직접 연동은 확인하지 못했습니다.</li>
     <li>Semnox Funrise 사례 페이지 본문이 다른 시설 내용이라 Funrise 구성은 확인 필요입니다.</li>
-    <li>Apple Wallet 패스 업데이트 문서는 본문을 불러오지 못해 확인하지 못했습니다. Google Wallet API 사용료도 확인하지 못했습니다.</li>
     <li>POSBANK 미국 사무소 위치 · 콜로라도 A/S, CenterEdge 고객 중 Action City · Funplex는 확인하지 못했습니다.</li>
-    <li>Twilio 10DLC 등록비 금액은 확인하지 못했습니다. TCPA 내용은 실무 해설 기준이며 법률 자문이 아닙니다.</li>
+    <li>문자 알림(선택 옵션)의 10DLC 등록비는 확인하지 못했습니다. TCPA 내용은 실무 해설 기준이며 법률 자문이 아닙니다.</li>
   </ul>
 </section>
-
 <section id="sources">
   <h2>출처</h2>
   <ul class="src">
@@ -720,10 +511,7 @@ html{scroll-padding-top:64px}
 </div>
 <script>
 {
-const i=document.getElementById('grp'),f=n=>'$'+Math.round(n).toLocaleString('en-US');
-const up=()=>{const n=Math.max(0,+i.value||0);document.getElementById('o1').textContent=f(n*0.0125);document.getElementById('o2').textContent=f(n*0.05);document.getElementById('o3').textContent=f(n*(0.05-0.0125))};
-i.addEventListener('input',up);up();
-const links=[...document.querySelectorAll('#toc a')];
+const links=[...document.querySelectorAll('#toc a[href^="#"]')];
 const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}},{rootMargin:'-15% 0px -75% 0px'});
 links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
 }
