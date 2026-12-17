@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AKP USA · 시설 통합 운영 시스템 리서치</title>
+<meta name="claude:search" content="아르떼 키즈파크 USA의 시설 통합 운영 시스템(VMS) 검토 본문. 결론, AKP 요구 기능별 확인 결과, 미국 FEC 운영 플로우와 시스템 레이어, 티켓사(Fever) 역할과 판매 채널 구조, 구축안 3가지(Fever 통합 · 티켓사+운영 시스템 · 자체 BMS) 비교, 관리 비용 구조, 운영팀 화면 요구, 운영 필요 항목 체크리스트, 업체 RFP 질의와 미팅 순서를 출처와 함께 정리. 업체별 상세는 업체 리서치 페이지로 분리.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kfonts/line-seed-sans-kr@0.1.0/index.css">
+<style>
+/*
+VOICE: Arte Kids Park 디자인시스템(#26) 기준 실무 기획안. 결론 먼저, 근거는 캡션 출처로.
+IDEA: 운영 의사결정 보드 — 세 안을 같은 항목으로 나란히 놓고 고르는 문서.
+PICTURE: 세 안의 하루 운영 타임라인(시간 막대)과 비교표.
+COLOUR and TYPE: bg 흰색 단일, ink/ink-sub/line, 기능색만 C1→C8 순서. LINE Seed Sans KR 40/28/20/15/14/13.
+LAYOUT: 회색 사이드바 목차 + 본문 960px. 카드는 1px line 테두리, 모서리 8px. 컬러 라인 없음.
+*/
+:root{color-scheme:light;
+--bg:#FFFFFF;--ink:#111111;--ink-sub:#353535;--line:#D6D6D6;--side:#F5F5F5;
+--c1:#0065B2;--c2:#FFDF00;--c3:#E41E2E;--c4:#00913B;--c5:#FF8000;--c6:#ED92B9;--c7:#62B5E5;--c8:#00A7B5;
+--fs-min:13px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--r-sm:4px;--r-md:8px;
+--font:"LINE Seed Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/24px var(--font);overflow-x:clip;word-break:keep-all}
+a{color:var(--c1)}
+a:focus-visible,input:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+nav.toc{background:var(--side);border-right:1px solid var(--line);padding:var(--s8) var(--s4);position:sticky;top:0;height:100vh;overflow:auto}
+nav.toc .ttl{font-size:13px;font-weight:700;color:var(--ink-sub);margin:0 var(--s2) var(--s3)}
+nav.toc a{display:block;padding:var(--s2) var(--s3);border-radius:var(--r-sm);color:var(--ink);text-decoration:none;font-size:14px;line-height:22px}
+nav.toc a:hover{background:#EAEAEA}
+nav.toc a.on{background:#E6E6E6;font-weight:700}
+nav.toc .grp{font-size:13px;color:var(--ink-sub);margin:var(--s4) var(--s2) var(--s1)}
+main{padding:40px clamp(16px,4vw,48px) 48px;max-width:1040px}
+.display{font-size:40px;line-height:48px;font-weight:700;letter-spacing:-.02em;margin:var(--s3) 0 var(--s3);text-wrap:balance}
+h2{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.01em;margin:var(--s2) 0 var(--s2);text-wrap:balance}
+h3{font-size:20px;line-height:28px;font-weight:700;margin:var(--s8) 0 var(--s3)}
+p{margin:0 0 var(--s3);max-width:72ch}
+.sm{font-size:14px;line-height:22px}
+.cap{font-size:13px;line-height:20px;color:var(--ink-sub);margin:var(--s2) 0 0}
+.cap a{overflow-wrap:anywhere}
+.meta{font-size:13px;line-height:20px;color:var(--ink-sub)}
+.lead{color:var(--ink-sub);margin-bottom:var(--s4)}
+section{padding:var(--s8) 0;border-top:1px solid var(--line)}
+section.first{border-top:0;padding-top:0}
+/* tag & badge (design system) */
+.tag{display:inline-flex;align-items:center;padding:3px var(--s2);border-radius:var(--r-sm);font-size:13px;line-height:18px;font-weight:700;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap;vertical-align:middle}
+.pill{border-radius:9999px;padding-inline:var(--s3)}
+.t-info{background:var(--c1);color:#fff;box-shadow:none}.t-danger{background:var(--c3);color:#fff;box-shadow:none}
+.t-success{background:var(--c4);color:#fff;box-shadow:none}.t-warning{background:var(--c5);color:var(--ink);box-shadow:none}
+.t-yellow{background:var(--c2);color:var(--ink);box-shadow:none}.t-sky{background:var(--c7);color:var(--ink);box-shadow:none}
+.t-teal{background:var(--c8);color:var(--ink);box-shadow:none}.t-pink{background:var(--c6);color:var(--ink);box-shadow:none}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 var(--s2);border-radius:9999px;background:var(--c1);color:#fff;font-size:13px;line-height:1;font-weight:700;flex:none}
+.badge.o{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink-sub)}
+/* card */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6);margin:var(--s6) 0}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s6)}
+.card h4{font-size:20px;line-height:28px;font-weight:700;margin:var(--s3) 0 var(--s2)}
+.card p,.card li{font-size:14px;line-height:22px;color:var(--ink-sub)}
+.card p:last-child{margin-bottom:0}
+.card .num{font-size:28px;line-height:36px;font-weight:700;color:var(--ink);margin:var(--s2) 0}
+
+.note{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4) var(--s6);margin:var(--s4) 0}
+.note p{margin:var(--s2) 0}
+ul{padding-left:20px;margin:0 0 var(--s3)}li{margin:var(--s1) 0}
+/* table */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:22px;margin:var(--s2) 0 0}
+th,td{border-bottom:1px solid var(--line);padding:var(--s3) var(--s2);text-align:left;vertical-align:top}
+thead th{font-size:13px;line-height:18px;font-weight:700;color:#fff;background:var(--c1);border-bottom:0}
+tbody th{font-weight:700;width:132px}
+td.n{text-align:right;white-space:nowrap}
+.cmp td{width:42%}
+.cmp.c3 td{width:29%}
+.scroll + p.sm,.scroll + p.cap{margin-top:var(--s3)}
+.cmp.plan td{width:16%}.cmp.plan td:last-child{width:36%}
+/* flow */
+.flow{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s3)}
+.flow li{display:flex;gap:var(--s3);align-items:flex-start;margin:0;font-size:14px;line-height:22px}
+.flow b{display:block}
+/* timeline */
+.tl{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s6);margin:var(--s6) 0}
+.tl-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--s3);align-items:center;margin:var(--s3) 0}
+.tl-row .lb{font-size:14px;line-height:20px;font-weight:700}
+.tl-row .lb span{display:block;font-weight:400;font-size:13px;color:var(--ink-sub)}
+.track{position:relative;height:34px;border-radius:var(--r-sm);box-shadow:inset 0 0 0 1px var(--line)}
+.seg{position:absolute;top:4px;bottom:4px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.s1{background:var(--c1);color:#fff}.s2{background:var(--c2);color:var(--ink)}.s7{background:var(--c7);color:var(--ink)}
+.tl-axis{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--s3);font-size:13px;color:var(--ink-sub)}
+.tl-axis div{display:flex;justify-content:space-between}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:13px;color:var(--ink-sub);margin-bottom:var(--s2)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:var(--r-sm);vertical-align:-2px;margin-right:6px}
+/* bar chart */
+.chart{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s6);margin:var(--s6) 0}
+.row{display:grid;grid-template-columns:160px minmax(0,1fr) 64px;gap:var(--s3);align-items:center;padding:3px 0;font-size:14px;line-height:20px}
+.row small{display:block;font-size:13px;color:var(--ink-sub)}
+.bt{position:relative;height:20px;border-radius:var(--r-sm);background:var(--side)}
+.bf{position:absolute;left:0;top:0;bottom:0;border-radius:var(--r-sm)}
+.guide{position:absolute;top:-6px;bottom:-6px;border-left:1px dashed var(--ink-sub)}
+.val{text-align:right;font-weight:700;white-space:nowrap}
+.axis{display:grid;grid-template-columns:160px minmax(0,1fr) 64px;gap:var(--s3);font-size:13px;color:var(--ink-sub);margin-top:var(--s2)}
+.axis div{display:flex;justify-content:space-between}
+.gh{font-size:13px;font-weight:700;color:var(--ink-sub);margin:var(--s4) 0 var(--s1)}
+.dist{display:flex;height:36px;border-radius:var(--r-sm);overflow:hidden;margin:var(--s3) 0 var(--s2)}
+.dist div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;white-space:nowrap;padding:0 6px}
+/* checklist */
+.check{display:flex;gap:var(--s2);align-items:flex-start;font-size:14px;line-height:22px;margin:var(--s3) 0;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:2px 0 0;border:1.5px solid var(--ink-sub);border-radius:var(--r-sm);display:grid;place-content:center;cursor:pointer}
+.check input::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-1px) rotate(-45deg);opacity:0}
+.check input:checked{background:var(--c1);border-color:var(--c1)}.check input:checked::after{opacity:1}
+.check small{display:block;font-size:13px;line-height:20px;color:var(--ink-sub)}
+footer{padding:var(--s6) 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink-sub)}
+.src{list-style:none;padding:0}.src li{font-size:13px;line-height:20px;color:var(--ink-sub);overflow-wrap:anywhere;margin:6px 0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin:var(--s4) 0}
+.figs figure{margin:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--bg)}
+.figs img,.figs .mock{display:block;width:100%;aspect-ratio:1824/600;object-fit:contain;background:var(--side)}
+.figs .mock{display:flex;align-items:center;justify-content:center;gap:var(--s3)}
+.figs .mock span{width:72px;height:72px;border-radius:9999px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;line-height:17px;font-weight:700;color:var(--ink)}
+.figs .mock small{font-size:13px;font-weight:400}
+.figs figcaption{padding:var(--s3) var(--s4);font-size:14px;line-height:21px}
+.figs figcaption b{display:block;font-size:15px;margin-bottom:2px}
+.figs figcaption .cap{margin:2px 0 0}
+#pricing td small{display:block;font-size:13px;line-height:19px;color:var(--ink-sub)}
+.figs.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.figs.sq img,.figs.sq .mock{aspect-ratio:1/1;object-fit:cover}
+.kpi{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:var(--s6);align-items:start;margin:var(--s4) 0}
+.kpi .big{background:var(--side);border-radius:var(--r-md);padding:var(--s4) var(--s6)}
+.kpi .big b{display:block;font-size:40px;line-height:48px;color:var(--c1)}
+.bar{display:inline-block;height:12px;border-radius:2px;background:var(--c7);vertical-align:middle;margin-right:var(--s2)}
+ul.in{margin:0;padding-left:18px}
+@media(max-width:960px){.cards{grid-template-columns:minmax(0,1fr)}.cards.two{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.figs.f4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.figs,.figs.f4{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.wrap{grid-template-columns:minmax(0,1fr)}
+nav.toc{position:sticky;top:0;z-index:5;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:var(--s2);display:flex;overflow-x:auto;gap:var(--s1)}
+nav.toc .ttl,nav.toc .grp{display:none}nav.toc a{flex:none;white-space:nowrap}
+html{scroll-padding-top:64px}
+.display{font-size:32px;line-height:40px}
+.row,.axis{grid-template-columns:104px minmax(0,1fr) 56px}
+.tl-row,.tl-axis{grid-template-columns:96px minmax(0,1fr)}
+}
+@media(max-width:520px){main{padding:24px 16px 40px}.card{padding:var(--s4)}.tl,.chart{padding:var(--s4)}.note{padding:var(--s3) var(--s4)}
+.stack thead{display:none}.stack tr{display:grid;padding-block:var(--s2);border-bottom:1px solid var(--line)}.stack td,.stack tbody th{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;width:auto}.stack td::before,.stack tbody th::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-size:13px;font-weight:700;color:var(--ink-sub)}.stack td:empty{display:none}}
+/* strip chart (면적) */
+.srow{display:grid;grid-template-columns:160px minmax(0,1fr);gap:var(--s3);align-items:center;padding:var(--s2) 0;font-size:14px;line-height:20px}
+.srow small{display:block;font-size:13px;line-height:18px;color:var(--ink-sub)}
+.st{position:relative;height:28px;border-radius:var(--r-sm);background:var(--side)}
+.dot{position:absolute;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border:0;padding:0;background:none;cursor:pointer;font:inherit}
+.dot::before{content:"";position:absolute;inset:6px;border-radius:9999px;background:var(--c1);box-shadow:0 0 0 2px #fff}
+.dot:hover::after,.dot:focus::after{content:attr(data-t);position:absolute;bottom:26px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;line-height:18px;padding:4px 8px;border-radius:var(--r-sm);white-space:nowrap;z-index:3}
+.dot.l:hover::after,.dot.l:focus::after{left:0;transform:none}
+.dot.r:hover::after,.dot.r:focus::after{left:auto;right:0;transform:none}
+.axis.sa{grid-template-columns:160px minmax(0,1fr)}
+.axis .sx{display:block;position:relative;height:20px}.sx span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.sx span:first-child{transform:none}.sx span:last-child{transform:translateX(-100%)}
+@media(max-width:760px){.srow,.axis.sa{grid-template-columns:104px minmax(0,1fr)}}
+
+/* VMS page additions */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin:var(--s4) 0}
+.kpis .k{background:var(--side);border-radius:var(--r-md);padding:var(--s4)}
+.kpis .k span{display:block;font-size:13px;line-height:18px;color:var(--ink-sub);font-weight:700}
+.kpis .k b{display:block;font-size:32px;line-height:40px;color:var(--c1)}
+.kpis .k small{display:block;font-size:13px;line-height:18px;color:var(--ink-sub)}
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s2);margin:var(--s4) 0}
+.pipe div{background:var(--side);border-radius:var(--r-md);padding:var(--s3);font-size:13px;line-height:19px;color:var(--ink-sub)}
+.pipe div b{display:block;font-size:14px;line-height:20px;color:var(--ink);margin:var(--s1) 0 2px}
+.layer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--s3);align-items:stretch;margin:var(--s2) 0}
+.layer .lb{background:var(--side);border-radius:var(--r-md);padding:var(--s3);font-size:14px;line-height:20px;font-weight:700}
+.layer .lb span{display:block;font-weight:400;font-size:13px;color:var(--ink-sub)}
+.layer .bx{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3)}
+.chip{display:inline-flex;align-items:center;padding:4px 10px;border-radius:9999px;font-size:13px;line-height:18px;background:var(--side);color:var(--ink)}
+.chip.on{background:var(--c1);color:#fff;font-weight:700}
+.mk{display:inline-block;min-width:22px;text-align:center;font-weight:700}
+.mk.o{color:var(--c4)}.mk.t{color:var(--c5)}.mk.x{color:var(--ink-sub)}
+.mx td{text-align:center;white-space:nowrap}.mx td small{display:block;font-size:13px;line-height:18px;color:var(--ink-sub);white-space:normal}
+.mx tbody th{width:190px}
+#colorado tbody th{width:230px}
+.calc{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:var(--s6);align-items:start;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s6);margin:var(--s4) 0}
+.calc label{display:block;font-size:13px;font-weight:700;color:var(--ink-sub);margin:0 0 var(--s1)}
+.calc input{width:100%;font:700 20px/28px var(--font);padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink)}
+.calc .out div{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--line);font-size:14px;line-height:22px}
+.calc .out div:last-child{border-bottom:0}
+.calc .out b{text-align:right;font-size:18px}
+.calc .out small{display:block;font-size:13px;line-height:18px;color:var(--ink-sub)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6);margin:var(--s4) 0}
+.vend h4{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+.vend dl{margin:var(--s3) 0 0;display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--s1) var(--s3);font-size:14px;line-height:22px}
+.vend dt{font-weight:700;color:var(--ink)}.vend dd{margin:0;color:var(--ink-sub)}
+.dash{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s6);margin:var(--s4) 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.dash .ctl{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+@media(max-width:960px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2,.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.layer{grid-template-columns:minmax(0,1fr)}.vend dl{grid-template-columns:minmax(0,1fr)}.kpis .k b{font-size:26px;line-height:34px}}
+
+
+nav.toc a.ext{color:var(--c1);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="ttl">목차</div>
+  <a href="#summary">결론 · 요약</a>
+  <a href="#needs">AKP 요구 기능 · 답</a>
+  <div class="grp">운영 시스템 · 플로우</div>
+  <a href="#flow">운영 플로우 · 시스템 레이어</a>
+  <a href="#ticketco">티켓사 역할 · 판매 채널</a>
+  <div class="grp">구축안</div>
+  <a href="#options">구축안 3가지</a>
+  <a href="#cost">관리 비용 구조</a>
+  <a href="#dashboard">운영팀 화면</a>
+  <a href="#checklist">운영 필요 항목 전체</a>
+  <a href="#rfp">RFP 질의 · 미팅 순서</a>
+  <div class="grp">참고</div>
+  <a href="#limits">한계 · 미확인</a>
+  <a href="#sources">출처</a>
+  <div class="grp">다른 페이지</div>
+  <a class="ext" href="vendors.html">업체 리서치 →</a>
+</nav>
+<main>
+<section class="first" id="summary">
+  <span class="tag pill t-info">Arte Kids Park USA</span> <span class="tag pill">운영 시스템</span> <span class="tag t-warning">검토</span>
+  <p class="meta" style="margin-top:var(--s4)">VENUE MANAGEMENT SYSTEM</p>
+  <h1 class="display">시설 통합 운영 시스템 리서치</h1>
+  <p class="lead">미국 어린이 체험시설 및 FEC의 운영 시스템 구축 사례를 바탕으로,<br>티켓 판매·예약 연동·입장 키오스크·현장 운영 관리의 통합 구축 방향 검토</p>
+  <p class="meta">2026.12.17 · 면적 30,512 sf · 쾌적 수용 520–560명 · 체험 2시간 기준 · 근거: 업체 공식 페이지 · 지원 문서 · 기사 · 콜로라도 14개 시설 예약 링크 확인</p>
+
+  <div class="cards two">
+    <div class="card">
+      <span class="tag t-info">결론</span>
+      <h4>운영 시스템은 AKP가 직접 계약, 티켓사는 판매 채널</h4>
+      <ul class="in">
+        <li>미국 FEC는 운영 시스템(VMS) 하나에 예약 · 웨이버 · 입장 · 멤버십 · 파티 · POS를 묶고, 외부 판매 채널(티켓 플랫폼 · OTA 등)은 판매 창구로 연결</li>
+        <li>Fever는 키오스크 · 검표 · 실시간 입장 현황까지 제공한다고 공개 → 단독 구축안도 비교 대상</li>
+        <li>단, 미국 어린이 시설이 티켓 유통사에 운영 전체를 맡긴 사례는 이번 조사에서 <b>확인 못함</b></li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag t-success">추천</span>
+      <h4>우선 미팅: ROLLER · Semnox · Fever</h4>
+      <ul class="in">
+        <li><b>ROLLER</b> — 키즈 시설 사례가 가장 많이 확인됨, 세션별 밴드 색 자동 지정</li>
+        <li><b>Semnox</b> — 입장 시각부터 시간 측정, 초과 요금 자동 부과 (2시간권에 가장 가까움)</li>
+        <li><b>Fever</b> — 티켓 판매 + 현장 운영을 함께 맡길 수 있는 범위 확인</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="tag">시간 관리</span>
+    <p>2시간 이용 관리는 <b>QR 체크인으로 입장 시각을 기록</b>하고, 종료 시각 스티커 · 세션 색 밴드 + 장내 방송으로 안내하는 것이 기본입니다. 휴대폰 알림은 필요 시 추가하는 선택 옵션입니다.</p>
+  </div>
+  <p class="cap">업체별 상세 리서치(업체 6곳 · 대표 시설 · 기능 비교 · 콜로라도 실사용)는 <a href="vendors.html">업체 리서치 페이지</a>에 따로 정리했습니다. 출처: <a href="https://www.roller.software/company-facts">ROLLER Company Facts</a> · <a href="https://www.replaymag.com/?p=13272">RePlay — CEC · Semnox (2020.01)</a> · <a href="https://centeredgesoftware.com/wp-content/uploads/CenterEdge-Product-Guide.pdf">CenterEdge Product Guide</a></p>
+</section>
+<section id="needs">
+  <h2>AKP 요구 기능 — 확인된 답</h2>
+  <p class="lead">요청 항목별로 공개 자료에서 확인된 것과 업체에 물어야 할 것을 나눴습니다.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>요구</th><th>확인된 내용</th><th>판단</th></tr></thead>
+    <tbody>
+      <tr><th data-l="요구">입장 키오스크</th><td data-l="확인">ROLLER · CenterEdge · Semnox · Aluvii · Fever 모두 셀프 키오스크 제공. CenterEdge는 체크인 · 구매 · 본인 확인 · 결제, Aluvii는 온라인 구매 티켓 바코드 스캔 후 출력 문서 공개</td><td data-l="판단"><span class="tag t-success">가능</span><small style="display:block;font-size:13px;color:var(--ink-sub);margin-top:4px">하드웨어는 별도 구매 (ROLLER "Hardware not included")</small></td></tr>
+      <tr><th data-l="요구">예약 관리 연동</th><td data-l="확인">ROLLER: Viator · GetYourGuide · Klook · Tiqets · Groupon · Google Things to do 연동 (외부 채널 연동은 Advanced Channel Management 추가 상품). Fever: OTA · 리셀러 등 외부 판매를 한 재고로 통합한다고 공개</td><td data-l="판단"><span class="tag t-warning">확인 필요</span><small style="display:block;font-size:13px;color:var(--ink-sub);margin-top:4px">Fever ↔ ROLLER 직접 연동은 목록에 없음</small></td></tr>
+      <tr><th data-l="요구">운영팀 확인 · 컨트롤</th><td data-l="확인">ROLLER 출석 지표 = 체크인(티켓 사용 처리) 누적. Fever는 실시간 입장 · 재입장 · 구역 점유 대시보드 공개. Semnox는 턴스타일 통과부터 타이머 시작</td><td data-l="판단"><span class="tag t-warning">부분 확인</span><small style="display:block;font-size:13px;color:var(--ink-sub);margin-top:4px">현재 체류 인원은 퇴장 기록이 있어야 정확</small></td></tr>
+      <tr><th data-l="요구">퇴장 시간 안내</th><td data-l="확인">기본은 종료 시각 스티커 · 세션 색 밴드 + 방송. Semnox는 밴드 색 변화 · 진동, ROLLER는 세션별 밴드 색 자동 지정</td><td data-l="판단"><span class="tag t-success">가능</span><small style="display:block;font-size:13px;color:var(--ink-sub);margin-top:4px">휴대폰 알림은 선택 옵션 (외부 연동)</small></td></tr>
+      <tr><th data-l="요구">효율적 관리 비용</th><td data-l="확인">구독료는 전 업체 비공개(견적). ROLLER는 기기 수 한도(Lite 2 · Pro 6 · Premium 10), 추가 기기 과금. 결제 수수료는 사용량 별도</td><td data-l="판단"><span class="tag">견적 필요</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">출처: <a href="https://centeredgesoftware.com/products/hardware-add-ons/kiosk/">CenterEdge Advantage Kiosk</a> · <a href="https://support.aluvii.com/hc/en-us/articles/5903687853197-Print-Previously-Purchased-Tickets-from-Kiosk">Aluvii 키오스크 사전 구매 티켓 출력</a> · <a href="https://www.roller.software/pricing/">ROLLER Pricing</a> · <a href="https://www.roller.software/features/channel-management">ROLLER Channel Management</a> · <a href="https://business.feverup.com/industries/amusement-theme-parks-software">Fever — 테마·어뮤즈먼트 파크</a> · <a href="https://mysupport.roller.software/docs/attendance-report">ROLLER Attendance report</a> · <a href="https://parafait.com/the-only-soft-play-center-software-with-inbuilt-automated-time-tracking-and-overdue-billing/">Semnox 시간 측정 · 초과 과금</a> · <a href="https://roller.software/blog/wristbands">ROLLER 세션별 밴드 색</a></p>
+</section>
+<section id="flow">
+  <h2>미국 FEC 운영 플로우</h2>
+  <p class="lead">상용 시스템의 기술 문서와 구축 사례를 종합해 재구성한 일반 흐름입니다. 모든 시설이 같은 절차를 쓰지는 않습니다.</p>
+  <div class="pipe">
+    <div><span class="badge">1</span><b>판매</b>자사 예약 페이지 · 외부 판매 채널 · 현장 키오스크 · POS</div>
+    <div><span class="badge">2</span><b>웨이버</b>예약 중 또는 현장 태블릿 · 키오스크에서 보호자 서명</div>
+    <div><span class="badge">3</span><b>체크인</b>QR 스캔 = 티켓 사용 처리, 입장 시각 기록</div>
+    <div><span class="badge">4</span><b>식별</b>세션 색 밴드 · 시각 스티커 · RFID 밴드</div>
+    <div><span class="badge">5</span><b>이용</b>F&amp;B · 파티룸 · 추가 결제, 종료 알림</div>
+    <div><span class="badge">6</span><b>퇴장</b>대부분 확인 없음. 일부 게이트 · 초과 정산</div>
+  </div>
+  <p class="cap">출처: <a href="https://mysupport.roller.software/docs/get-started-with-check-in-at-your-venue">ROLLER 체크인 시작 가이드</a> · <a href="https://www.roller.software/blog/we-rock-the-spectrum">ROLLER — We Rock the Spectrum (예약 중 웨이버 · 모바일 체크인)</a> · <a href="https://roller.software/blog/wristbands">ROLLER 세션별 밴드 색</a> · <a href="https://parafait.com/the-only-soft-play-center-software-with-inbuilt-automated-time-tracking-and-overdue-billing/">Semnox 턴스타일 · 초과 과금</a></p>
+
+  <h3>시스템 레이어 — 무엇을 누가 맡는가</h3>
+  <div class="layer"><div class="lb">판매 채널<span>고객 접점</span></div><div class="bx"><span class="chip on">자사 예약 페이지</span><span class="chip">Fever</span><span class="chip">Viator · GetYourGuide</span><span class="chip">Klook · Tiqets</span><span class="chip">Groupon</span><span class="chip">Google Things to do</span></div></div>
+  <div class="layer"><div class="lb">운영 시스템 (VMS)<span>기준 데이터</span></div><div class="bx"><span class="chip on">예약 · 재고</span><span class="chip on">웨이버</span><span class="chip on">체크인</span><span class="chip">멤버십</span><span class="chip">파티룸</span><span class="chip">POS · F&amp;B</span><span class="chip">리포트</span></div></div>
+  <div class="layer"><div class="lb">현장 장비<span>하드웨어</span></div><div class="bx"><span class="chip">키오스크</span><span class="chip">QR 스캐너</span><span class="chip">스티커 · 밴드 프린터</span><span class="chip">POS 단말</span><span class="chip">카드 결제기</span><span class="chip">(선택) 게이트</span></div></div>
+  <div class="layer"><div class="lb">고객 메시지<span>알림</span></div><div class="bx"><span class="chip">이메일 확인서</span><span class="chip">장내 방송</span><span class="chip">(선택) 문자 알림</span></div></div>
+  <div class="layer"><div class="lb">결제 · 회계<span>정산</span></div><div class="bx"><span class="chip">결제 대행 (VMS 통합 결제)</span><span class="chip">회계 연동</span><span class="chip">외부 채널 정산</span></div></div>
+  <p class="cap">파란색 칩 = AKP가 데이터 권한을 반드시 가져야 하는 영역 (작성자 판단).</p>
+</section>
+<section id="ticketco">
+  <h2>티켓사 역할 — 미국에서는 어떻게 나누나</h2>
+  <p class="lead">확인된 공개 자료 기준으로 세 가지 방식이 보입니다.</p>
+  <div class="note">
+    <span class="tag">용어</span>
+    <p><b>외부 판매 채널 (External Ticketing Channels)</b> — 자사 예약 페이지 외에 티켓을 파는 모든 곳. 티켓 플랫폼(Fever) · OTA 온라인 여행 플랫폼(Viator · GetYourGuide · Klook · Tiqets) · 할인 판매(Groupon) · 검색 예약 연결(Google Things to do)을 포함합니다. OTA는 이 중 여행 플랫폼만 가리킵니다.</p>
+  </div>
+  <p class="cap">채널 구분 근거: <a href="https://www.roller.software/features/channel-management">ROLLER Channel Management</a> · <a href="https://business.feverup.com/industries/amusement-theme-parks-software">Fever — 테마·어뮤즈먼트 파크</a></p>
+  <div class="scroll"><table class="cmp c3 stack">
+    <thead><tr><th>방식</th><th>구조</th><th>확인 사례 · 근거</th><th>AKP 시사점</th></tr></thead>
+    <tbody>
+      <tr><th data-l="방식">A. VMS 직판 + 외부 판매 채널</th><td data-l="구조">운영 시스템이 재고 · 예약의 기준, 외부 판매 채널은 연동 후 수수료 지급</td><td data-l="근거">ROLLER 채널 관리(Viator · GYG · Klook · Tiqets · Groupon). GetYourGuide 공식 수수료 20–30%</td><td data-l="시사점">이번 조사 사례에서 가장 많이 보이는 구조</td></tr>
+      <tr><th data-l="방식">B. 티켓 플랫폼 통합</th><td data-l="구조">티켓사가 판매 · 현장 매표 · 키오스크 · 검표 · 대시보드까지 담당</td><td data-l="근거">Fever 공식 페이지: 박스오피스 · 키오스크 · QR · NFC · 턴스타일 · 실시간 점유 · 시즌패스. 수수료 공개 없음</td><td data-l="시사점">계약 · 데이터 이전 조건이 핵심</td></tr>
+      <tr><th data-l="방식">C. 병행</th><td data-l="구조">일상 입장은 자체 시스템, 이벤트 · 특별 상품만 티켓사</td><td data-l="근거">Bounce Empire(콜로라도)의 Fever 판매 페이지는 테마 나이트 · 칼리지 나이트 · 기금 행사 위주</td><td data-l="시사점">Fever를 마케팅 · 신규 고객 채널로 쓰는 방식</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">
+    <span class="tag">검토</span>
+    <p>"티켓사가 운영 시스템 전체를 맡는" B 방식으로 운영하는 미국 어린이 체험시설은 이번 조사에서 <b>찾지 못했습니다</b>. Fever 페이지의 기능 설명은 확인되나, 시간제 키즈 시설의 실제 적용 사례는 Fever에 직접 요청해야 합니다.</p>
+  </div>
+  <p class="cap">출처: <a href="https://www.roller.software/features/channel-management">ROLLER Channel Management</a> · <a href="https://getyourguide.supply/join/how-much-does-getyourguide-charge">GetYourGuide — 공급사 수수료</a> · <a href="https://business.feverup.com/industries/amusement-theme-parks-software">Fever — 테마·어뮤즈먼트 파크</a> · <a href="https://business.feverup.com/industries/museum-ticketing-software/">Fever — 박물관 티켓팅</a> · <a href="https://feverup.com/m/271881">Fever — Bounce Empire</a> · <a href="https://feverup.com/m/397289">Fever — Bounce Empire 이벤트</a></p>
+</section>
+<section id="options">
+  <h2>AKP 구축안 3가지</h2>
+  <div class="cards">
+    <div class="card">
+      <span class="badge">01</span>
+      <h4>Fever 통합</h4>
+      <p>판매 · 예약 · 현장 매표 · 키오스크 · 검표를 Fever 한 곳에서</p>
+      <ul class="in">
+        <li>장점: 연동 개발 최소, 창구 하나</li>
+        <li>리스크: 시간제 키즈 운영 사례 미확인, 티켓사 변경 시 전체 교체, 데이터 의존</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag t-success">권장 기본안</span>
+      <h4>02. 티켓사 + FEC 운영 시스템</h4>
+      <p>ROLLER · Semnox · CenterEdge가 기준 데이터, 외부 판매 채널(Fever · OTA 등)은 판매 창구</p>
+      <ul class="in">
+        <li>장점: 키즈 · 파티 · 멤버십 기능 검증됨, 채널 확대 쉬움</li>
+        <li>리스크: Fever 연동 방식 미확인, 이중 비용</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge o">03</span>
+      <h4>AKP 자체 BMS</h4>
+      <p>국내 BMS + POSBANK 키오스크 + 외부 티켓사</p>
+      <ul class="in">
+        <li>장점: 2시간권 · 스티커 · 알림을 원하는 대로 구현</li>
+        <li>리스크: 결제 · 환불 · 멤버십 직접 구현, 미국 현지 장애 대응 체계 필요</li>
+      </ul>
+    </div>
+  </div>
+  <div class="scroll"><table class="cmp c3 stack">
+    <thead><tr><th>비교</th><th>01 Fever 통합</th><th>02 FEC 운영 시스템</th><th>03 자체 BMS</th></tr></thead>
+    <tbody>
+      <tr><th data-l="비교">맞춤 개발</th><td data-l="01">낮음</td><td data-l="02">중간 (Fever 연동)</td><td data-l="03">높음</td></tr>
+      <tr><th data-l="비교">키즈 기능 검증</th><td data-l="01">추가 확인</td><td data-l="02">사례 다수</td><td data-l="03">국내 경험</td></tr>
+      <tr><th data-l="비교">티켓사 변경</th><td data-l="01">전체 영향</td><td data-l="02">채널만 교체</td><td data-l="03">채널만 교체</td></tr>
+      <tr><th data-l="비교">키오스크 디자인 자율성</th><td data-l="01">협의</td><td data-l="02">하드웨어에 따라</td><td data-l="03">높음</td></tr>
+      <tr><th data-l="비교">현지 유지보수</th><td data-l="01">Fever 협의</td><td data-l="02">미국 법인 보유 (ROLLER · Semnox TX)</td><td data-l="03">별도 체계</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">정성 비교입니다. 견적 · 개발 일정은 반영하지 않았습니다.</p>
+</section>
+<section id="cost">
+  <h2>관리 비용 구조</h2>
+  <p class="lead">공개 단가가 있는 항목만 숫자로 적었습니다. 나머지는 견적으로 받아야 합니다.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>항목</th><th>과금 방식</th><th>공개 수치</th><th>출처</th></tr></thead>
+    <tbody>
+      <tr><th data-l="항목">VMS 구독</th><td data-l="방식">월 구독, 시설 규모 · 상품 구성에 따라 견적</td><td data-l="수치">ROLLER 비공개. 참고: G2 Lite $395 · Pro $725/월 (2024.10 갱신)</td><td data-l="출처"><a href="https://www.roller.software/pricing/">ROLLER</a> · <a href="https://g2.com/products/roller-software/pricing">G2</a></td></tr>
+      <tr><th data-l="항목">기기 추가</th><td data-l="방식">요금제별 기기 한도 초과 시 대당 추가</td><td data-l="수치">ROLLER Lite 2 · Pro 6 · Premium 10대</td><td data-l="출처"><a href="https://www.roller.software/pricing/">ROLLER</a></td></tr>
+      <tr><th data-l="항목">하드웨어</th><td data-l="방식">별도 구매 (키오스크 · 스캐너 · 프린터 · 단말)</td><td data-l="수치">견적 필요</td><td data-l="출처"><a href="https://www.roller.software/pricing/">ROLLER "Hardware not included"</a></td></tr>
+      <tr><th data-l="항목">결제 수수료</th><td data-l="방식">결제 건별, 구독료와 별도</td><td data-l="수치">비공개</td><td data-l="출처"><a href="https://www.roller.software/pricing/">ROLLER FAQ</a></td></tr>
+      <tr><th data-l="항목">OTA 수수료</th><td data-l="방식">판매 건별</td><td data-l="수치">GetYourGuide 20–30% (공식). Viator 공식 수치 없음</td><td data-l="출처"><a href="https://getyourguide.supply/join/how-much-does-getyourguide-charge">GetYourGuide</a></td></tr>
+      <tr><th data-l="항목">티켓사 수수료 (Fever)</th><td data-l="방식">판매 건별 추정</td><td data-l="수치">비공개 (3자 추정 15–30%, 근거 미확인)</td><td data-l="출처"><a href="https://www.ticketfairy.com/compare/ticketing/fever-alternatives">Ticket Fairy 비교</a></td></tr>
+      <tr><th data-l="항목">(선택) 문자 알림</th><td data-l="방식">건별</td><td data-l="수치">Twilio $0.0083 + 통신사 $0.0035–0.005 · ROLLER $0.05</td><td data-l="출처"><a href="https://www.twilio.com/en-us/sms/pricing/us">Twilio</a></td></tr>
+      <tr><th data-l="항목">단독 웨이버 (VMS에 없을 때)</th><td data-l="방식">월 서명 수 구간</td><td data-l="수치">Smartwaiver $19(100건) · $55(300건) · $199(2,500건)/월</td><td data-l="출처"><a href="https://smartwaiver.com/pricing">Smartwaiver</a></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">
+    <span class="tag t-info">결론</span>
+    <p>VMS에 웨이버 · 멤버십 · 파티 · POS가 함께 들어 있으면 단독 솔루션을 여러 개 쓰는 것보다 관리 비용과 데이터 정합성 면에서 유리합니다. 견적은 <b>같은 조건(기기 수 · 예상 거래 건수)</b>으로 받아야 비교할 수 있습니다.</p>
+  </div>
+</section>
+<section id="dashboard">
+  <h2>운영팀 화면 — 요구 예시</h2>
+  <p class="lead">예약 인원 · 누적 입장 · 현재 체류 인원을 나눠 보여줘야 합니다. 퇴장 기록이 없으면 현재 체류 인원은 추정치입니다.</p>
+  <div class="dash">
+    <span class="tag">가상 데이터</span> <span class="meta">토요일 12:30 PM</span>
+    <div class="kpis">
+      <div class="k"><span>현재 체류 (추정)</span><b>428</b><small>/ 560명 · 76%</small></div>
+      <div class="k"><span>오늘 누적 입장</span><b>716</b><small>어린이 418 · 성인 298</small></div>
+      <div class="k"><span>15분 내 종료</span><b>42</b><small>방송 · 현장 안내 대상</small></div>
+      <div class="k"><span>시간 초과 · 미퇴장</span><b>12</b><small>퇴장 기록 있을 때만</small></div>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>시간대</th><th style="text-align:right">예약</th><th style="text-align:right">입장</th><th style="text-align:right">미입장</th></tr></thead>
+      <tbody>
+        <tr><td>12:00–12:30</td><td class="n">110</td><td class="n">102</td><td class="n">8</td></tr>
+        <tr><td>12:30–13:00</td><td class="n">96</td><td class="n">14</td><td class="n">82</td></tr>
+        <tr><td>13:00–13:30</td><td class="n">108</td><td class="n">0</td><td class="n">108</td></tr>
+      </tbody>
+    </table></div>
+    <div class="ctl"><span class="chip">현장 판매 제한</span><span class="chip">시간 연장 승인</span><span class="chip">예약 변경 · 취소</span><span class="chip">스티커 · 밴드 재발급</span><span class="chip">예외 입장 승인</span><span class="chip">키오스크 상태</span></div>
+  </div>
+  <p class="cap">ROLLER 출석 지표는 체크인 처리된 티켓 수이며, 직원이 체크인 없이 입장시키면 집계되지 않습니다. <a href="https://mysupport.roller.software/docs/attendance-report">ROLLER Attendance report</a></p>
+</section>
+<section id="checklist">
+  <h2>운영에 필요한 항목 전체</h2>
+  <p class="lead">업체 미팅 · 견적 요청 때 확인할 항목입니다. 체크하며 쓰세요 (저장되지 않음).</p>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag t-info">판매 · 예약</span>
+      <label class="check"><input type="checkbox"><span>자사 예약 페이지 (시설 브랜드 · 모바일)<small>시간대 · 권종 · 형제 할인 · 프로모션 코드</small></span></label>
+      <label class="check"><input type="checkbox"><span>외부 판매 채널 재고 실시간 연동<small>예약 · 변경 · 취소 · 환불 동기화</small></span></label>
+      <label class="check"><input type="checkbox"><span>현장 판매 (키오스크 · POS)</span></label>
+      <label class="check"><input type="checkbox"><span>단체 · 학교 · 기프트카드</span></label>
+    </div>
+    <div class="card">
+      <span class="tag t-info">웨이버 · 체크인</span>
+      <label class="check"><input type="checkbox"><span>온라인 · 키오스크 · 태블릿 웨이버<small>콜로라도는 부모가 자녀의 과실 청구권을 사전 포기 가능 (C.R.S. 13-22-107, 중과실 · 고의 제외)</small></span></label>
+      <label class="check"><input type="checkbox"><span>QR 체크인 = 입장 시각 기록</span></label>
+      <label class="check"><input type="checkbox"><span>어린이 · 보호자 구분 발권</span></label>
+      <label class="check"><input type="checkbox"><span>재방문 고객 웨이버 재사용</span></label>
+    </div>
+    <div class="card">
+      <span class="tag t-info">식별 · 시간 관리</span>
+      <label class="check"><input type="checkbox"><span>종료 시각 인쇄 스티커 · 세션 색 밴드</span></label>
+      <label class="check"><input type="checkbox"><span>입장 시각 + 120분 계산</span></label>
+      <label class="check"><input type="checkbox"><span>종료 안내 방송 (15분 전 · 종료)</span></label>
+      <label class="check"><input type="checkbox"><span>연장 · 초과 정산 처리</span></label>
+    </div>
+    <div class="card">
+      <span class="tag t-info">현장 운영 · 컨트롤</span>
+      <label class="check"><input type="checkbox"><span>예약 · 누적 입장 · 현재 체류 구분 화면</span></label>
+      <label class="check"><input type="checkbox"><span>판매 중지 · 수용 인원 조정</span></label>
+      <label class="check"><input type="checkbox"><span>예외 입장 · 재발급 · 수동 변경 권한</span></label>
+      <label class="check"><input type="checkbox"><span>직원별 권한 · 작업 기록</span></label>
+    </div>
+    <div class="card">
+      <span class="tag t-info">상품 · 매출</span>
+      <label class="check"><input type="checkbox"><span>멤버십 (월 · 연, 이용 횟수 제한)</span></label>
+      <label class="check"><input type="checkbox"><span>파티룸 예약 · 보증금 · 인원 추가</span></label>
+      <label class="check"><input type="checkbox"><span>F&amp;B · MD POS, 재고</span></label>
+      <label class="check"><input type="checkbox"><span>결제 대행 (카드 · Apple Pay · Google Pay)</span></label>
+    </div>
+    <div class="card">
+      <span class="tag t-info">고객 관리 · 메시지</span>
+      <label class="check"><input type="checkbox"><span>예약 확인 이메일 · 리마인더</span></label>
+      <label class="check"><input type="checkbox"><span>(선택) 종료 알림 문자 · 수신 동의</span></label>
+      <label class="check"><input type="checkbox"><span>방문 후 리뷰 · 재방문 메시지</span></label>
+      <label class="check"><input type="checkbox"><span>고객 데이터 내보내기 · CRM 연동</span></label>
+    </div>
+    <div class="card">
+      <span class="tag t-info">데이터 · 정산</span>
+      <label class="check"><input type="checkbox"><span>일 · 시간대 · 채널별 리포트</span></label>
+      <label class="check"><input type="checkbox"><span>외부 판매 채널 정산 대사</span></label>
+      <label class="check"><input type="checkbox"><span>회계 시스템 연동</span></label>
+      <label class="check"><input type="checkbox"><span>계약 종료 시 데이터 이전</span></label>
+    </div>
+    <div class="card">
+      <span class="tag t-info">하드웨어 · 유지보수</span>
+      <label class="check"><input type="checkbox"><span>키오스크 · QR 스캐너 · 스티커 프린터 · 단말 대수</span></label>
+      <label class="check"><input type="checkbox"><span>네트워크 장애 시 오프라인 판매</span></label>
+      <label class="check"><input type="checkbox"><span>주말 기술 지원 · 현장 A/S 소요 시간</span></label>
+      <label class="check"><input type="checkbox"><span>소모품(스티커 · 밴드) 공급</span></label>
+    </div>
+  </div>
+  <div class="note"><span class="tag">선택 옵션</span><p>휴대폰 종료 알림이 필요하면 체크인 시각을 받아 문자를 보내는 외부 연동으로 추가할 수 있습니다. 문자 1건 약 $0.012–0.013(Twilio 직접) 또는 $0.05(ROLLER 자체 단가)이며, 미국은 수신 동의(TCPA)가 필요합니다.</p><p class="cap"><a href="https://www.twilio.com/en-us/sms/pricing/us">Twilio US SMS</a> · <a href="https://mysupport.roller.software/docs/text-sms-fees">ROLLER Text/SMS fees</a> · <a href="https://www.bloomreach.com/en/blog/understanding-tcpa-and-ctia-compliance-for-sms-marketing-in-the-us">TCPA · CTIA 정리</a></p></div>
+  <p class="cap">웨이버 법 조항: <a href="https://colorado.public.law/statutes/crs_13-22-107">C.R.S. 13-22-107</a> · <a href="https://recreation-law.com/2013/07/19/colorado-revised-statutes-13-22-107-parents-right-to-sign-away-a-minors-right-to-sue/">Recreation Law 해설</a>. 법률 검토는 현지 자문으로 확인 필요.</p>
+</section>
+<section id="rfp">
+  <h2>업체 공통 RFP 질의 · 미팅 순서</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>구분</th><th>질의</th></tr></thead>
+    <tbody>
+      <tr><th data-l="구분">입장 시각 기록</th><td data-l="질의"><b>QR 체크인 시각을 기록 · 조회 · 외부로 전달(API)할 수 있는가</b> (스티커 출력 · 현재 인원 화면의 전제)</td></tr>
+      <tr><th data-l="구분">Fever 연동</th><td data-l="질의">Fever 예약 · 변경 · 취소 · 검표를 실시간 반영한 고객사 사례 (미국 어린이 시설)</td></tr>
+      <tr><th data-l="구분">발권</th><td data-l="질의">키오스크에서 종료 시각 인쇄 스티커 · 밴드 출력, 지원 프린터 모델</td></tr>
+      <tr><th data-l="구분">인원 관리</th><td data-l="질의">예약 · 입장 · 현재 체류 구분, 게이트 없이 퇴장 반영하는 방법</td></tr>
+      <tr><th data-l="구분">비용</th><td data-l="질의">구독료 · 기기 추가 · 결제 수수료 · 설치 · 교육비를 같은 조건으로 분리 견적</td></tr>
+      <tr><th data-l="구분">데이터</th><td data-l="질의">원본 데이터 내보내기, 계약 종료 시 이전 범위</td></tr>
+      <tr><th data-l="구분">(선택) 종료 알림</th><td data-l="질의">체크인 시각 기준 문자 발송 연동 가능 여부 · 건당 단가</td></tr>
+      <tr><th data-l="구분">지원</th><td data-l="질의">미국 지원 시간대(주말 포함), 콜로라도 현장 대응, 장애 시 오프라인 운영</td></tr>
+    </tbody>
+  </table></div>
+  <h3>미팅 순서 (제안)</h3>
+  <ul class="flow">
+    <li><span class="badge">1</span><div><b>Fever</b>현장 운영까지 맡는 범위, 시간제 키즈 시설 사례, 타 VMS 연동 방식, 수수료</div></li>
+    <li><span class="badge">2</span><div><b>ROLLER</b>Fever 연동 가능 여부, 체크인 시각 전달, 스티커 출력, 콜로라도 고객사(Air City 360) 레퍼런스</div></li>
+    <li><span class="badge">3</span><div><b>Semnox</b>게이트 없이 시간 측정 · 초과 과금, 부모 알림, 미국 설치 · A/S</div></li>
+    <li><span class="badge">4</span><div><b>CenterEdge</b>키오스크 체크인 · 수용 인원, 고객 SMS 파트너 비용</div></li>
+    <li><span class="badge o">5</span><div><b>POSBANK</b>자체 BMS안 검토 시 하드웨어 · 미국 납기 · A/S</div></li>
+  </ul>
+</section>
+<section id="limits">
+  <h2>한계 · 미확인</h2>
+  <ul>
+    <li>업체 수치(시설 수 · 성과)는 업체 발표입니다. ROLLER 월 예약 건수는 페이지마다 다르게 적혀 있습니다(5M+ · 8M).</li>
+    <li>미국 시장 점유율 공식 통계는 찾지 못했습니다. 콜로라도 14곳 확인은 표본이 작아 점유율로 볼 수 없습니다.</li>
+    <li>모든 업체의 구독료 · 결제 수수료 · Fever 수수료는 비공개입니다.</li>
+    <li>Fever와 ROLLER · Semnox · CenterEdge 간 직접 연동은 확인하지 못했습니다.</li>
+    <li>Semnox Funrise 사례 페이지 본문이 다른 시설 내용이라 Funrise 구성은 확인 필요입니다.</li>
+    <li>POSBANK 미국 사무소 위치 · 콜로라도 A/S, CenterEdge 고객 중 Action City · Funplex는 확인하지 못했습니다.</li>
+    <li>문자 알림(선택 옵션)의 10DLC 등록비는 확인하지 못했습니다. TCPA 내용은 실무 해설 기준이며 법률 자문이 아닙니다.</li>
+  </ul>
+</section>
+<section id="sources">
+  <h2>출처</h2>
+  <ul class="src">
+    <li>ROLLER — <a href="https://www.roller.software/company-facts">Company Facts</a> · <a href="https://www.roller.software/pricing/">Pricing</a> · <a href="https://www.roller.software/features/self-serve-kiosk/">Self-serve Kiosk</a> · <a href="https://roller.software/blog/wristbands">Wristbands</a> · <a href="https://www.roller.software/features/channel-management">Channel Management</a> · <a href="https://mysupport.roller.software/docs/text-sms-fees">Text/SMS fees</a> · <a href="https://mysupport.roller.software/docs/attendance-report">Attendance report</a> · <a href="https://mysupport.roller.software/docs/get-started-with-check-in-at-your-venue">Check-in</a> · <a href="https://www.roller.software/blog/should-you-be-texting-your-guests">SMS blog</a></li>
+    <li>ROLLER 사례 — <a href="https://www.roller.software/blog/we-rock-the-spectrum">We Rock the Spectrum</a> · <a href="https://www.roller.software/blog/scaling-success-slick-city-webinar">Slick City</a> · <a href="https://www.roller.software/blog/case-study-amp-up-action-park">Amp Up Action Park</a> · <a href="https://roller.software/blog/airborne-trampoline-park">Airborne Trampoline Park</a></li>
+    <li>Semnox — <a href="https://parafait.com/the-only-soft-play-center-software-with-inbuilt-automated-time-tracking-and-overdue-billing/">Time tracking · overdue billing</a> · <a href="https://parafait.com/industry/indoor-playground-software.html">Indoor Playground</a> · <a href="https://parafait.com/funrise-indoor-playground-management-software-case-study/">Funrise 사례 페이지</a> · <a href="https://www.semnox.com/contact-us">Contact</a> · <a href="https://www.replaymag.com/?p=13272">RePlay — CEC</a> · <a href="https://www.inparkmagazine.com/semnox-splash-shack/">InPark — Splash Shack</a></li>
+    <li>CenterEdge — <a href="https://centeredgesoftware.com/products/hardware-add-ons/kiosk/">Kiosk</a> · <a href="https://centeredgesoftware.com/products/advantage-sales-2/admissions-attractions-management/">Admissions</a> · <a href="https://centeredgesoftware.com/products/advantage-console/messaging-notifications/">Notifications</a> · <a href="https://centeredgesoftware.com/wp-content/uploads/CenterEdge-Product-Guide.pdf">Product Guide</a> · <a href="https://en.wikipedia.org/wiki/CenterEdge_Software">Wikipedia</a> · <a href="https://gleantap.com/industries/family-entertainment/">Gleantap</a></li>
+    <li>Fever — <a href="https://business.feverup.com/industries/amusement-theme-parks-software">Theme Parks</a> · <a href="https://business.feverup.com/industries/museum-ticketing-software/">Museums</a> · <a href="https://feverup.com/m/271881">Bounce Empire</a> · <a href="https://www.sharetribe.com/create/how-to-build-website-like-fever/">Sharetribe (3자 추정)</a> · <a href="https://www.ticketfairy.com/compare/ticketing/fever-alternatives">Ticket Fairy</a></li>
+    <li>Aluvii · POSBANK · 기타 — <a href="https://support.aluvii.com/hc/en-us/articles/5903687853197-Print-Previously-Purchased-Tickets-from-Kiosk">Aluvii Kiosk</a> · <a href="https://aluvii.com/industry-solutions/indoor-playground-software">Aluvii Playground</a> · <a href="https://posbank.com/usa/support/faq.php">POSBANK USA</a> · <a href="https://posbank.com/company/overview.php">POSBANK Overview</a> · <a href="https://www.sacoacard.com/">Sacoa</a> · <a href="https://bmileisure.com/sacoa-vs-embed-vs-semnox-vs-intercard/">bmi leisure</a> · <a href="https://www.vendingtimes.com/news/urban-air-picks-appetize-for-ordering-and-payment-in-north-america/">Urban Air · Appetize</a> · <a href="https://www.blackbaud.com/customer-stories/qubein-children-s-museum">Qubein · Altru</a> · <a href="https://www.doubleknot.com/childrens-museum-software">Doubleknot</a> · <a href="https://www.acmeticketing.com/?p=3009">ACME</a></li>
+    <li>콜로라도 예약 링크 — <a href="https://ecom.roller.app/aircity360/coloradosprings/en-us/home">Air City 360</a> · <a href="https://waiver.haveablast.roller.app/skyzonearvadaco/waiver/">Sky Zone Arvada</a> · <a href="https://tbpmills.aluvii.com/event?category-id=1">The Bounce Place</a> · <a href="https://thekidsdig.pcsparty.com/sign/">The Kids Dig</a> · <a href="https://www.wellnessliving.com/schedule/tumblehaus">tumble HAUS</a> · <a href="https://lavaisland.com/centennial/pricing/">Lava Island</a> · <a href="https://thesandplace.com/prices/">The Sand Place</a> · <a href="https://www.zeffy.com/en-US/ticketing/in-school-field-trips">Pikes Peak Children's Museum</a> · <a href="https://meowwolf.com/visit/denver/tickets">Meow Wolf</a> · <a href="https://www.mainevent.com/book/activities">Main Event</a> · <a href="https://playactivate.com/waiver">Activate</a></li>
+    <li>메시지 · 비용 · 법 — <a href="https://www.twilio.com/en-us/sms/pricing/us">Twilio US SMS</a> · <a href="https://developers.google.com/wallet/tickets/events/use-cases/trigger-push-notifications">Google Wallet</a> · <a href="https://developer.apple.com/documentation/walletpasses/adding-a-web-service-to-update-passes">Apple Wallet</a> · <a href="https://zapier.com/templates/details/send-reservation-end-reminder-via-sms-to-attendees">Zapier 템플릿</a> · <a href="https://www.bloomreach.com/en/blog/understanding-tcpa-and-ctia-compliance-for-sms-marketing-in-the-us">TCPA · CTIA</a> · <a href="https://www.hklaw.com/en/insights/publications/2026/05/beyond-tcpa-compliance-why-ctia-messaging-principles">Holland &amp; Knight</a> · <a href="https://getyourguide.supply/join/how-much-does-getyourguide-charge">GetYourGuide 수수료</a> · <a href="https://g2.com/products/roller-software/pricing">G2 ROLLER</a> · <a href="https://smartwaiver.com/pricing">Smartwaiver</a> · <a href="https://colorado.public.law/statutes/crs_13-22-107">C.R.S. 13-22-107</a> · <a href="https://recreation-law.com/2013/07/19/colorado-revised-statutes-13-22-107-parents-right-to-sign-away-a-minors-right-to-sue/">Recreation Law</a></li>
+  </ul>
+  <footer>d'strict · Arte Kids Park USA · 운영 시스템 리서치 · 2026.12.17</footer>
+</section>
+
+</main>
+</div>
+<script>
+{
+const links=[...document.querySelectorAll('#toc a[href^="#"]')];
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}},{rootMargin:'-15% 0px -75% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
+}
+</script>
+</body>
+</html>
