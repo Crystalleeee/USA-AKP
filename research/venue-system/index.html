@@ -230,7 +230,7 @@ nav.toc a.ext{color:var(--c1);font-weight:700}
       <span class="tag t-info">결론</span>
       <h4>운영 시스템은 AKP가 직접 계약, 티켓사는 판매 채널</h4>
       <ul class="in">
-        <li>미국 FEC는 운영 시스템(VMS) 하나에 예약 · 웨이버 · 입장 · 멤버십 · 파티 · POS를 묶고, OTA는 채널로 연결</li>
+        <li>미국 FEC는 운영 시스템(VMS) 하나에 예약 · 웨이버 · 입장 · 멤버십 · 파티 · POS를 묶고, 외부 판매 채널(티켓 플랫폼 · OTA 등)은 판매 창구로 연결</li>
         <li>Fever는 키오스크 · 검표 · 실시간 입장 현황까지 제공한다고 공개 → 단독 구축안도 비교 대상</li>
         <li>단, 미국 어린이 시설이 티켓 유통사에 운영 전체를 맡긴 사례는 이번 조사에서 <b>확인 못함</b></li>
       </ul>
@@ -259,7 +259,7 @@ nav.toc a.ext{color:var(--c1);font-weight:700}
     <thead><tr><th>요구</th><th>확인된 내용</th><th>판단</th></tr></thead>
     <tbody>
       <tr><th data-l="요구">입장 키오스크</th><td data-l="확인">ROLLER · CenterEdge · Semnox · Aluvii · Fever 모두 셀프 키오스크 제공. CenterEdge는 체크인 · 구매 · 본인 확인 · 결제, Aluvii는 온라인 구매 티켓 바코드 스캔 후 출력 문서 공개</td><td data-l="판단"><span class="tag t-success">가능</span><small style="display:block;font-size:13px;color:var(--ink-sub);margin-top:4px">하드웨어는 별도 구매 (ROLLER "Hardware not included")</small></td></tr>
-      <tr><th data-l="요구">예약 관리 연동</th><td data-l="확인">ROLLER: Viator · GetYourGuide · Klook · Tiqets · Groupon · Google Things to do 연동 (OTA는 Advanced Channel Management 추가 상품). Fever: OTA · 리셀러 판매를 한 재고로 통합한다고 공개</td><td data-l="판단"><span class="tag t-warning">확인 필요</span><small style="display:block;font-size:13px;color:var(--ink-sub);margin-top:4px">Fever ↔ ROLLER 직접 연동은 목록에 없음</small></td></tr>
+      <tr><th data-l="요구">예약 관리 연동</th><td data-l="확인">ROLLER: Viator · GetYourGuide · Klook · Tiqets · Groupon · Google Things to do 연동 (외부 채널 연동은 Advanced Channel Management 추가 상품). Fever: OTA · 리셀러 등 외부 판매를 한 재고로 통합한다고 공개</td><td data-l="판단"><span class="tag t-warning">확인 필요</span><small style="display:block;font-size:13px;color:var(--ink-sub);margin-top:4px">Fever ↔ ROLLER 직접 연동은 목록에 없음</small></td></tr>
       <tr><th data-l="요구">운영팀 확인 · 컨트롤</th><td data-l="확인">ROLLER 출석 지표 = 체크인(티켓 사용 처리) 누적. Fever는 실시간 입장 · 재입장 · 구역 점유 대시보드 공개. Semnox는 턴스타일 통과부터 타이머 시작</td><td data-l="판단"><span class="tag t-warning">부분 확인</span><small style="display:block;font-size:13px;color:var(--ink-sub);margin-top:4px">현재 체류 인원은 퇴장 기록이 있어야 정확</small></td></tr>
       <tr><th data-l="요구">퇴장 시간 안내</th><td data-l="확인">기본은 종료 시각 스티커 · 세션 색 밴드 + 방송. Semnox는 밴드 색 변화 · 진동, ROLLER는 세션별 밴드 색 자동 지정</td><td data-l="판단"><span class="tag t-success">가능</span><small style="display:block;font-size:13px;color:var(--ink-sub);margin-top:4px">휴대폰 알림은 선택 옵션 (외부 연동)</small></td></tr>
       <tr><th data-l="요구">효율적 관리 비용</th><td data-l="확인">구독료는 전 업체 비공개(견적). ROLLER는 기기 수 한도(Lite 2 · Pro 6 · Premium 10), 추가 기기 과금. 결제 수수료는 사용량 별도</td><td data-l="판단"><span class="tag">견적 필요</span></td></tr>
@@ -271,7 +271,7 @@ nav.toc a.ext{color:var(--c1);font-weight:700}
   <h2>미국 FEC 운영 플로우</h2>
   <p class="lead">상용 시스템의 기술 문서와 구축 사례를 종합해 재구성한 일반 흐름입니다. 모든 시설이 같은 절차를 쓰지는 않습니다.</p>
   <div class="pipe">
-    <div><span class="badge">1</span><b>판매</b>자사 예약 페이지 · OTA · 현장 키오스크 · POS</div>
+    <div><span class="badge">1</span><b>판매</b>자사 예약 페이지 · 외부 판매 채널 · 현장 키오스크 · POS</div>
     <div><span class="badge">2</span><b>웨이버</b>예약 중 또는 현장 태블릿 · 키오스크에서 보호자 서명</div>
     <div><span class="badge">3</span><b>체크인</b>QR 스캔 = 티켓 사용 처리, 입장 시각 기록</div>
     <div><span class="badge">4</span><b>식별</b>세션 색 밴드 · 시각 스티커 · RFID 밴드</div>
@@ -285,16 +285,21 @@ nav.toc a.ext{color:var(--c1);font-weight:700}
   <div class="layer"><div class="lb">운영 시스템 (VMS)<span>기준 데이터</span></div><div class="bx"><span class="chip on">예약 · 재고</span><span class="chip on">웨이버</span><span class="chip on">체크인</span><span class="chip">멤버십</span><span class="chip">파티룸</span><span class="chip">POS · F&amp;B</span><span class="chip">리포트</span></div></div>
   <div class="layer"><div class="lb">현장 장비<span>하드웨어</span></div><div class="bx"><span class="chip">키오스크</span><span class="chip">QR 스캐너</span><span class="chip">스티커 · 밴드 프린터</span><span class="chip">POS 단말</span><span class="chip">카드 결제기</span><span class="chip">(선택) 게이트</span></div></div>
   <div class="layer"><div class="lb">고객 메시지<span>알림</span></div><div class="bx"><span class="chip">이메일 확인서</span><span class="chip">장내 방송</span><span class="chip">(선택) 문자 알림</span></div></div>
-  <div class="layer"><div class="lb">결제 · 회계<span>정산</span></div><div class="bx"><span class="chip">결제 대행 (VMS 통합 결제)</span><span class="chip">회계 연동</span><span class="chip">OTA 정산</span></div></div>
+  <div class="layer"><div class="lb">결제 · 회계<span>정산</span></div><div class="bx"><span class="chip">결제 대행 (VMS 통합 결제)</span><span class="chip">회계 연동</span><span class="chip">외부 채널 정산</span></div></div>
   <p class="cap">파란색 칩 = AKP가 데이터 권한을 반드시 가져야 하는 영역 (작성자 판단).</p>
 </section>
 <section id="ticketco">
   <h2>티켓사 역할 — 미국에서는 어떻게 나누나</h2>
   <p class="lead">확인된 공개 자료 기준으로 세 가지 방식이 보입니다.</p>
+  <div class="note">
+    <span class="tag">용어</span>
+    <p><b>외부 판매 채널 (External Ticketing Channels)</b> — 자사 예약 페이지 외에 티켓을 파는 모든 곳. 티켓 플랫폼(Fever) · OTA 온라인 여행 플랫폼(Viator · GetYourGuide · Klook · Tiqets) · 할인 판매(Groupon) · 검색 예약 연결(Google Things to do)을 포함합니다. OTA는 이 중 여행 플랫폼만 가리킵니다.</p>
+  </div>
+  <p class="cap">채널 구분 근거: <a href="https://www.roller.software/features/channel-management">ROLLER Channel Management</a> · <a href="https://business.feverup.com/industries/amusement-theme-parks-software">Fever — 테마·어뮤즈먼트 파크</a></p>
   <div class="scroll"><table class="cmp c3 stack">
     <thead><tr><th>방식</th><th>구조</th><th>확인 사례 · 근거</th><th>AKP 시사점</th></tr></thead>
     <tbody>
-      <tr><th data-l="방식">A. VMS 직판 + OTA 채널</th><td data-l="구조">운영 시스템이 재고 · 예약의 기준, OTA는 연동 채널로 수수료 지급</td><td data-l="근거">ROLLER 채널 관리(Viator · GYG · Klook · Tiqets · Groupon). GetYourGuide 공식 수수료 20–30%</td><td data-l="시사점">이번 조사 사례에서 가장 많이 보이는 구조</td></tr>
+      <tr><th data-l="방식">A. VMS 직판 + 외부 판매 채널</th><td data-l="구조">운영 시스템이 재고 · 예약의 기준, 외부 판매 채널은 연동 후 수수료 지급</td><td data-l="근거">ROLLER 채널 관리(Viator · GYG · Klook · Tiqets · Groupon). GetYourGuide 공식 수수료 20–30%</td><td data-l="시사점">이번 조사 사례에서 가장 많이 보이는 구조</td></tr>
       <tr><th data-l="방식">B. 티켓 플랫폼 통합</th><td data-l="구조">티켓사가 판매 · 현장 매표 · 키오스크 · 검표 · 대시보드까지 담당</td><td data-l="근거">Fever 공식 페이지: 박스오피스 · 키오스크 · QR · NFC · 턴스타일 · 실시간 점유 · 시즌패스. 수수료 공개 없음</td><td data-l="시사점">계약 · 데이터 이전 조건이 핵심</td></tr>
       <tr><th data-l="방식">C. 병행</th><td data-l="구조">일상 입장은 자체 시스템, 이벤트 · 특별 상품만 티켓사</td><td data-l="근거">Bounce Empire(콜로라도)의 Fever 판매 페이지는 테마 나이트 · 칼리지 나이트 · 기금 행사 위주</td><td data-l="시사점">Fever를 마케팅 · 신규 고객 채널로 쓰는 방식</td></tr>
     </tbody>
@@ -320,7 +325,7 @@ nav.toc a.ext{color:var(--c1);font-weight:700}
     <div class="card">
       <span class="tag t-success">권장 기본안</span>
       <h4>02. 티켓사 + FEC 운영 시스템</h4>
-      <p>ROLLER · Semnox · CenterEdge가 기준 데이터, Fever · OTA는 판매 채널</p>
+      <p>ROLLER · Semnox · CenterEdge가 기준 데이터, 외부 판매 채널(Fever · OTA 등)은 판매 창구</p>
       <ul class="in">
         <li>장점: 키즈 · 파티 · 멤버십 기능 검증됨, 채널 확대 쉬움</li>
         <li>리스크: Fever 연동 방식 미확인, 이중 비용</li>
@@ -399,7 +404,7 @@ nav.toc a.ext{color:var(--c1);font-weight:700}
     <div class="card">
       <span class="tag t-info">판매 · 예약</span>
       <label class="check"><input type="checkbox"><span>자사 예약 페이지 (시설 브랜드 · 모바일)<small>시간대 · 권종 · 형제 할인 · 프로모션 코드</small></span></label>
-      <label class="check"><input type="checkbox"><span>Fever · OTA 재고 실시간 연동<small>예약 · 변경 · 취소 · 환불 동기화</small></span></label>
+      <label class="check"><input type="checkbox"><span>외부 판매 채널 재고 실시간 연동<small>예약 · 변경 · 취소 · 환불 동기화</small></span></label>
       <label class="check"><input type="checkbox"><span>현장 판매 (키오스크 · POS)</span></label>
       <label class="check"><input type="checkbox"><span>단체 · 학교 · 기프트카드</span></label>
     </div>
@@ -441,7 +446,7 @@ nav.toc a.ext{color:var(--c1);font-weight:700}
     <div class="card">
       <span class="tag t-info">데이터 · 정산</span>
       <label class="check"><input type="checkbox"><span>일 · 시간대 · 채널별 리포트</span></label>
-      <label class="check"><input type="checkbox"><span>OTA · 티켓사 정산 대사</span></label>
+      <label class="check"><input type="checkbox"><span>외부 판매 채널 정산 대사</span></label>
       <label class="check"><input type="checkbox"><span>회계 시스템 연동</span></label>
       <label class="check"><input type="checkbox"><span>계약 종료 시 데이터 이전</span></label>
     </div>
